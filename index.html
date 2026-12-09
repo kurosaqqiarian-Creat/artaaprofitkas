@@ -35,7 +35,7 @@
       -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
     }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
     .num { font-variant-numeric: tabular-nums; }
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -304,8 +304,8 @@
       </form>
 
       <div class="mt-6 pt-3.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-        <span><i class="fa-solid fa-shield-halved mr-1 text-emerald-600"></i>Artaa Grosir v3.0</span>
-        <span><i class="fa-solid fa-cloud mr-1 text-[#1e3a8a]"></i>Vercel + Sheets Sync</span>
+        <span><i class="fa-solid fa-shield-halved mr-1 text-emerald-600"></i>Artaa Grosir v3.1</span>
+        <span><i class="fa-solid fa-cloud mr-1 text-[#1e3a8a]"></i>Web App + Vercel Sync</span>
       </div>
     </div>
   </div>
@@ -534,18 +534,29 @@
         <!-- Analitik Margin Produk & Akses Cepat -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <!-- Top Produk Berdasarkan Laba -->
-          <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-              <div>
-                <h3 class="text-sm font-extrabold text-slate-900">Performa Margin Produk Katalog</h3>
-                <p class="text-[11px] text-slate-500">Klik produk untuk langsung mensimulasikan ulang harganya</p>
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col">
+            <div class="h-1.5 bg-gradient-to-r from-indigo-600 via-blue-500 to-emerald-500"></div>
+            <div class="p-5 sm:p-6 space-y-4 flex-1">
+              <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-600 to-emerald-500 text-white flex items-center justify-center shadow-md shadow-blue-900/15 shrink-0">
+                    <i class="fa-solid fa-ranking-star text-sm"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="text-base font-extrabold text-slate-900 tracking-tight truncate">Performa Margin Produk Katalog</h3>
+                    <p class="text-xs text-slate-500 mt-0.5 truncate">Klik produk untuk langsung mensimulasikan ulang harganya</p>
+                  </div>
+                </div>
+                <button onclick="switchTab('tab-catalog')" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-xs font-extrabold text-indigo-700 transition shrink-0 flex items-center gap-1.5">
+                  <span>Lihat Semua</span>
+                  <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                </button>
               </div>
-              <button onclick="switchTab('tab-catalog')" class="text-xs font-bold text-[#1e3a8a] hover:underline">Lihat Semua &rarr;</button>
+              <div id="dash-top-products-list" class="space-y-3"></div>
             </div>
-            <div id="dash-top-products-list" class="space-y-3"></div>
           </div>
 
-          <!-- Ringkasan Potongan Default & Radar Kesehatan Margin -->
+          <!-- Ringkasan Potongan Default & Radar Kesehatan Margin SKU -->
           <div class="lg:col-span-5 space-y-4">
             <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-3">
               <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -555,16 +566,16 @@
               <div id="dash-fee-summary-grid" class="grid grid-cols-2 gap-2.5 text-xs"></div>
             </div>
 
-            <!-- Radar Kesehatan Margin & Prioritas Evaluasi SKU -->
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4">
-              <div class="flex items-start justify-between gap-2">
+            <!-- Radar Kesehatan Margin SKU -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm space-y-4">
+              <div class="flex items-start justify-between gap-2.5">
                 <div>
-                  <h3 class="text-base font-extrabold text-slate-900 tracking-tight">Radar Kesehatan Margin SKU</h3>
+                  <h3 class="text-lg font-extrabold text-slate-900 tracking-tight leading-snug">Radar Kesehatan Margin SKU</h3>
                   <p class="text-xs text-slate-500 mt-0.5">Deteksi otomatis produk margin tipis &amp; rekomendasi harga instan.</p>
                 </div>
-                <span id="dash-radar-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 shrink-0">1 Perlu Optimasi</span>
+                <span id="dash-radar-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-[#fef3c7] text-[#92400e] shrink-0">1 Perlu Optimasi</span>
               </div>
-              <div id="dash-margin-radar-box" class="space-y-3.5"></div>
+              <div id="dash-margin-radar-box" class="space-y-4"></div>
             </div>
           </div>
         </div>
@@ -971,7 +982,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div><label class="block text-xs font-bold text-slate-700 mb-1">Biaya Admin (%)</label><input type="number" id="set-admin" step="0.05" value="8.25" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-bold" /></div>
                 <div><label class="block text-xs font-bold text-slate-700 mb-1">Program Live (%)</label><input type="number" id="set-live" step="0.05" value="3.00" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-bold" /></div>
-                <div><label class="block text-xs font-bold text-slate-700 mb-1">Ongkir Extra (%)</label><input type="number" id="set-ongkir" step="0.05" value="7.50" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-bold" /></div>
+                <div><label class="block text-xs font-bold text-slate-700 mb-1">Ongkir Extra (%)</label><input type="number" id="set-ongkir" step="0.05" value="9.00" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-bold" /></div>
                 <div><label class="block text-xs font-bold text-slate-700 mb-1">Promo Extra (%)</label><input type="number" id="set-promo" step="0.05" value="4.50" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-bold" /></div>
                 <div><label class="block text-xs font-bold text-slate-700 mb-1">Pajak (%)</label><input type="number" id="set-pajak" step="0.05" value="0.50" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-bold" /></div>
                 <div><label class="block text-xs font-bold text-slate-700 mb-1">Biaya Proses Fix (Rp)</label><input type="number" id="set-fix" step="50" value="1250" required class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-bold" /></div>
@@ -1009,7 +1020,7 @@
                 <input type="text" id="settings-active-api-url" readonly value="Belum diatur" class="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 font-mono text-[11px] text-slate-700" />
               </div>
               <div class="flex flex-wrap items-center gap-2 pt-1">
-                <button type="button" onclick="triggerManualCloudSync()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">
+                <button type="button" onclick="triggerManualCloudSync(true)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">
                   <i class="fa-solid fa-arrows-rotate mr-1"></i> Sinkronkan Data Sekarang
                 </button>
                 <button type="button" onclick="copyShareableSetupLink()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold text-[11px]">
@@ -1019,8 +1030,8 @@
             </div>
 
             <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/70 text-[11px] text-slate-700 space-y-1">
-              <p class="font-extrabold text-[#1e3a8a]"><i class="fa-solid fa-rocket mr-1"></i>Tips Deploy GitHub &amp; Vercel Tanpa Setup Manual di Setiap HP:</p>
-              <p class="text-slate-600 leading-relaxed">Tempelkan URL <code>https://script.google.com/macros/s/.../exec</code> Anda ke baris <code>const DEFAULT_GAS_API_URL = "...";</code> di bagian atas skrip <code>index.html</code> sebelum melakukan <em>git push</em> ke GitHub. Maka setiap perangkat yang membuka web Vercel akan langsung tersambung otomatis!</p>
+              <p class="font-extrabold text-[#1e3a8a]"><i class="fa-solid fa-rocket mr-1"></i>Kompatibel Ganda (Web App GAS &amp; Vercel):</p>
+              <p class="text-slate-600 leading-relaxed">Aplikasi ini otomatis mendeteksi apakah dijalankan langsung dari Google Apps Script Web App atau melalui hosting eksternal seperti Vercel/GitHub Pages tanpa perlu mengubah kode.</p>
             </div>
           </div>
         </div>
@@ -1043,10 +1054,10 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200">
-              <i class="fa-regular fa-calendar text-indigo-600 text-xs"></i>
-              <select id="monthSelector" onchange="switchMonth(this.value)" class="bg-transparent text-xs font-extrabold text-indigo-950 outline-none cursor-pointer">
-                <option>Memuat...</option>
+            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 shadow-2xs">
+              <i class="fa-regular fa-calendar text-indigo-600 text-xs shrink-0"></i>
+              <select id="monthSelector" onchange="switchMonth(this.value)" aria-label="Pilih Periode Bulan" class="bg-transparent text-xs font-extrabold text-indigo-950 outline-none cursor-pointer min-w-[125px] pr-1">
+                <option value="">Memuat...</option>
               </select>
             </div>
             <button onclick="openMonthModal()" class="px-3 py-2 rounded-xl bg-white border border-indigo-200 text-indigo-700 hover:bg-indigo-50 text-xs font-bold transition">+ Bulan</button>
@@ -1085,7 +1096,7 @@
             <p id="kpiExpenseRatio" class="text-[11px] opacity-85 mt-1">0% dari total pemasukan</p>
           </div>
 
-          <div id="netFlowCard" class="rounded-2xl p-5 text-white bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 shadow-md">
+          <div id="netFlowCard" class="rounded-2xl p-5 text-white bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 shadow-md transition-all duration-300">
             <div class="flex items-center justify-between"><span class="text-[11px] font-bold uppercase tracking-wider opacity-90">Arus Kas Bulan Ini</span><span>⚖️</span></div>
             <div id="kpiNetFlow" class="num text-2xl font-extrabold mt-2.5">Rp 0</div>
             <p id="kpiNetLabel" class="text-[11px] opacity-85 mt-1">Selisih pemasukan &amp; pengeluaran</p>
@@ -1135,7 +1146,7 @@
                 <option value="withProof">Ada Bukti</option>
               </select>
 
-              <a id="driveFolderLinkBtn" class="hidden px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-bold inline-flex items-center gap-1.5 transition" href="javascript:void(0)" target="_blank" rel="noopener noreferrer">📁 Folder Bukti</a>
+              <a id="driveFolderLinkBtn" class="hidden px-3.5 py-2.5 rounded-xl bg-emerald-50/90 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-bold inline-flex items-center gap-1.5 transition" href="javascript:void(0)" target="_blank" rel="noopener noreferrer">📁 Folder Bukti</a>
               <button id="toggleViewBtn" onclick="toggleTableMode()" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-bold transition">Tabel Lengkap</button>
               <button id="resetFilterBtn" onclick="resetFilters()" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold transition">Reset</button>
             </div>
@@ -1373,12 +1384,12 @@
     </div>
   </div>
 
-  <!-- MODAL KAS 1: TAMBAH / EDIT TRANSAKSI -->
+  <!-- MODAL KAS 1: TAMBAH / EDIT TRANSAKSI + UPLOAD BUKTI PENAMAAN OTOMATIS -->
   <div id="txModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/55 flex items-center justify-center p-4" onclick="if(event.target===this) closeModal()">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 max-h-[92vh] flex flex-col overflow-hidden animate-fade-in">
-      <div class="px-5 py-3.5 border-b border-slate-100 bg-indigo-50/70 flex items-center justify-between">
+      <div class="px-5 py-3.5 border-b border-slate-100 bg-indigo-50/70 flex items-center justify-between shrink-0">
         <h3 id="modalTitle" class="text-sm font-extrabold text-slate-900">Catat Transaksi</h3>
-        <button class="w-7 h-7 rounded-lg text-slate-500 hover:bg-slate-200 font-bold text-lg" onclick="closeModal()">&times;</button>
+        <button type="button" class="w-7 h-7 rounded-lg text-slate-500 hover:bg-slate-200 font-bold text-lg" onclick="closeModal()">&times;</button>
       </div>
       <form class="p-5 overflow-y-auto space-y-3" onsubmit="handleSave(event)">
         <input type="hidden" id="editRowIndex" />
@@ -1392,8 +1403,8 @@
           <div><label class="block text-[11px] font-bold text-slate-600 mb-1">Format Otomatis</label><input type="text" id="fieldTanggal" required readonly class="w-full px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-800 text-xs font-bold" /></div>
         </div>
         <div>
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">Keterangan</label>
-          <input type="text" id="fieldKeterangan" required placeholder="Contoh: Restock Flanel (20 Ls)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">Keterangan (Otomatis jadi nama file bukti)</label>
+          <input type="text" id="fieldKeterangan" required oninput="handleKeteranganInput()" placeholder="Contoh: ELDA (24 Ls)" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
         </div>
         <div id="panelExpense" class="space-y-2.5">
           <div>
@@ -1422,39 +1433,42 @@
           <div><label class="block text-[11px] font-bold text-rose-700 mb-1">Rumah Tangga</label><input type="number" min="0" id="fieldRumahTangga" placeholder="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold" /></div>
         </div>
 
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+        <!-- AREA UPLOAD BUKTI TRANSAKSI (SELALU TAMPIL & PENAMAAN OTOMATIS REAL-TIME) -->
+        <div id="proofUploadSection" class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <div class="flex justify-between items-center text-[11px]">
-            <span class="font-bold text-slate-700">Bukti Transaksi (Opsional)</span>
-            <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 font-bold text-[10px]">Kompres HD</span>
+            <span class="font-bold text-slate-700"><i class="fa-solid fa-paperclip text-indigo-600 mr-1"></i>Bukti Transaksi (Foto / PDF)</span>
+            <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 font-bold text-[10px]">Auto-Rename HD</span>
           </div>
           <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-[11px] text-indigo-900">
             <span>📁</span><span class="truncate">Drive: <strong id="proofFolderPathLabel">-</strong></span>
           </div>
           <div id="existingProofBox" class="hidden flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-emerald-200 text-xs">
             <div class="flex items-center gap-2 min-w-0">
-              <strong class="text-emerald-600">✓ Tersimpan</strong>
-              <button type="button" class="text-indigo-600 font-bold truncate" onclick="openProofPreview(currentExistingProofUrl, document.getElementById('fieldKeterangan').value)">Lihat</button>
+              <strong class="text-emerald-600 shrink-0">✓ Tersimpan</strong>
+              <button type="button" class="text-indigo-600 font-bold truncate hover:underline" onclick="openProofPreview(currentExistingProofUrl, document.getElementById('fieldKeterangan').value)">Lihat Bukti</button>
             </div>
-            <button type="button" class="text-rose-600 font-bold" onclick="markRemoveExistingProof()">Hapus</button>
+            <button type="button" class="text-rose-600 font-bold shrink-0 hover:underline" onclick="markRemoveExistingProof()">Hapus</button>
           </div>
-          <input type="file" id="fieldProofFile" accept="image/*,.pdf" class="hidden" onchange="handleProofFileSelect(event)" />
-          <button type="button" onclick="document.getElementById('fieldProofFile').click()" class="w-full p-2.5 rounded-xl border-2 border-dashed border-slate-300 bg-white hover:border-indigo-500 text-center">
-            <div class="text-xs font-bold text-slate-700" id="uploadBtnLabel">⬆️ Klik pilih foto struk atau PDF</div>
+          <input type="file" id="fieldProofFile" accept="image/*,.pdf,application/pdf" class="hidden" onchange="handleProofFileSelect(event)" />
+          <button type="button" id="proofDropzoneBtn" onclick="triggerProofFilePicker()" class="w-full p-3 rounded-xl border-2 border-dashed border-indigo-300 bg-white hover:bg-indigo-50/60 hover:border-indigo-500 text-center transition cursor-pointer">
+            <div class="text-xs font-extrabold text-indigo-700" id="uploadBtnLabel">⬆️ Klik pilih foto struk atau PDF</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Nama file otomatis mengikuti isi kolom Keterangan</div>
           </button>
-          <div id="newProofPreview" class="hidden flex items-center gap-2.5 p-2 rounded-xl bg-white border border-indigo-200">
-            <img id="newProofThumb" class="hidden w-11 h-11 rounded-lg object-cover border" alt="Preview" />
-            <div id="newProofDocIcon" class="hidden w-11 h-11 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center text-[11px] font-extrabold">PDF</div>
+          <div id="newProofPreview" class="hidden flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-indigo-200 shadow-sm">
+            <img id="newProofThumb" class="hidden w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0" alt="Preview" />
+            <div id="newProofDocIcon" class="hidden w-12 h-12 rounded-lg bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center text-[11px] font-extrabold shrink-0">PDF</div>
             <div class="min-w-0 flex-1">
-              <div id="newProofName" class="truncate text-xs font-bold text-slate-900">-</div>
+              <div class="text-[10px] font-bold text-indigo-600 uppercase tracking-wide">Nama File Bukti (Otomatis):</div>
+              <div id="newProofName" class="truncate text-xs font-extrabold text-slate-900">-</div>
               <div id="newProofMeta" class="text-[10px] font-semibold text-emerald-600">-</div>
             </div>
-            <button type="button" class="text-slate-400 font-bold text-lg" onclick="clearSelectedProofFile()">&times;</button>
+            <button type="button" title="Batalkan file ini" class="w-7 h-7 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 font-bold text-lg shrink-0 flex items-center justify-center" onclick="clearSelectedProofFile()">&times;</button>
           </div>
         </div>
 
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
-          <button type="submit" id="saveBtn" class="px-5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Simpan</button>
+          <button type="submit" id="saveBtn" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">Simpan</button>
         </div>
       </form>
     </div>
@@ -1574,10 +1588,8 @@
   <script>
     /**
      * ========================================================================
-     * KONFIGURASI BACKEND GOOGLE APPS SCRIPT UNTUK DEPLOY VERCEL / GITHUB
+     * KONFIGURASI BACKEND GOOGLE APPS SCRIPT UNTUK DEPLOY VERCEL / WEB APP
      * ========================================================================
-     * Tempelkan URL Web App Google Apps Script Anda (berakhiran /exec) di bawah
-     * ini sebelum push ke GitHub agar semua perangkat langsung tersinkronisasi:
      */
     const DEFAULT_GAS_API_URL = 'https://script.google.com/macros/s/AKfycbwguEPWDaVrUz9zQkXE7NsGWokT47UmxpuMfjB11amnklLK57Nuecl_Y3mYhvWFbR7fYg/exec';
 
@@ -1590,7 +1602,7 @@
       { key: 'rumahTangga', label: 'Rumah Tangga', cls: 'c-rose', hex: '#f43f5e', grad: 'linear-gradient(90deg,#fb7185,#e11d48)' }
     ];
 
-    const DEFAULT_FEES = { admin: 8.25, live: 3.00, ongkir: 9.00, promo: 4.50, pajak: 0.50, fix: 1250 };
+    const DEFAULT_FEES = { admin: 8.25, live: 3.00, ongkir: 7.50, promo: 4.50, pajak: 0.50, fix: 1250 };
     const DEFAULT_USERS = [
       { id_user: 'USR-01', username: 'Artaa', password: '123456', nama_lengkap: 'Administrator Artaa Grosir', role: 'admin', status: 'ACTIVE', tanggal_daftar: '2026-01-01 08:00' },
       { id_user: 'USR-02', username: 'Revan', password: 'Revan13', nama_lengkap: 'Staf Pricing Artaa Grosir', role: 'staf', status: 'ACTIVE', tanggal_daftar: '2026-01-01 08:30' }
@@ -1605,6 +1617,11 @@
         id_produk: 'PRD-102', tanggal_simpan: '2026-12-03 14:20', nama_barang: 'Gamis Crinkle Airflow Polos',
         harga_modal: 78000, harga_jual: 145000, biaya_tambahan: 2000, total_persen: 23.75,
         biaya_fix: 1250, total_potongan: 35688, dana_cair: 109312, laba_bersih: 29312, margin_persen: 20.22
+      },
+      {
+        id_produk: 'PRD-103', tanggal_simpan: '2026-12-05 11:15', nama_barang: 'Tunik Katun Rayon Motif',
+        harga_modal: 68000, harga_jual: 132000, biaya_tambahan: 2000, total_persen: 23.75,
+        biaya_fix: 1250, total_potongan: 32600, dana_cair: 99400, laba_bersih: 29400, margin_persen: 22.27
       }
     ];
 
@@ -1641,7 +1658,6 @@
         const paramApi = params.get('api');
         if (paramApi && paramApi.startsWith('https://script.google.com/')) {
           storageSet('artaa_gas_api_url', paramApi.trim());
-          // Bersihkan parameter URL agar tampilan browser rapi
           if (window.history && window.history.replaceState) {
             window.history.replaceState({}, document.title, window.location.pathname);
           }
@@ -1670,7 +1686,7 @@
       const settingsEnv = $('settings-env-mode');
 
       if (settingsEnv) {
-        settingsEnv.textContent = isGasNativeEnvironment() ? 'Google Apps Script Native' : 'Vercel / Cloud Web API';
+        settingsEnv.textContent = isGasNativeEnvironment() ? 'Google Apps Script Native Web App' : 'Vercel / Cloud Web API';
       }
       if (settingsUrlInp) {
         settingsUrlInp.value = isGasNativeEnvironment()
@@ -1716,9 +1732,6 @@
       }
     }
 
-    /**
-     * Pemanggil Backend Universal (Mendukung google.script.run dan Vercel fetch API)
-     */
     function callBackend(action, ...args) {
       return new Promise((resolve, reject) => {
         if (isGasNativeEnvironment()) {
@@ -1797,7 +1810,7 @@
       try {
         const res = await callBackend('pingWarmup');
         box.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
-        box.textContent = `Berhasil terhubung! Backend v${res.version || '3.0'} aktif dan siap sinkronisasi.`;
+        box.textContent = `Berhasil terhubung! Backend v${res.version || '3.1'} aktif dan siap sinkronisasi.`;
         box.classList.remove('hidden');
       } catch (err) {
         activeGasApiUrl = prevUrl;
@@ -1841,9 +1854,6 @@
       notify({ icon: 'success', title: 'Link Auto-Setup Disalin!', text: 'Bagikan link ini ke tim agar otomatis terhubung saat dibuka.', timer: 2000, showConfirmButton: false });
     }
 
-    /**
-     * Mesin Sinkronisasi Otomatis (Background Sync & Polling)
-     */
     async function triggerManualCloudSync(showToast) {
       if (!hasBackendConnection()) {
         updateSyncStatusUI('UNCONFIGURED');
@@ -1861,7 +1871,7 @@
         }
         if (kasAdminUnlocked) {
           const kasRes = await callBackend('getDashboardData', currentSheetName || '');
-          if (kasRes && kasRes.sheetName) {
+          if (kasRes && kasRes.sheetName && inFlightWrites === 0) {
             applyKasDashboard(kasRes);
           }
         }
@@ -1888,7 +1898,7 @@
       }, 45000);
     }
 
-    // Safe Notification Helper (Swal dengan fallback toast banner built-in)
+    // Safe Notification Helper
     function notify(opts) {
       if (typeof Swal !== 'undefined' && Swal && typeof Swal.fire === 'function') {
         Swal.fire(opts);
@@ -1929,6 +1939,7 @@
     let isDesktopSidebarCollapsed = false;
     let percentageBasis = 'MARGIN_JUAL';
     let activeTabId = 'tab-dashboard';
+    let activeMarginRadarFilter = null; // null | 'SEHAT' | 'WASPADA' | 'TIPIS'
     let kasCacheBySheet = {};
     let kasDashboardData = null;
     let currentSheetName = '';
@@ -2433,8 +2444,54 @@
     }
 
     // =========================================================
-    // DASHBOARD EKSEKUTIF RENDERER
+    // DASHBOARD EKSEKUTIF & RADAR KESEHATAN MARGIN SKU (3 ZONA)
     // =========================================================
+    function getColorfulMarginCardTheme(marginPct, rankIdx) {
+      const m = Number(marginPct) || 0;
+      if (m >= 18) {
+        return {
+          cardBg: 'bg-gradient-to-r from-emerald-50/95 via-teal-50/55 to-white border-emerald-200/90 hover:border-emerald-400 hover:shadow-md hover:shadow-emerald-900/5',
+          rankBg: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm shadow-emerald-600/20',
+          sellPill: 'bg-emerald-100/80 text-emerald-900 border-emerald-200/80',
+          profitText: 'text-emerald-700',
+          marginBadge: 'bg-gradient-to-r from-emerald-500 to-teal-600 text-white border-transparent shadow-xs',
+          barFill: 'bg-gradient-to-r from-emerald-400 to-teal-500',
+          barTrack: 'bg-emerald-100/80'
+        };
+      }
+      if (m >= 15) {
+        return {
+          cardBg: 'bg-gradient-to-r from-blue-50/95 via-indigo-50/55 to-white border-blue-200/90 hover:border-blue-400 hover:shadow-md hover:shadow-blue-900/5',
+          rankBg: 'bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-sm shadow-blue-600/20',
+          sellPill: 'bg-blue-100/80 text-blue-950 border-blue-200/80',
+          profitText: 'text-blue-700',
+          marginBadge: 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-transparent shadow-xs',
+          barFill: 'bg-gradient-to-r from-blue-500 to-indigo-500',
+          barTrack: 'bg-blue-100/80'
+        };
+      }
+      if (m >= 10) {
+        return {
+          cardBg: 'bg-gradient-to-r from-amber-50/95 via-orange-50/50 to-white border-amber-200/90 hover:border-amber-400 hover:shadow-md hover:shadow-amber-900/5',
+          rankBg: 'bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-sm shadow-amber-600/20',
+          sellPill: 'bg-amber-100/80 text-amber-950 border-amber-200/80',
+          profitText: 'text-emerald-700',
+          marginBadge: 'bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 border-transparent shadow-xs',
+          barFill: 'bg-gradient-to-r from-amber-400 to-orange-500',
+          barTrack: 'bg-amber-100/80'
+        };
+      }
+      return {
+        cardBg: 'bg-gradient-to-r from-rose-50/95 via-pink-50/50 to-white border-rose-200/90 hover:border-rose-400 hover:shadow-md hover:shadow-rose-900/5',
+        rankBg: 'bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-sm shadow-rose-600/20',
+        sellPill: 'bg-rose-100/80 text-rose-950 border-rose-200/80',
+        profitText: Number(marginPct) < 0 ? 'text-rose-700' : 'text-emerald-700',
+        marginBadge: 'bg-gradient-to-r from-rose-500 to-pink-600 text-white border-transparent shadow-xs',
+        barFill: 'bg-gradient-to-r from-rose-400 to-pink-500',
+        barTrack: 'bg-rose-100/80'
+      };
+    }
+
     function renderDashboardHome() {
       const now = new Date();
       $('dash-live-date').textContent = `${HARI_ID[now.getDay()]}, ${now.getDate()} ${BULAN_ID[now.getMonth()]} ${now.getFullYear()}`;
@@ -2445,25 +2502,46 @@
       if (list.length > 0) {
         const avgMargin = list.reduce((acc, item) => acc + (Number(item.margin_persen) || 0), 0) / list.length;
         $('dash-kpi-margin').textContent = fmtPct(avgMargin);
-        $('dash-kpi-health-note').textContent = avgMargin >= 15 ? 'Margin rata-rata sangat sehat' : (avgMargin >= 8 ? 'Margin cukup stabil' : 'Perlu optimasi harga jual');
+        $('dash-kpi-health-note').textContent = avgMargin >= 15 ? 'Margin rata-rata sangat sehat' : (avgMargin >= 10 ? 'Margin cukup stabil' : 'Perlu optimasi harga jual');
 
         const sortedByProfit = [...list].sort((a, b) => (Number(b.laba_bersih) || 0) - (Number(a.laba_bersih) || 0));
         const top = sortedByProfit[0];
         $('dash-kpi-best-profit').textContent = fmtIDR(top.laba_bersih, true);
         $('dash-kpi-best-name').textContent = top.nama_barang;
 
-        $('dash-top-products-list').innerHTML = sortedByProfit.slice(0, 4).map((item) => {
+        $('dash-top-products-list').innerHTML = sortedByProfit.slice(0, 4).map((item, idx) => {
           const m = Number(item.margin_persen) || 0;
-          const badgeCls = m >= 15 ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : (m >= 8 ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-rose-50 text-rose-700 border-rose-200');
+          const laba = Number(item.laba_bersih) || 0;
+          const theme = getColorfulMarginCardTheme(m, idx);
+          const barWidth = Math.max(8, Math.min(100, Math.round((m / 30) * 100)));
+          const labaLabel = (laba >= 0 ? '+' : '') + fmtIDR(laba, true);
+
           return `
-            <div onclick="loadProductToCalculator('${esc(item.id_produk)}')" class="cursor-pointer p-3.5 rounded-xl border border-slate-200/80 hover:border-blue-300 hover:bg-blue-50/30 transition flex items-center justify-between gap-3">
-              <div class="min-w-0">
-                <p class="text-xs font-extrabold text-slate-900 truncate">${esc(item.nama_barang)}</p>
-                <p class="text-[11px] text-slate-500 mt-0.5">Modal ${fmtIDR(item.harga_modal, true)} &rarr; Jual <strong class="text-slate-700">${fmtIDR(item.harga_jual, true)}</strong></p>
+            <div onclick="openSkuInCalculator('${esc(item.id_produk)}')" class="cursor-pointer p-3.5 sm:p-4 rounded-2xl border ${theme.cardBg} transition-all duration-200 group">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0 flex-1">
+                  <div class="w-8 h-8 rounded-xl ${theme.rankBg} flex items-center justify-center font-extrabold text-xs shrink-0 group-hover:scale-105 transition-transform">
+                    #${idx + 1}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-sm font-extrabold text-slate-900 truncate group-hover:text-[#1e3a8a] transition-colors">${esc(item.nama_barang)}</p>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-600">
+                      <span>Modal <strong class="num font-semibold text-slate-700">${fmtIDR(item.harga_modal, true)}</strong></span>
+                      <span class="text-slate-400">&rarr;</span>
+                      <span class="px-2 py-0.5 rounded-md border ${theme.sellPill} font-bold num">Jual ${fmtIDR(item.harga_jual, true)}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <p class="num text-sm font-extrabold ${theme.profitText}">${labaLabel}</p>
+                  <span class="inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${theme.marginBadge}">
+                    <i class="fa-solid fa-arrow-trend-up text-[9px]"></i>
+                    <span>${fmtPct(m)}</span>
+                  </span>
+                </div>
               </div>
-              <div class="text-right shrink-0">
-                <p class="num text-xs font-extrabold text-emerald-600">+${fmtIDR(item.laba_bersih, true)}</p>
-                <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${badgeCls}">${fmtPct(m)}</span>
+              <div class="mt-2.5 h-1.5 w-full rounded-full ${theme.barTrack} overflow-hidden">
+                <div style="width:${barWidth}%" class="h-full rounded-full ${theme.barFill} transition-all duration-300"></div>
               </div>
             </div>`;
         }).join('');
@@ -2487,6 +2565,56 @@
       updateKasLockBadgeUI();
     }
 
+    function calculateSuggestedPriceForSku(sku, defaultTotalPct, defaultFixFee) {
+      const modalTotal = (Number(sku.harga_modal) || 0) + (Number(sku.biaya_tambahan) || 0);
+      const biayaFix = sku.biaya_fix !== undefined && sku.biaya_fix !== null ? Number(sku.biaya_fix) : (Number(defaultFixFee) || 0);
+      const totalPotonganPct = sku.total_persen !== undefined && sku.total_persen !== null ? Number(sku.total_persen) : (Number(defaultTotalPct) || 0);
+      const totalPotonganDesimal = totalPotonganPct / 100;
+      const targetBuffer = 0.155;
+      const denom = 1 - totalPotonganDesimal - targetBuffer;
+      const currentPrice = Number(sku.harga_jual) || 0;
+
+      let suggestedPrice = currentPrice;
+      if (denom > 0.02) {
+        const rawPrice = (modalTotal + biayaFix) / denom;
+        suggestedPrice = Math.ceil(rawPrice / 500) * 500;
+      } else {
+        suggestedPrice = Math.ceil((currentPrice * 1.15) / 500) * 500;
+      }
+
+      const newPotongan = Math.round(suggestedPrice * totalPotonganDesimal + biayaFix);
+      const newDanaCair = Math.round(suggestedPrice - newPotongan);
+      const newLaba = Math.round(newDanaCair - modalTotal);
+      const newMargin = suggestedPrice > 0 ? Number(((newLaba / suggestedPrice) * 100).toFixed(2)) : 0;
+      const priceDelta = suggestedPrice - currentPrice;
+
+      return {
+        suggestedPrice,
+        priceDelta,
+        newPotongan,
+        newDanaCair,
+        newLaba,
+        newMargin,
+        modalTotal,
+        biayaFix,
+        totalPotonganPct
+      };
+    }
+
+    function toggleMarginRadarFilter(zone) {
+      activeMarginRadarFilter = activeMarginRadarFilter === zone ? null : zone;
+      const s = appState.settings;
+      const totalPct = (Number(s.admin)||0) + (Number(s.live)||0) + (Number(s.ongkir)||0) + (Number(s.promo)||0) + (Number(s.pajak)||0);
+      renderMarginHealthRadar(appState.catalog || [], totalPct, Number(s.fix) || 0);
+    }
+
+    function closeMarginRadarFilter() {
+      activeMarginRadarFilter = null;
+      const s = appState.settings;
+      const totalPct = (Number(s.admin)||0) + (Number(s.live)||0) + (Number(s.ongkir)||0) + (Number(s.promo)||0) + (Number(s.pajak)||0);
+      renderMarginHealthRadar(appState.catalog || [], totalPct, Number(s.fix) || 0);
+    }
+
     function renderMarginHealthRadar(list, totalPct, fixFee) {
       const box = $('dash-margin-radar-box');
       const badge = $('dash-radar-badge');
@@ -2495,94 +2623,255 @@
       if (!list || list.length === 0) {
         badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-slate-100 text-slate-600 shrink-0';
         badge.textContent = 'Belum Ada SKU';
-        box.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500 text-center">Tambahkan produk ke katalog untuk melihat deteksi kesehatan margin otomatis.</div>`;
+        box.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-500 text-center">Tambahkan produk ke katalog untuk melihat deteksi kesehatan margin otomatis.</div>`;
         return;
       }
 
-      const thinSkus = list.filter((p) => (Number(p.margin_persen) || 0) < 15);
-      const healthySkus = list.filter((p) => (Number(p.margin_persen) || 0) >= 15);
-      const sortedRisk = [...list].sort((a, b) => (Number(a.margin_persen) || 0) - (Number(b.margin_persen) || 0));
-      const targetSku = sortedRisk[0];
+      const sehatSkus = list.filter((p) => (Number(p.margin_persen) || 0) >= 15);
+      const waspadaSkus = list.filter((p) => {
+        const m = Number(p.margin_persen) || 0;
+        return m >= 10 && m < 15;
+      });
+      const tipisSkus = list.filter((p) => (Number(p.margin_persen) || 0) < 10);
 
-      const curMargin = Number(targetSku.margin_persen) || 0;
-      const isThin = curMargin < 15;
+      const needOptCount = waspadaSkus.length + tipisSkus.length;
 
-      if (thinSkus.length > 0) {
-        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800 shrink-0';
-        badge.textContent = `${thinSkus.length} Perlu Optimasi`;
+      if (needOptCount > 0) {
+        badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#fef3c7] text-[#92400e] shrink-0';
+        badge.textContent = `${needOptCount} Perlu Optimasi`;
       } else {
-        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 shrink-0';
+        badge.className = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 shrink-0';
         badge.textContent = 'Semua Sehat';
       }
 
-      const costTotal = (Number(targetSku.harga_modal) || 0) + (Number(targetSku.biaya_tambahan) || 0);
-      const pctDecimal = (Number(targetSku.total_persen) || totalPct) / 100;
-      const fixNominal = Number(targetSku.biaya_fix) || fixFee;
-      const denom = 1 - pctDecimal - 0.18;
-      const rawRecPrice = denom > 0.05 ? (costTotal + fixNominal) / denom : (Number(targetSku.harga_jual) || 0) * 1.1;
-      const recPrice = Math.ceil(rawRecPrice / 500) * 500;
-      const recProfit = Math.round(recPrice - (recPrice * pctDecimal + fixNominal) - costTotal);
+      const isSehatActive = activeMarginRadarFilter === 'SEHAT';
+      const isWaspadaActive = activeMarginRadarFilter === 'WASPADA';
+      const isTipisActive = activeMarginRadarFilter === 'TIPIS';
 
-      const healthyPct = Math.round((healthySkus.length / list.length) * 100);
+      const cardsHtml = `
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+          <button type="button" onclick="toggleMarginRadarFilter('SEHAT')" class="rounded-2xl p-3.5 sm:p-4 bg-[#f0fdf4] border ${isSehatActive ? 'border-emerald-500 ring-2 ring-emerald-500/40 shadow-sm' : 'border-emerald-200/80 hover:border-emerald-300'} text-center transition cursor-pointer flex flex-col items-center justify-center">
+            <span class="num text-2xl sm:text-3xl font-extrabold text-[#059669] leading-none">${sehatSkus.length}</span>
+            <span class="text-[11px] sm:text-xs font-bold text-[#047857] mt-2 leading-tight">Sehat (&ge;15%)</span>
+          </button>
+
+          <button type="button" onclick="toggleMarginRadarFilter('WASPADA')" class="rounded-2xl p-3.5 sm:p-4 bg-[#fefce8] border ${isWaspadaActive ? 'border-amber-500 ring-2 ring-amber-500/40 shadow-sm' : 'border-amber-200/80 hover:border-amber-300'} text-center transition cursor-pointer flex flex-col items-center justify-center">
+            <span class="num text-2xl sm:text-3xl font-extrabold text-[#d97706] leading-none">${waspadaSkus.length}</span>
+            <span class="text-[11px] sm:text-xs font-bold text-[#b45309] mt-2 leading-tight">Waspada (10&ndash;14%)</span>
+          </button>
+
+          <button type="button" onclick="toggleMarginRadarFilter('TIPIS')" class="rounded-2xl p-3.5 sm:p-4 bg-[#fff1f2] border ${isTipisActive ? 'border-rose-500 ring-2 ring-rose-500/40 shadow-sm' : 'border-rose-200/80 hover:border-rose-300'} text-center transition cursor-pointer flex flex-col items-center justify-center">
+            <span class="num text-2xl sm:text-3xl font-extrabold text-[#e11d48] leading-none">${tipisSkus.length}</span>
+            <span class="text-[11px] sm:text-xs font-bold text-[#be123c] mt-2 leading-tight">Tipis (&lt;10%)</span>
+          </button>
+        </div>
+      `;
+
+      if (activeMarginRadarFilter) {
+        const zoneConfigs = {
+          SEHAT: {
+            title: 'Daftar SKU Zona Sehat (≥ 15%)',
+            wrapCls: 'bg-[#f0fdf4]/70 border-emerald-200',
+            hdrTextCls: 'text-emerald-900',
+            badgeCls: 'bg-emerald-100 text-emerald-800',
+            insight: 'Produk pada zona ini sudah memiliki margin ideal (≥15%) dan tahan terhadap potongan promo/voucher kampanye marketplace.',
+            items: [...sehatSkus].sort((a, b) => (Number(a.margin_persen) || 0) - (Number(b.margin_persen) || 0)),
+            showRec: false
+          },
+          WASPADA: {
+            title: 'Daftar SKU Zona Waspada (10% – 14,99%)',
+            wrapCls: 'bg-[#fefce8]/85 border-amber-200',
+            hdrTextCls: 'text-amber-900',
+            badgeCls: 'bg-amber-100 text-amber-900',
+            insight: 'Produk pada zona ini masih untung, namun berisiko tergerus jika ada tambahan biaya kampanye atau voucher marketplace. Disarankan naikkan ke target aman ≥15%.',
+            items: [...waspadaSkus].sort((a, b) => (Number(a.margin_persen) || 0) - (Number(b.margin_persen) || 0)),
+            showRec: true
+          },
+          TIPIS: {
+            title: 'Daftar SKU Zona Tipis / Kritis (< 10%)',
+            wrapCls: 'bg-[#fff1f2]/85 border-rose-200',
+            hdrTextCls: 'text-rose-900',
+            badgeCls: 'bg-rose-100 text-rose-800',
+            insight: 'Peringatan: Margin di bawah 10% (termasuk produk minus/rugi) sangat rentan boncos akibat biaya admin & ongkir. Segera terapkan saran harga aman ≥15%.',
+            items: [...tipisSkus].sort((a, b) => (Number(a.margin_persen) || 0) - (Number(b.margin_persen) || 0)),
+            showRec: true
+          }
+        };
+
+        const cfg = zoneConfigs[activeMarginRadarFilter];
+        const listHtml = cfg.items.length === 0
+          ? `<div class="p-4 rounded-xl bg-white/80 border border-slate-200/70 text-center text-xs text-slate-500 font-medium">Tidak ada produk SKU pada kategori ini.</div>`
+          : cfg.items.map((sku) => {
+              const curMargin = Number(sku.margin_persen) || 0;
+              const rec = calculateSuggestedPriceForSku(sku, totalPct, fixFee);
+              const needsBump = cfg.showRec && rec.suggestedPrice > (Number(sku.harga_jual) || 0);
+
+              return `
+                <div class="p-3.5 rounded-xl bg-white border border-slate-200/80 shadow-xs space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <p class="text-xs sm:text-sm font-extrabold text-slate-900 leading-snug">${esc(sku.nama_barang)}</p>
+                    <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold ${cfg.badgeCls} shrink-0">Margin ${fmtPct(curMargin)}</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs text-slate-600">
+                    <span>Jual Saat Ini: <strong class="num text-slate-900">${fmtIDR(sku.harga_jual, true)}</strong></span>
+                    <span>Laba: <strong class="num ${Number(sku.laba_bersih) < 0 ? 'text-rose-600' : 'text-emerald-600'}">${fmtIDR(sku.laba_bersih, true)}</strong></span>
+                  </div>
+                  ${needsBump ? `
+                    <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+                      <span class="text-slate-600">Saran harga (target &ge;15%): <strong class="num text-[#2563eb] font-extrabold">${fmtIDR(rec.suggestedPrice, true)}</strong></span>
+                      <span class="num font-extrabold text-emerald-600">+${fmtIDR(rec.priceDelta, true)}</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-0.5">
+                      <button type="button" onclick="applyInstantPriceToSku('${esc(sku.id_produk)}', ${rec.suggestedPrice})" class="py-2 px-3 rounded-xl bg-[#2563eb] hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
+                        <span>⚡</span><span>Terapkan Harga Ini</span>
+                      </button>
+                      <button type="button" onclick="openSkuInCalculator('${esc(sku.id_produk)}')" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs border border-slate-200 transition flex items-center justify-center">
+                        Buka di Kalkulator
+                      </button>
+                    </div>
+                  ` : `
+                    <div class="pt-2 border-t border-slate-100 flex justify-end">
+                      <button type="button" onclick="openSkuInCalculator('${esc(sku.id_produk)}')" class="py-1.5 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs border border-slate-200 transition">
+                        Buka di Kalkulator
+                      </button>
+                    </div>
+                  `}
+                </div>
+              `;
+            }).join('');
+
+        box.innerHTML = `
+          ${cardsHtml}
+          <div class="rounded-2xl p-4 border ${cfg.wrapCls} space-y-3 animate-fade-in">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wide ${cfg.hdrTextCls}">${cfg.title}</span>
+              <button type="button" onclick="closeMarginRadarFilter()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-bold transition">
+                &times; Tutup Filter
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-600 leading-relaxed bg-white/75 p-2.5 rounded-xl border border-slate-200/60">
+              <i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>${cfg.insight}
+            </p>
+            <div class="space-y-2.5 max-h-[340px] overflow-y-auto pr-0.5">
+              ${listHtml}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const sortedRisk = [...list].sort((a, b) => (Number(a.margin_persen) || 0) - (Number(b.margin_persen) || 0));
+      const targetSku = sortedRisk[0];
+      const curMargin = Number(targetSku.margin_persen) || 0;
+      const isNeedsOpt = curMargin < 15;
+      const rec = calculateSuggestedPriceForSku(targetSku, totalPct, fixFee);
+      const hasHigherSuggestion = isNeedsOpt && rec.suggestedPrice > (Number(targetSku.harga_jual) || 0);
 
       box.innerHTML = `
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between text-xs font-bold">
-            <span class="text-slate-600">Proporsi SKU Sehat (&ge; 15%):</span>
-            <span class="text-emerald-700 font-extrabold">${healthySkus.length} dari ${list.length} SKU (${healthyPct}%)</span>
-          </div>
-          <div class="w-full h-2.5 rounded-full bg-amber-100 overflow-hidden flex">
-            <div style="width:${healthyPct}%" class="bg-emerald-500 transition-all duration-300"></div>
-          </div>
-        </div>
+        ${cardsHtml}
 
-        <div class="p-3.5 rounded-2xl ${isThin ? 'bg-amber-50/75 border border-amber-200/90' : 'bg-emerald-50/70 border border-emerald-200/80'} space-y-2.5">
+        <div class="rounded-2xl p-4 sm:p-5 ${isNeedsOpt ? 'bg-[#fefce8] border border-amber-200/90' : 'bg-[#f0fdf4] border border-emerald-200/90'} space-y-3.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider ${isThin ? 'text-amber-800' : 'text-emerald-800'}">
-              ${isThin ? '⚠️ Prioritas Evaluasi Margin' : '✅ SKU Margin Terendah (Tetap Sehat)'}
+            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider ${isNeedsOpt ? 'text-[#b45309]' : 'text-[#047857]'}">
+              ${isNeedsOpt ? 'PRIORITAS EVALUASI HARGA' : 'SKU MARGIN TERENDAH (AMAN)'}
             </span>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${isThin ? 'bg-amber-200/80 text-amber-950' : 'bg-emerald-200/80 text-emerald-950'}">
+            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${isNeedsOpt ? 'bg-[#fef3c7] text-[#92400e]' : 'bg-emerald-100 text-emerald-800'}">
               Margin ${fmtPct(curMargin)}
             </span>
           </div>
 
-          <div class="flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <p class="text-xs font-extrabold text-slate-900 truncate">${esc(targetSku.nama_barang)}</p>
-              <p class="text-[11px] text-slate-600 mt-0.5">
-                Harga saat ini: <strong>${fmtIDR(targetSku.harga_jual, true)}</strong> (Laba ${fmtIDR(targetSku.laba_bersih, true)})
-              </p>
+          <div class="space-y-1.5">
+            <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">${esc(targetSku.nama_barang)}</h4>
+            <div class="flex items-center justify-between gap-2 text-xs sm:text-[13px] text-slate-600">
+              <span>Jual Saat Ini: <strong class="num text-slate-900 font-bold">${fmtIDR(targetSku.harga_jual, true)}</strong></span>
+              <span>Laba: <strong class="num ${Number(targetSku.laba_bersih) < 0 ? 'text-rose-600' : 'text-emerald-600'} font-extrabold">${fmtIDR(targetSku.laba_bersih, true)}</strong></span>
             </div>
           </div>
 
-          ${isThin && recPrice > (Number(targetSku.harga_jual) || 0) ? `
-            <div class="pt-2 border-t border-amber-200/70 flex flex-wrap items-center justify-between gap-2">
-              <div class="text-[11px] text-slate-700">
-                Saran Jual 18%: <strong class="text-[#1e3a8a]">${fmtIDR(recPrice, true)}</strong>
-                <span class="text-emerald-700 font-bold">(+${fmtIDR(recProfit, true)})</span>
-              </div>
-              <button type="button" onclick="applyRecommendedPriceToSku('${esc(targetSku.id_produk)}', ${recPrice})" class="px-3 py-1.5 rounded-xl bg-[#1e3a8a] hover:bg-blue-950 text-white text-[11px] font-extrabold shadow-sm transition flex items-center gap-1">
-                <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i> Terapkan Harga Ini
+          ${hasHigherSuggestion ? `
+            <div class="pt-3 border-t border-amber-200/75 flex items-center justify-between gap-2 text-xs sm:text-[13px]">
+              <span class="text-slate-600">Saran harga (target &ge;15%): <strong class="num text-[#2563eb] font-extrabold">${fmtIDR(rec.suggestedPrice, true)}</strong></span>
+              <span class="num font-extrabold text-emerald-600">+${fmtIDR(rec.priceDelta, true)}</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+              <button type="button" onclick="applyInstantPriceToSku('${esc(targetSku.id_produk)}', ${rec.suggestedPrice})" class="py-2.5 px-3 rounded-xl bg-[#2563eb] hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
+                <span>⚡</span><span>Terapkan Harga Ini</span>
+              </button>
+              <button type="button" onclick="openSkuInCalculator('${esc(targetSku.id_produk)}')" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs border border-slate-200 transition flex items-center justify-center">
+                Buka di Kalkulator
               </button>
             </div>
-          ` : ''}
+          ` : `
+            <div class="pt-3 border-t border-emerald-200/75 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-emerald-800 font-semibold">Seluruh SKU katalog sudah berada pada margin aman &ge; 15%.</span>
+              <button type="button" onclick="openSkuInCalculator('${esc(targetSku.id_produk)}')" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs border border-slate-200 transition shrink-0">
+                Buka di Kalkulator
+              </button>
+            </div>
+          `}
         </div>
       `;
     }
 
-    function applyRecommendedPriceToSku(idProduk, suggestedPrice) {
-      const p = appState.catalog.find((x) => x.id_produk === idProduk);
-      if (!p) return;
-      loadProductToCalculator(idProduk);
-      $('calc-harga-jual').value = suggestedPrice;
-      calculateFromSellingPrice();
+    function applyInstantPriceToSku(idProduk, suggestedPrice) {
+      const idx = appState.catalog.findIndex((x) => x.id_produk === idProduk);
+      if (idx < 0) return;
+
+      const p = appState.catalog[idx];
+      const s = appState.settings;
+      const defaultTotalPct = (Number(s.admin)||0) + (Number(s.live)||0) + (Number(s.ongkir)||0) + (Number(s.promo)||0) + (Number(s.pajak)||0);
+      const modalTotal = (Number(p.harga_modal) || 0) + (Number(p.biaya_tambahan) || 0);
+      const totalPersen = p.total_persen !== undefined && p.total_persen !== null ? Number(p.total_persen) : defaultTotalPct;
+      const biayaFix = p.biaya_fix !== undefined && p.biaya_fix !== null ? Number(p.biaya_fix) : (Number(s.fix) || 0);
+
+      const newSellingPrice = Math.round(Number(suggestedPrice) || 0);
+      const newTotalPotongan = Math.round(newSellingPrice * (totalPersen / 100) + biayaFix);
+      const newDanaCair = Math.round(newSellingPrice - newTotalPotongan);
+      const newLabaBersih = Math.round(newDanaCair - modalTotal);
+      const newMarginPersen = newSellingPrice > 0 ? Number(((newLabaBersih / newSellingPrice) * 100).toFixed(2)) : 0;
+
+      const updatedItem = Object.assign({}, p, {
+        tanggal_simpan: new Date().toISOString().slice(0, 16).replace('T', ' '),
+        harga_jual: newSellingPrice,
+        total_persen: Number(totalPersen.toFixed(2)),
+        biaya_fix: biayaFix,
+        total_potongan: newTotalPotongan,
+        dana_cair: newDanaCair,
+        laba_bersih: newLabaBersih,
+        margin_persen: newMarginPersen
+      });
+
+      appState.catalog[idx] = updatedItem;
+      persistAppStorage();
+
+      if ($('calc-id-produk').value === idProduk) {
+        $('calc-harga-jual').value = newSellingPrice;
+        calculateFromSellingPrice();
+      }
+
+      renderDashboardHome();
+      renderCatalogTable();
+
+      if (hasBackendConnection()) {
+        inFlightWrites++;
+        updateSyncStatusUI('SYNCING', 'Menyimpan harga baru...');
+        callBackend('saveProductToSheet', updatedItem)
+          .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
+          .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
+      }
+
       notify({
-        icon: 'info',
-        title: 'Rekomendasi Harga Diterapkan',
-        text: `Harga jual ${p.nama_barang} disimulasikan ke ${fmtIDR(suggestedPrice, true)}. Klik "Simpan Produk" untuk menyimpan.`,
-        timer: 2600,
+        icon: 'success',
+        title: 'Harga Berhasil Diterapkan!',
+        text: `${updatedItem.nama_barang} diperbarui menjadi ${fmtIDR(newSellingPrice, true)} (Margin ${fmtPct(newMarginPersen)}).`,
+        timer: 2400,
         showConfirmButton: false
       });
+    }
+
+    function openSkuInCalculator(idProduk) {
+      loadProductToCalculator(idProduk);
     }
 
     // =========================================================
@@ -2733,12 +3022,10 @@
       const marginJual = sellingPrice > 0 ? (netProfit / sellingPrice) * 100 : 0;
       const roiModal = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
 
-      // BEP Price (Harga Impas Laba = 0)
       const denomBep = 1 - fees.percentDecimal;
       const bepPrice = denomBep > 0.01 ? Math.ceil((totalCost + fees.fixFee) / denomBep) : 0;
       $('summary-bep-price').textContent = fmtIDR(bepPrice, true);
 
-      // Visual Composition Bar
       if (sellingPrice > 0) {
         const pCost = Math.max(0, Math.min(100, Math.round((totalCost / sellingPrice) * 100)));
         const pFee = Math.max(0, Math.min(100 - pCost, Math.round((totalDeductions / sellingPrice) * 100)));
@@ -2771,6 +3058,10 @@
         profitEl.className = 'num text-3xl sm:text-4xl font-extrabold text-rose-400 tracking-tight';
       } else if (marginJual < 10) {
         badge.textContent = 'Margin Tipis';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0';
+        profitEl.className = 'num text-3xl sm:text-4xl font-extrabold text-amber-300 tracking-tight';
+      } else if (marginJual < 15) {
+        badge.textContent = 'Waspada (<15%)';
         badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0';
         profitEl.className = 'num text-3xl sm:text-4xl font-extrabold text-amber-300 tracking-tight';
       } else {
@@ -2844,12 +3135,11 @@
       const idx = appState.catalog.findIndex((x) => x.id_produk === item.id_produk);
       if (idx >= 0) appState.catalog[idx] = item;
       else appState.catalog.unshift(item);
+
       persistAppStorage();
       $('badge-catalog-count').textContent = appState.catalog.length;
-      $('calc-id-produk').value = '';
-      $('editing-product-badge').classList.add('hidden');
-      renderCatalogTable();
-      renderDashboardHome();
+      $('calc-id-produk').value = item.id_produk;
+      $('editing-product-badge').classList.remove('hidden');
 
       if (hasBackendConnection()) {
         inFlightWrites++;
@@ -2858,100 +3148,102 @@
           .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
           .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
       }
+      renderDashboardHome();
       notify({ icon: 'success', title: 'Tersimpan ke Katalog!', timer: 1200, showConfirmButton: false });
     }
 
     // =========================================================
-    // KATALOG PRODUK & EKSPOR CSV
+    // KATALOG PRODUK + SORTING + EKSPOR CSV
     // =========================================================
-    let catalogSearchTimer = null;
+    let catSearchTimer = null;
     function debouncedRenderCatalog() {
-      clearTimeout(catalogSearchTimer);
-      catalogSearchTimer = setTimeout(renderCatalogTable, 120);
+      clearTimeout(catSearchTimer);
+      catSearchTimer = setTimeout(renderCatalogTable, 120);
     }
 
     function renderCatalogTable() {
-      const q = ($('search-catalog').value || '').toLowerCase();
-      const sortMode = $('sort-catalog').value || 'NEWEST';
-      let list = appState.catalog.filter((p) => p.nama_barang.toLowerCase().includes(q));
+      const tbody = $('catalog-table-body');
+      const kw = ($('search-catalog').value || '').toLowerCase().trim();
+      const sortBy = ($('sort-catalog') && $('sort-catalog').value) || 'NEWEST';
+      let list = appState.catalog.filter((p) => (p.nama_barang || '').toLowerCase().includes(kw));
 
-      if (sortMode === 'PROFIT_DESC') list.sort((a, b) => (Number(b.laba_bersih) || 0) - (Number(a.laba_bersih) || 0));
-      else if (sortMode === 'MARGIN_DESC') list.sort((a, b) => (Number(b.margin_persen) || 0) - (Number(a.margin_persen) || 0));
-      else if (sortMode === 'PRICE_DESC') list.sort((a, b) => (Number(b.harga_jual) || 0) - (Number(a.harga_jual) || 0));
+      if (sortBy === 'PROFIT_DESC') list = [...list].sort((a, b) => (Number(b.laba_bersih) || 0) - (Number(a.laba_bersih) || 0));
+      else if (sortBy === 'MARGIN_DESC') list = [...list].sort((a, b) => (Number(b.margin_persen) || 0) - (Number(a.margin_persen) || 0));
+      else if (sortBy === 'PRICE_DESC') list = [...list].sort((a, b) => (Number(b.harga_jual) || 0) - (Number(a.harga_jual) || 0));
 
       $('cat-kpi-count').textContent = appState.catalog.length;
       if (appState.catalog.length > 0) {
-        const avg = appState.catalog.reduce((s, p) => s + (Number(p.margin_persen) || 0), 0) / appState.catalog.length;
-        const maxProfit = Math.max(...appState.catalog.map((p) => Number(p.laba_bersih) || 0));
+        const avg = appState.catalog.reduce((s, x) => s + (Number(x.margin_persen) || 0), 0) / appState.catalog.length;
+        const maxP = Math.max(...appState.catalog.map((x) => Number(x.laba_bersih) || 0));
         $('cat-kpi-avg-margin').textContent = fmtPct(avg);
-        $('cat-kpi-top-profit').textContent = fmtIDR(maxProfit, true);
+        $('cat-kpi-top-profit').textContent = fmtIDR(maxP, true);
       } else {
         $('cat-kpi-avg-margin').textContent = '0%';
         $('cat-kpi-top-profit').textContent = 'Rp 0';
       }
 
-      const tbody = $('catalog-table-body');
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-slate-400">Belum ada produk tersimpan.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-slate-400 font-medium">Tidak ada produk yang ditemukan.</td></tr>';
         return;
       }
+
       tbody.innerHTML = list.map((p) => {
-        const badgeClass = p.laba_bersih < 0 ? 'bg-rose-50 text-rose-700' : (p.margin_persen < 10 ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700');
-        return `<tr class="hover:bg-slate-50/80 transition">
-          <td class="py-3.5 px-4 font-bold text-slate-900">${esc(p.nama_barang)}</td>
-          <td class="py-3.5 px-4 text-right num text-slate-600">${fmtIDR(p.harga_modal + p.biaya_tambahan, true)}</td>
-          <td class="py-3.5 px-4 text-right num font-extrabold text-[#1e3a8a]">${fmtIDR(p.harga_jual, true)}</td>
-          <td class="py-3.5 px-4 text-right num text-rose-600">-${fmtIDR(p.total_potongan, true)}</td>
-          <td class="py-3.5 px-4 text-right num font-semibold text-slate-700">${fmtIDR(p.dana_cair, true)}</td>
-          <td class="py-3.5 px-4 text-right num font-extrabold ${p.laba_bersih < 0 ? 'text-rose-600' : 'text-emerald-600'}">${fmtIDR(p.laba_bersih, true)}</td>
-          <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${badgeClass}">${fmtPct(p.margin_persen)}</span></td>
-          <td class="py-3.5 px-4 text-center">
-            <button onclick="loadProductToCalculator('${esc(p.id_produk)}')" class="p-1.5 rounded-lg bg-blue-50 text-[#1e3a8a] hover:bg-blue-100 mr-1" title="Simulasikan"><i class="fa-solid fa-pen-to-square"></i></button>
-            <button onclick="deleteProduct('${esc(p.id_produk)}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>
-          </td>
-        </tr>`;
+        const isPos = (Number(p.laba_bersih) || 0) >= 0;
+        const m = Number(p.margin_persen) || 0;
+        const mCls = m >= 15 ? 'bg-emerald-50 text-emerald-700' : (m >= 10 ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-700');
+        return `
+          <tr class="hover:bg-blue-50/40 transition">
+            <td class="py-3.5 px-4"><p class="font-bold text-slate-900">${esc(p.nama_barang)}</p><span class="text-[10px] text-slate-400">${esc(p.id_produk)}</span></td>
+            <td class="num py-3.5 px-4 text-right font-medium text-slate-600">${fmtIDR((Number(p.harga_modal)||0) + (Number(p.biaya_tambahan)||0), true)}</td>
+            <td class="num py-3.5 px-4 text-right font-extrabold text-[#1e3a8a]">${fmtIDR(p.harga_jual, true)}</td>
+            <td class="num py-3.5 px-4 text-right font-semibold text-rose-600">-${fmtIDR(p.total_potongan, true)}</td>
+            <td class="num py-3.5 px-4 text-right font-bold text-slate-700">${fmtIDR(p.dana_cair, true)}</td>
+            <td class="num py-3.5 px-4 text-right font-extrabold ${isPos ? 'text-emerald-600' : 'text-rose-600'}">${fmtIDR(p.laba_bersih, true)}</td>
+            <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${mCls}">${fmtPct(m)}</span></td>
+            <td class="py-3.5 px-4 text-center">
+              <div class="inline-flex items-center gap-1.5">
+                <button onclick="loadProductToCalculator('${esc(p.id_produk)}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1e3a8a] font-bold text-[11px] transition">Edit</button>
+                <button onclick="deleteProductFromCatalog('${esc(p.id_produk)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] transition">Hapus</button>
+              </div>
+            </td>
+          </tr>`;
       }).join('');
     }
 
     function exportCatalogToCSV() {
-      if (!appState.catalog || appState.catalog.length === 0) {
-        notify({ icon: 'info', title: 'Katalog Kosong', text: 'Belum ada data produk untuk diekspor.' });
+      if (!appState.catalog.length) {
+        notify({ icon: 'warning', title: 'Katalog Kosong', text: 'Belum ada produk untuk diekspor.' });
         return;
       }
-      const headers = ['ID Produk', 'Tanggal Simpan', 'Nama Barang', 'Harga Modal', 'Biaya Tambahan', 'Harga Jual', 'Total Potongan (%)', 'Biaya Fix', 'Total Potongan (Rp)', 'Dana Cair', 'Laba Bersih', 'Margin (%)'];
-      const rows = appState.catalog.map((p) => [
-        p.id_produk, p.tanggal_simpan, `"${String(p.nama_barang).replace(/"/g, '""')}"`,
-        p.harga_modal, p.biaya_tambahan, p.harga_jual, p.total_persen, p.biaya_fix,
-        p.total_potongan, p.dana_cair, p.laba_bersih, p.margin_persen
-      ]);
-      const csv = '\uFEFF' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
+      const rows = [['ID Produk', 'Nama Barang', 'Harga Modal', 'Biaya Tambahan', 'Harga Jual', 'Total Potongan', 'Dana Cair', 'Laba Bersih', 'Margin (%)']];
+      appState.catalog.forEach((p) => {
+        rows.push([p.id_produk, p.nama_barang, p.harga_modal, p.biaya_tambahan, p.harga_jual, p.total_potongan, p.dana_cair, p.laba_bersih, p.margin_persen]);
+      });
+      const csv = '\uFEFF' + rows.map((r) => r.map((v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\n');
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `Katalog_Profit_ArtaaGrosir_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = 'Katalog_Laba_Artaa_Grosir.csv';
       a.click();
-      URL.revokeObjectURL(url);
     }
 
     function loadProductToCalculator(idProduk) {
       const p = appState.catalog.find((x) => x.id_produk === idProduk);
       if (!p) return;
       $('calc-id-produk').value = p.id_produk;
-      $('editing-product-badge').classList.remove('hidden');
       $('calc-nama-barang').value = p.nama_barang;
       $('calc-harga-modal').value = p.harga_modal;
-      $('calc-biaya-tambahan').value = p.biaya_tambahan;
+      $('calc-biaya-tambahan').value = p.biaya_tambahan || 0;
       $('calc-harga-jual').value = p.harga_jual;
-      switchTab('tab-calculator');
+      $('editing-product-badge').classList.remove('hidden');
       calculateFromSellingPrice();
+      switchTab('tab-calculator');
     }
 
-    function deleteProduct(idProduk) {
+    function deleteProductFromCatalog(idProduk) {
       askConfirmation({
         title: 'Hapus Produk Katalog?',
-        message: 'Data harga produk ini akan dihapus permanen dari katalog & Google Sheets.',
-        confirmText: 'Ya, Hapus',
+        message: 'Produk ini akan dihapus secara permanen dari katalog dan Google Spreadsheet.',
+        confirmText: 'Ya, Hapus Produk',
         onConfirm: () => {
           appState.catalog = appState.catalog.filter((x) => x.id_produk !== idProduk);
           persistAppStorage();
@@ -2960,6 +3252,7 @@
           renderDashboardHome();
           if (hasBackendConnection()) {
             inFlightWrites++;
+            updateSyncStatusUI('SYNCING', 'Menghapus produk...');
             callBackend('deleteProductFromSheet', idProduk)
               .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
               .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
@@ -2970,22 +3263,23 @@
     }
 
     // =========================================================
-    // PENGATURAN POTONGAN DEFAULT
+    // PENGATURAN DEFAULT POTONGAN
     // =========================================================
     function applyDefaultSettingsToInputs() {
       const s = appState.settings;
-      $('val-admin').value = Number(s.admin).toFixed(2);
-      $('val-live').value = Number(s.live).toFixed(2);
-      $('val-ongkir').value = Number(s.ongkir).toFixed(2);
-      $('val-promo').value = Number(s.promo).toFixed(2);
-      $('val-pajak').value = Number(s.pajak).toFixed(2);
-      $('val-fix').value = Number(s.fix);
-      $('set-admin').value = Number(s.admin).toFixed(2);
-      $('set-live').value = Number(s.live).toFixed(2);
-      $('set-ongkir').value = Number(s.ongkir).toFixed(2);
-      $('set-promo').value = Number(s.promo).toFixed(2);
-      $('set-pajak').value = Number(s.pajak).toFixed(2);
-      $('set-fix').value = Number(s.fix);
+      $('set-admin').value = s.admin;
+      $('set-live').value = s.live;
+      $('set-ongkir').value = s.ongkir;
+      $('set-promo').value = s.promo;
+      $('set-pajak').value = s.pajak;
+      $('set-fix').value = s.fix;
+
+      $('val-admin').value = s.admin;
+      $('val-live').value = s.live;
+      $('val-ongkir').value = s.ongkir;
+      $('val-promo').value = s.promo;
+      $('val-pajak').value = s.pajak;
+      $('val-fix').value = s.fix;
     }
 
     function handleSaveDefaultSettings(e) {
@@ -3004,6 +3298,7 @@
       renderDashboardHome();
       if (hasBackendConnection()) {
         inFlightWrites++;
+        updateSyncStatusUI('SYNCING', 'Menyimpan pengaturan...');
         callBackend('saveDefaultSettingsToSheet', appState.settings)
           .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
           .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
@@ -3012,20 +3307,20 @@
     }
 
     // =========================================================
-    // KELOLA PENGGUNA & APPROVAL
+    // KELOLA PENGGUNA & APPROVAL ADMIN
     // =========================================================
     function updatePendingBadgesUI() {
-      const pending = appState.users.filter((u) => (u.status || 'ACTIVE').toUpperCase() === 'PENDING').length;
-      const d = $('badge-pending-desk');
-      const m = $('badge-pending-mob');
+      const pendingCount = appState.users.filter((u) => (u.status || 'ACTIVE').toUpperCase() === 'PENDING').length;
+      const bDesk = $('badge-pending-desk');
+      const bMob = $('badge-pending-mob');
       const banner = $('pending-approval-banner');
-      if (pending > 0) {
-        d.textContent = pending; d.classList.remove('hidden');
-        m.textContent = pending; m.classList.remove('hidden');
-        if (banner) { banner.classList.remove('hidden'); $('pending-banner-count').textContent = pending; }
+      if (pendingCount > 0) {
+        if (bDesk) { bDesk.textContent = pendingCount; bDesk.classList.remove('hidden'); }
+        if (bMob) { bMob.textContent = pendingCount; bMob.classList.remove('hidden'); }
+        if (banner) { banner.classList.remove('hidden'); $('pending-banner-count').textContent = pendingCount; }
       } else {
-        d.classList.add('hidden');
-        m.classList.add('hidden');
+        if (bDesk) bDesk.classList.add('hidden');
+        if (bMob) bMob.classList.add('hidden');
         if (banner) banner.classList.add('hidden');
       }
     }
@@ -3034,65 +3329,40 @@
       const tbody = $('users-table-body');
       tbody.innerHTML = appState.users.map((u) => {
         const isPending = (u.status || 'ACTIVE').toUpperCase() === 'PENDING';
-        const isAdmin = u.role === 'admin';
-        return `<tr class="${isPending ? 'bg-amber-50/60' : 'hover:bg-slate-50'}">
-          <td class="py-3.5 px-4 font-mono text-[11px] text-slate-400">${esc(u.id_user)}</td>
-          <td class="py-3.5 px-4 font-bold text-slate-900">${esc(u.nama_lengkap)}</td>
-          <td class="py-3.5 px-4 font-semibold text-[#1e3a8a]">${esc(u.username)}</td>
-          <td class="py-3.5 px-4 font-mono text-slate-500">${esc(u.password)}</td>
-          <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isAdmin ? 'bg-blue-100 text-[#1e3a8a]' : 'bg-slate-100 text-slate-700'}">${isAdmin ? 'Administrator' : 'Staf'}</span></td>
-          <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${isPending ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">${isPending ? 'PENDING' : 'ACTIVE'}</span></td>
-          <td class="py-3.5 px-4 text-center">
-            ${isPending ? `<button onclick="approveUser('${esc(u.id_user)}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold mr-1">Setujui</button>` : ''}
-            <button onclick="openUserModal('${esc(u.id_user)}')" class="p-1.5 rounded-lg bg-blue-50 text-[#1e3a8a] mr-1" title="Edit"><i class="fa-solid fa-pen"></i></button>
-            ${u.id_user !== 'USR-01' ? `<button onclick="deleteUser('${esc(u.id_user)}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-600" title="Hapus"><i class="fa-solid fa-trash"></i></button>` : ''}
-          </td>
-        </tr>`;
+        const isAdmin = (u.role || 'staf').toLowerCase() === 'admin';
+        const pwdMasked = u.password === '******' ? '••••••' : esc(u.password);
+        return `
+          <tr class="${isPending ? 'bg-amber-50/70' : 'hover:bg-slate-50'}">
+            <td class="py-3.5 px-4 font-bold text-slate-500">${esc(u.id_user)}</td>
+            <td class="py-3.5 px-4 font-bold text-slate-900">${esc(u.nama_lengkap)}</td>
+            <td class="py-3.5 px-4 font-semibold text-[#1e3a8a]">${esc(u.username)}</td>
+            <td class="py-3.5 px-4 font-mono text-slate-500">${pwdMasked}</td>
+            <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isAdmin ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-700'}">${isAdmin ? 'Administrator' : 'Staf'}</span></td>
+            <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isPending ? 'bg-amber-200 text-amber-900' : 'bg-emerald-100 text-emerald-800'}">${isPending ? 'PENDING' : 'ACTIVE'}</span></td>
+            <td class="py-3.5 px-4 text-center">
+              <div class="inline-flex items-center gap-1.5">
+                ${isPending ? `<button onclick="approveUserAccount('${esc(u.id_user)}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-[11px]">Setujui</button>` : ''}
+                <button onclick="openUserModal('${esc(u.id_user)}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-[#1e3a8a] font-bold text-[11px]">Edit</button>
+                ${u.id_user !== 'USR-01' ? `<button onclick="deleteUserAccount('${esc(u.id_user)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 font-bold text-[11px]">Hapus</button>` : ''}
+              </div>
+            </td>
+          </tr>`;
       }).join('');
     }
 
-    function approveUser(idUser) {
-      const idx = appState.users.findIndex((u) => u.id_user === idUser);
-      if (idx < 0) return;
-      appState.users[idx].status = 'ACTIVE';
-      persistAppStorage();
-      updatePendingBadgesUI();
-      renderUsersTable();
-      if (hasBackendConnection()) {
-        inFlightWrites++;
-        callBackend('approveUserInSheet', idUser)
-          .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
-          .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
-      }
-      notify({ icon: 'success', title: 'Akun Disetujui!', timer: 1100, showConfirmButton: false });
-    }
-
-    function approveAllPendingUsers() {
-      appState.users.forEach((u) => {
-        if ((u.status || '').toUpperCase() === 'PENDING') {
-          u.status = 'ACTIVE';
-          if (hasBackendConnection()) {
-            callBackend('approveUserInSheet', u.id_user).catch(() => {});
-          }
-        }
-      });
-      persistAppStorage();
-      updatePendingBadgesUI();
-      renderUsersTable();
-      notify({ icon: 'success', title: 'Semua Akun Diaktifkan!', timer: 1100, showConfirmButton: false });
-    }
-
-    function openUserModal(idUser) {
+    function openUserModal(userId) {
+      $('user-modal').classList.remove('hidden');
       $('form-user-role-wrapper').classList.remove('hidden');
-      if (idUser) {
-        const u = appState.users.find((x) => x.id_user === idUser);
+      if (userId) {
+        const u = appState.users.find((x) => x.id_user === userId);
         if (!u) return;
-        $('user-modal-title').textContent = 'Edit Pengguna';
+        $('user-modal-title').textContent = 'Edit Akun Pengguna';
         $('form-user-id').value = u.id_user;
         $('form-user-nama').value = u.nama_lengkap;
         $('form-user-username').value = u.username;
-        $('form-user-password').value = u.password;
-        $('form-user-role').value = u.role;
+        $('form-user-password').value = u.password === '******' ? '' : u.password;
+        $('form-user-password').placeholder = u.password === '******' ? 'Isi untuk mengubah password' : '';
+        $('form-user-role').value = u.role || 'staf';
         $('form-user-status').value = u.status || 'ACTIVE';
       } else {
         $('user-modal-title').textContent = 'Tambah Pengguna Baru';
@@ -3100,10 +3370,10 @@
         $('form-user-nama').value = '';
         $('form-user-username').value = '';
         $('form-user-password').value = '';
+        $('form-user-password').placeholder = '';
         $('form-user-role').value = 'staf';
         $('form-user-status').value = 'ACTIVE';
       }
-      $('user-modal').classList.remove('hidden');
     }
 
     function openEditMyProfileModal() {
@@ -3117,22 +3387,23 @@
 
     function handleSaveUserSubmit(e) {
       e.preventDefault();
-      const id = $('form-user-id').value || 'USR-' + Math.floor(100 + Math.random() * 900);
+      const id = $('form-user-id').value;
+      const existing = id ? appState.users.find((x) => x.id_user === id) : null;
+      const rawPwd = $('form-user-password').value.trim();
       const userObj = {
-        id_user: id,
+        id_user: id || 'USR-' + Math.floor(100 + Math.random() * 900),
         nama_lengkap: $('form-user-nama').value.trim(),
         username: $('form-user-username').value.trim(),
-        password: $('form-user-password').value.trim(),
+        password: rawPwd || (existing ? existing.password : '123456'),
         role: $('form-user-role').value,
-        status: $('form-user-status').value,
-        tanggal_daftar: new Date().toISOString().slice(0, 16).replace('T', ' ')
+        status: $('form-user-status').value
       };
-      const idx = appState.users.findIndex((x) => x.id_user === id);
-      if (idx >= 0) appState.users[idx] = userObj;
+      const idx = appState.users.findIndex((x) => x.id_user === userObj.id_user);
+      if (idx >= 0) appState.users[idx] = Object.assign({}, appState.users[idx], userObj);
       else appState.users.push(userObj);
 
-      if (currentUser && currentUser.id_user === id) {
-        currentUser = userObj;
+      if (currentUser && currentUser.id_user === userObj.id_user) {
+        currentUser = Object.assign({}, currentUser, userObj);
         updateUserProfileHeader();
       }
       persistAppStorage();
@@ -3141,6 +3412,7 @@
       closeUserModal();
       if (hasBackendConnection()) {
         inFlightWrites++;
+        updateSyncStatusUI('SYNCING', 'Menyimpan pengguna...');
         callBackend('saveUserToSheet', userObj)
           .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
           .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
@@ -3148,73 +3420,257 @@
       notify({ icon: 'success', title: 'Data Pengguna Disimpan!', timer: 1100, showConfirmButton: false });
     }
 
-    function deleteUser(idUser) {
+    function approveUserAccount(userId) {
+      const idx = appState.users.findIndex((x) => x.id_user === userId);
+      if (idx < 0) return;
+      appState.users[idx].status = 'ACTIVE';
+      persistAppStorage();
+      updatePendingBadgesUI();
+      renderUsersTable();
+      if (hasBackendConnection()) {
+        inFlightWrites++;
+        updateSyncStatusUI('SYNCING', 'Menyetujui akun...');
+        callBackend('saveUserToSheet', appState.users[idx])
+          .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
+          .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
+      }
+      notify({ icon: 'success', title: 'Akun Disetujui!', timer: 1100, showConfirmButton: false });
+    }
+
+    function approveAllPendingUsers() {
+      appState.users.forEach((u) => {
+        if ((u.status || '').toUpperCase() === 'PENDING') {
+          u.status = 'ACTIVE';
+          if (hasBackendConnection()) {
+            inFlightWrites++;
+            callBackend('saveUserToSheet', u)
+              .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
+              .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
+          }
+        }
+      });
+      persistAppStorage();
+      updatePendingBadgesUI();
+      renderUsersTable();
+      notify({ icon: 'success', title: 'Semua Akun Disetujui!', timer: 1200, showConfirmButton: false });
+    }
+
+    function deleteUserAccount(userId) {
       askConfirmation({
-        title: 'Hapus Pengguna?',
-        message: 'Akun pengguna ini akan dihapus permanen dari sistem.',
-        confirmText: 'Ya, Hapus',
+        title: 'Hapus Akun Pengguna?',
+        message: 'Akun pengguna ini akan dihapus secara permanen dari sistem.',
+        confirmText: 'Ya, Hapus Akun',
         onConfirm: () => {
-          appState.users = appState.users.filter((x) => x.id_user !== idUser);
+          appState.users = appState.users.filter((x) => x.id_user !== userId);
           persistAppStorage();
           updatePendingBadgesUI();
           renderUsersTable();
           if (hasBackendConnection()) {
             inFlightWrites++;
-            callBackend('deleteUserFromSheet', idUser)
+            updateSyncStatusUI('SYNCING', 'Menghapus pengguna...');
+            callBackend('deleteUserFromSheet', userId)
               .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
               .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
           }
-          notify({ icon: 'success', title: 'Pengguna Dihapus', timer: 1100, showConfirmButton: false });
         }
       });
     }
 
     // =========================================================
-    // KAS KEUANGAN MODULE
+    // KAS KEUANGAN TOKO (ENGINE LENGKAP + UPLOAD BUKTI HD)
     // =========================================================
-    function setKasLoading(on, txt) {
-      const ov = $('loadingOverlay');
-      if (txt) $('loadingText').textContent = txt;
-      ov.classList.toggle('hidden', !on);
+    let kasSearchTimer = null;
+    function debouncedRenderKasTable() {
+      clearTimeout(kasSearchTimer);
+      kasSearchTimer = setTimeout(renderTable, 120);
     }
 
-    function renderKasTableSkeleton() {
-      const tbody = $('tableBody');
-      if (!tbody) return;
-      let rows = '';
-      for (let i = 0; i < 6; i++) {
-        rows += `<tr>
-          <td class="px-4 py-3.5"><div class="skeleton-bar h-3.5 w-6"></div></td>
-          <td class="px-4 py-3.5"><div class="skeleton-bar h-6 w-28 rounded-lg"></div></td>
-          <td class="px-4 py-3.5"><div class="skeleton-bar h-3.5 w-44 mb-1.5"></div><div class="skeleton-bar h-4 w-24"></div></td>
-          <td class="px-4 py-3.5 text-right"><div class="skeleton-bar h-3.5 w-20 ml-auto"></div></td>
-          <td class="px-4 py-3.5 text-right"><div class="skeleton-bar h-3.5 w-20 ml-auto"></div></td>
-          <td class="px-4 py-3.5 text-right"><div class="skeleton-bar h-3.5 w-24 ml-auto"></div></td>
-          <td class="px-4 py-3.5 text-center"><div class="skeleton-bar h-6 w-16 mx-auto rounded-lg"></div></td>
-          <td class="px-4 py-3.5 text-center"><div class="skeleton-bar h-4 w-20 mx-auto"></div></td>
-        </tr>`;
+    function setLoading(show, text) {
+      if (text) $('loadingText').textContent = text;
+      $('loadingOverlay').classList.toggle('hidden', !show);
+    }
+
+    function setBgUpload(show, text) {
+      if (text) $('bgUploadText').textContent = text;
+      $('bgUploadPill').classList.toggle('hidden', !show);
+    }
+
+    function parseDateToISO(str) {
+      if (!str) return '';
+      const s = String(str).trim();
+      const m = s.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+      if (m) {
+        const d = m[1].padStart(2, '0');
+        const idx = BULAN_ID.findIndex((b) => b.toLowerCase() === m[2].toLowerCase());
+        if (idx !== -1) return `${m[3]}-${String(idx + 1).padStart(2, '0')}-${d}`;
       }
-      tbody.innerHTML = rows;
+      const mShort = s.match(/(\d{1,2})\.(\d{1,2})\.(\d{2,4})/);
+      if (mShort) {
+        const d = mShort[1].padStart(2, '0');
+        const mo = mShort[2].padStart(2, '0');
+        const yr = mShort[3].length === 2 ? '20' + mShort[3] : mShort[3];
+        return `${yr}-${mo}-${d}`;
+      }
+      return '';
+    }
+
+    function formatKasDateShort(str) {
+      if (!str) return '-';
+      const s = String(str).trim();
+      const m = s.match(/^([A-Za-z]+),?\s+(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/);
+      if (m) {
+        const idx = BULAN_ID.findIndex((b) => b.toLowerCase() === m[3].toLowerCase());
+        if (idx !== -1) {
+          const dd = m[2].padStart(2, '0');
+          const mm = String(idx + 1).padStart(2, '0');
+          const yy = m[4].slice(-2);
+          return `${m[1]} - ${dd}.${mm}.${yy}`;
+        }
+      }
+      return s;
+    }
+
+    function formatISOToIndo(iso) {
+      if (!iso) return '';
+      const p = iso.split('-');
+      const d = new Date(+p[0], +p[1] - 1, +p[2]);
+      return `${HARI_ID[d.getDay()]}, ${String(d.getDate()).padStart(2, '0')} ${BULAN_ID[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function getTodayISO() {
+      const n = new Date();
+      return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+    }
+
+    function loadKasData(targetSheet, silent) {
+      const requested = targetSheet || currentSheetName || '';
+      if (requested && kasCacheBySheet[requested]) {
+        applyKasDashboard(kasCacheBySheet[requested]);
+      } else if (!requested) {
+        const cachedKeys = Object.keys(kasCacheBySheet);
+        if (cachedKeys.length > 0) applyKasDashboard(kasCacheBySheet[cachedKeys[0]]);
+      }
+
+      if (!hasBackendConnection()) {
+        if (!kasDashboardData) {
+          const fallbackName = `${BULAN_ID[new Date().getMonth()]} ${new Date().getFullYear()}`;
+          applyKasDashboard({
+            sheetName: fallbackName,
+            sheets: [{ name: fallbackName, isClosed: false }],
+            isClosed: false,
+            proofFolderUrl: '',
+            summary: { saldoKas: 0, totalPemasukan: 0, pemasukanCount: 0, totalPengeluaran: 0, netFlow: 0 },
+            transactions: []
+          });
+        }
+        return;
+      }
+
+      if (!silent && !kasDashboardData) setLoading(true, 'Memuat data kas...');
+      callBackend('getDashboardData', requested)
+        .then((res) => {
+          setLoading(false);
+          if (inFlightWrites === 0) applyKasDashboard(res);
+        })
+        .catch((err) => {
+          setLoading(false);
+          if (!kasDashboardData) notify({ icon: 'error', title: 'Gagal Memuat Kas', text: err.message });
+        });
+    }
+
+    function normalizeKasDashboardData(data) {
+      if (!data) return;
+      const rawSummary = data.summary || {};
+      const txs = Array.isArray(data.transactions) ? data.transactions : [];
+
+      let calcMasuk = 0;
+      let calcMasukCount = 0;
+      let calcKeluar = 0;
+      let lastSaldo = 0;
+
+      txs.forEach((t, idx) => {
+        const isOpening = idx === 0 && /sisa\s*saldo/i.test(String(t.keterangan || ''));
+        const pIn = Number(t.pemasukan) || 0;
+        const bMod = Number(t.belanjaModal) || 0;
+        const bOng = Number(t.ongkir) || 0;
+        const bTok = Number(t.pengeluaranToko) || 0;
+        const bRum = Number(t.rumahTangga) || 0;
+        const pOut = Number(t.debit) || (bMod + bOng + bTok + bRum);
+
+        calcMasuk += pIn;
+        if (pIn > 0 && !isOpening) {
+          calcMasukCount++;
+        }
+        calcKeluar += pOut;
+        if (t.saldoKas !== undefined && t.saldoKas !== null) {
+          lastSaldo = Number(t.saldoKas) || 0;
+        }
+      });
+
+      const totalPemasukan = rawSummary.totalPemasukan !== undefined && rawSummary.totalPemasukan !== null
+        ? (Number(rawSummary.totalPemasukan) || 0)
+        : calcMasuk;
+
+      const totalPengeluaran = rawSummary.totalPengeluaran !== undefined && rawSummary.totalPengeluaran !== null
+        ? (Number(rawSummary.totalPengeluaran) || 0)
+        : calcKeluar;
+
+      let pemasukanCount = 0;
+      if (txs.length > 0) {
+        pemasukanCount = calcMasukCount;
+        if (pemasukanCount === 0 && typeof rawSummary.pemasukanCount === 'number' && !isNaN(rawSummary.pemasukanCount)) {
+          pemasukanCount = rawSummary.pemasukanCount;
+        }
+      } else if (typeof rawSummary.pemasukanCount === 'number' && !isNaN(rawSummary.pemasukanCount)) {
+        pemasukanCount = rawSummary.pemasukanCount;
+      }
+
+      const saldoKas = rawSummary.saldoKas !== undefined && rawSummary.saldoKas !== null
+        ? (Number(rawSummary.saldoKas) || 0)
+        : lastSaldo;
+
+      const netFlow = totalPemasukan - totalPengeluaran;
+
+      data.summary = {
+        saldoKas: saldoKas,
+        totalPemasukan: totalPemasukan,
+        pemasukanCount: pemasukanCount,
+        totalPengeluaran: totalPengeluaran,
+        netFlow: netFlow
+      };
     }
 
     function applyKasDashboard(data) {
+      if (!data) return;
+      normalizeKasDashboardData(data);
       kasDashboardData = data;
-      currentSheetName = data.sheetName;
+      const activePeriodName = String(data.sheetName || currentSheetName || `${BULAN_ID[new Date().getMonth()]} ${new Date().getFullYear()}`).trim();
+      data.sheetName = activePeriodName;
+      currentSheetName = activePeriodName;
       kasCacheBySheet[currentSheetName] = data;
       persistKasCache();
 
-      const sel = $('monthSelector');
-      const closed = new Set(data.closedSheets || []);
-      sel.innerHTML = (data.sheets || []).map((name) =>
-        `<option value="${esc(name)}" ${name === currentSheetName ? 'selected' : ''}>${closed.has(name) ? '🔒 ' : ''}${esc(name)}</option>`
-      ).join('');
+      $('sheetNameLabel').textContent = activePeriodName;
+      $('txCount').textContent = (data.transactions || []).length;
 
-      const isClosed = Boolean(data.isClosed);
-      $('sheetNameLabel').textContent = currentSheetName;
-      $('txCount').textContent = data.transactions.length;
-      $('closedBadgeHeader').classList.toggle('hidden', !isClosed);
-      $('closedBanner').classList.toggle('hidden', !isClosed);
-      $('addTxBtn').classList.toggle('hidden', isClosed);
+      let visibleSheets = Array.isArray(data.sheets) ? data.sheets.filter((s) => s && s.name) : [];
+      if (!visibleSheets.some((s) => s.name === activePeriodName)) {
+        visibleSheets = [{ name: activePeriodName, isClosed: Boolean(data.isClosed) }, ...visibleSheets];
+      }
+      data.sheets = visibleSheets;
+
+      const monthSel = $('monthSelector');
+      if (monthSel) {
+        monthSel.innerHTML = visibleSheets.map((s) =>
+          `<option value="${esc(s.name)}" ${s.name === activePeriodName ? 'selected' : ''}>${s.isClosed ? '🔒 ' : ''}${esc(s.name)}</option>`
+        ).join('');
+        monthSel.value = activePeriodName;
+      }
+
+      const closed = Boolean(data.isClosed);
+      $('closedBadgeHeader').classList.toggle('hidden', !closed);
+      $('closedBanner').classList.toggle('hidden', !closed);
+      $('addTxBtn').classList.toggle('hidden', closed);
 
       const folderBtn = $('driveFolderLinkBtn');
       if (data.proofFolderUrl) {
@@ -3224,148 +3680,296 @@
         folderBtn.classList.add('hidden');
       }
 
-      const { saldoKas, totalPemasukan, totalPengeluaran } = data.summary;
-      const inCount = data.transactions.filter((t) => (Number(t.pemasukan) || 0) > 0).length;
-      const ratio = totalPemasukan > 0 ? Math.round((totalPengeluaran / totalPemasukan) * 100) : 0;
-      const net = totalPemasukan - totalPengeluaran;
-
-      $('kpiSaldo').textContent = fmtIDR(saldoKas, true);
-      $('kpiPemasukan').textContent = fmtIDR(totalPemasukan, true);
-      $('kpiPemasukanCount').textContent = `${inCount} transaksi masuk`;
-      $('kpiPengeluaran').textContent = fmtIDR(totalPengeluaran, true);
+      const s = data.summary;
+      $('kpiSaldo').textContent = fmtIDR(s.saldoKas, true);
+      $('kpiPemasukan').textContent = fmtIDR(s.totalPemasukan, true);
+      $('kpiPemasukanCount').textContent = `${Number(s.pemasukanCount) || 0} transaksi masuk`;
+      $('kpiPengeluaran').textContent = fmtIDR(s.totalPengeluaran, true);
+      const ratio = s.totalPemasukan > 0 ? Math.round((s.totalPengeluaran / s.totalPemasukan) * 100) : 0;
       $('kpiExpenseRatio').textContent = `${ratio}% dari total pemasukan`;
-      $('kpiNetFlow').textContent = (net >= 0 ? '+ ' : '') + fmtIDR(net, true);
-      $('kpiNetLabel').textContent = net >= 0 ? 'Surplus arus kas bersih' : 'Defisit arus kas bulan ini';
 
-      const netCard = $('netFlowCard');
-      netCard.className = net < 0
-        ? 'rounded-2xl p-5 text-white bg-gradient-to-br from-orange-500 via-amber-600 to-rose-700 shadow-md'
-        : 'rounded-2xl p-5 text-white bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-700 shadow-md';
+      const netEl = $('kpiNetFlow');
+      const netLbl = $('kpiNetLabel');
+      const netVal = Number(s.netFlow) || 0;
+      netEl.textContent = (netVal > 0 ? '+ ' : '') + fmtIDR(netVal, true);
+
+      if (netVal < 0) {
+        $('netFlowCard').style.background = 'linear-gradient(135deg,#f59e0b,#ea580c,#dc2626)';
+        if (netLbl) netLbl.textContent = 'Defisit • Selisih pemasukan & pengeluaran';
+      } else if (netVal > 0) {
+        $('netFlowCard').style.background = 'linear-gradient(135deg,#0ea5e9,#2563eb,#4f46e5)';
+        if (netLbl) netLbl.textContent = 'Surplus • Selisih pemasukan & pengeluaran';
+      } else {
+        $('netFlowCard').style.background = 'linear-gradient(135deg,#0ea5e9,#2563eb,#4f46e5)';
+        if (netLbl) netLbl.textContent = 'Selisih pemasukan & pengeluaran';
+      }
 
       updateKasLockBadgeUI();
       renderAnalytics();
       renderTable();
     }
 
-    function loadKasData(sheetName, silent) {
-      const targetKey = sheetName || currentSheetName || '';
-      if (targetKey && kasCacheBySheet[targetKey]) {
-        applyKasDashboard(kasCacheBySheet[targetKey]);
-        silent = true;
-      } else if (!kasDashboardData) {
-        renderKasTableSkeleton();
-      }
+    function switchMonth(name) { if (name) loadKasData(name); }
 
-      if (!silent) setKasLoading(true, 'Menyinkronkan Kas Keuangan...');
-      if (hasBackendConnection()) {
-        callBackend('getDashboardData', sheetName || '')
-          .then((res) => { setKasLoading(false); applyKasDashboard(res); })
-          .catch((err) => { setKasLoading(false); notify({ icon: 'error', title: 'Gagal Memuat Kas', text: err.message }); });
-      } else {
-        setKasLoading(false);
-        const mockData = {
-          sheetName: 'Desember 2026',
-          sheets: ['Desember 2026'],
-          closedSheets: [],
-          isClosed: false,
-          proofRootFolderName: 'Bukti Transaksi Artaa Grosir',
-          proofFolderUrl: '',
-          transactions: [],
-          summary: { saldoKas: 0, totalPemasukan: 0, totalPengeluaran: 0 },
-          breakdown: { belanjaModal: 0, ongkir: 0, pengeluaranToko: 0, rumahTangga: 0 }
-        };
-        applyKasDashboard(mockData);
-      }
-    }
+    function recalculateKasLocalState(dataObj) {
+      if (!dataObj) return;
+      let running = 0;
+      let totMasuk = 0;
+      let masukCount = 0;
+      let totKeluar = 0;
 
-    function switchMonth(name) {
-      resetFilters(true);
-      loadKasData(name);
+      (dataObj.transactions || []).forEach((t, idx) => {
+        const isOpening = idx === 0 && /sisa\s*saldo/i.test(String(t.keterangan || ''));
+        const pIn = Number(t.pemasukan) || 0;
+        const bMod = Number(t.belanjaModal) || 0;
+        const bOng = Number(t.ongkir) || 0;
+        const bTok = Number(t.pengeluaranToko) || 0;
+        const bRum = Number(t.rumahTangga) || 0;
+        const debit = bMod + bOng + bTok + bRum;
+
+        t.debit = debit;
+        running = running + pIn - debit;
+        t.saldoKas = running;
+        totMasuk += pIn;
+        if (pIn > 0 && !isOpening) masukCount++;
+        totKeluar += debit;
+      });
+
+      dataObj.summary = {
+        saldoKas: running,
+        totalPemasukan: totMasuk,
+        pemasukanCount: masukCount,
+        totalPengeluaran: totKeluar,
+        netFlow: totMasuk - totKeluar
+      };
     }
 
     function renderAnalytics() {
       if (!kasDashboardData) return;
-      const bd = kasDashboardData.breakdown || {};
+      const txs = kasDashboardData.transactions || [];
       const activeCat = $('categoryFilter').value;
-      const total = CAT_META.reduce((s, c) => s + (Number(bd[c.key]) || 0), 0);
+      const totals = { belanjaModal: 0, ongkir: 0, pengeluaranToko: 0, rumahTangga: 0 };
+      txs.forEach((t) => CAT_META.forEach((c) => { totals[c.key] += Number(t[c.key]) || 0; }));
+      const grand = CAT_META.reduce((a, c) => a + totals[c.key], 0);
 
-      let html = '';
-      CAT_META.forEach((c) => {
-        const val = Number(bd[c.key]) || 0;
-        const pct = total > 0 ? Math.round((val / total) * 100) : 0;
-        html += `<button type="button" class="cat-card ${c.cls} ${activeCat === c.key ? 'active' : ''}" onclick="setQuickCategory('${c.key}')">
-          <div class="flex justify-between text-xs font-extrabold text-slate-800"><span>${c.label}</span><span>${pct}%</span></div>
-          <div class="num text-base font-extrabold text-slate-950 mt-1">${fmtIDR(val, true)}</div>
-          <div class="h-1.5 rounded-full bg-white/80 overflow-hidden mt-2"><div style="width:${pct}%;background:${c.grad};height:100%;"></div></div>
-        </button>`;
-      });
-      $('breakdownContainer').innerHTML = html;
+      $('breakdownContainer').innerHTML = CAT_META.map((c) => {
+        const val = totals[c.key];
+        const pct = grand > 0 ? Math.round((val / grand) * 100) : 0;
+        return `
+          <button type="button" class="cat-card ${c.cls} ${activeCat === c.key ? 'active' : ''}" onclick="setQuickCategory('${c.key}')">
+            <div class="flex justify-between text-xs font-extrabold text-slate-800"><span>${c.label}</span><span>${pct}%</span></div>
+            <div class="num text-base font-extrabold text-slate-900 mt-1.5">${fmtIDR(val, true)}</div>
+            <div class="h-1.5 bg-white/80 rounded-full overflow-hidden mt-2"><div style="width:${pct}%;background:${c.grad};height:100%;"></div></div>
+          </button>`;
+      }).join('');
 
-      const wrap = $('donutContainer');
-      if (total <= 0) {
-        wrap.innerHTML = '<div class="text-xs text-slate-400">Belum ada data pengeluaran pada periode ini.</div>';
+      const donutBox = $('donutContainer');
+      if (grand <= 0) {
+        donutBox.innerHTML = '<div class="text-xs text-slate-400">Belum ada data pengeluaran</div>';
         return;
       }
-
-      const R = 58, C = 2 * Math.PI * R;
-      let offset = 0, arcs = '', legend = '';
-      CAT_META.forEach((c) => {
-        const val = Number(bd[c.key]) || 0;
-        if (val <= 0) return;
-        const pct = (val / total) * 100;
-        const len = (val / total) * C;
-        arcs += `<circle class="donut-slice" cx="80" cy="80" r="${R}" fill="none" stroke="${c.hex}" stroke-width="21" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 80 80)" onclick="setQuickCategory('${c.key}')"><title>${c.label}: ${fmtIDR(val, true)}</title></circle>`;
-        legend += `<div class="flex items-center justify-between gap-2 text-xs py-1"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${c.hex}"></span><span class="font-bold text-slate-700">${c.label}</span></div><span class="font-extrabold text-slate-900">${pct.toFixed(0)}%</span></div>`;
+      const r = 56, circ = 2 * Math.PI * r;
+      let offset = 0;
+      const segs = CAT_META.map((c) => {
+        const val = totals[c.key];
+        if (!val) return '';
+        const len = (val / grand) * circ;
+        const s = `<circle class="donut-slice" cx="76" cy="76" r="${r}" fill="transparent" stroke="${c.hex}" stroke-width="22" stroke-dasharray="${len} ${circ}" stroke-dashoffset="${-offset}" onclick="setQuickCategory('${c.key}')"><title>${c.label}: ${fmtIDR(val, true)}</title></circle>`;
         offset += len;
-      });
-      wrap.innerHTML = `<svg width="160" height="160" viewBox="0 0 160 160"><circle cx="80" cy="80" r="${R}" fill="none" stroke="#f1f5f9" stroke-width="21"></circle>${arcs}<text x="80" y="75" text-anchor="middle" font-size="9" font-weight="700" fill="#64748b">TOTAL KELUAR</text><text x="80" y="92" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0f172a">${fmtIDR(total, true)}</text></svg><div class="flex-1 min-w-[140px]">${legend}</div>`;
+        return s;
+      }).join('');
+
+      donutBox.innerHTML = `
+        <div class="relative w-[152px] h-[152px] shrink-0">
+          <svg viewBox="0 0 152 152" class="-rotate-90 w-full h-full">${segs}</svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+            <span class="text-[9px] font-bold uppercase text-slate-400">Total Keluar</span>
+            <strong class="num text-xs font-extrabold text-slate-900 mt-0.5">${fmtIDR(grand, true)}</strong>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2 min-w-[140px]">
+          ${CAT_META.map((c) => {
+            const val = totals[c.key];
+            const pct = Math.round((val / grand) * 100);
+            return `
+              <button type="button" class="flex items-center justify-between gap-2 text-xs text-left hover:opacity-80" onclick="setQuickCategory('${c.key}')">
+                <span class="flex items-center gap-1.5 font-semibold text-slate-700"><span style="width:9px;height:9px;border-radius:3px;background:${c.hex};display:inline-block;"></span>${c.label}</span>
+                <span class="font-extrabold text-slate-900">${pct}%</span>
+              </button>`;
+          }).join('')}
+        </div>`;
     }
 
     function setQuickCategory(cat) {
       const sel = $('categoryFilter');
-      sel.value = sel.value === cat && cat !== 'all' ? 'all' : cat;
+      sel.value = (sel.value === cat && cat !== 'all') ? 'all' : cat;
       renderAnalytics();
       renderTable();
     }
 
-    function parseTxDateToISO(str) {
-      const m = String(str || '').match(/(\d{1,2})\.(\d{1,2})\.(\d{2,4})/);
-      if (!m) return '';
-      const yr = m[3].length === 2 ? '20' + m[3] : m[3];
-      return `${yr}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
-    }
-
-    function formatISOToTxDate(iso) {
-      if (!iso) return '';
-      const p = iso.split('-').map(Number);
-      const d = new Date(p[0], p[1] - 1, p[2]);
-      return `${HARI_ID[d.getDay()]} - ${String(p[2]).padStart(2, '0')}.${String(p[1]).padStart(2, '0')}.${String(p[0]).slice(-2)}`;
-    }
-
     function getFilteredTransactions() {
       if (!kasDashboardData) return [];
-      const q = ($('searchInput').value || '').trim().toLowerCase();
+      const kw = ($('searchInput').value || '').toLowerCase().trim();
       const cat = $('categoryFilter').value;
-      const dateVal = $('dateFilter').value;
-
-      return kasDashboardData.transactions.filter((tx) => {
-        if (q && !tx.keterangan.toLowerCase().includes(q) && !tx.tanggal.toLowerCase().includes(q)) return false;
-        if (dateVal && parseTxDateToISO(tx.tanggal) !== dateVal) return false;
-        if (cat === 'pemasukan') return tx.pemasukan > 0;
-        if (cat === 'belanjaModal') return tx.belanjaModal > 0;
-        if (cat === 'ongkir') return tx.ongkir > 0;
-        if (cat === 'pengeluaranToko') return tx.pengeluaranToko > 0;
-        if (cat === 'rumahTangga') return tx.rumahTangga > 0;
-        if (cat === 'withProof') return Boolean(tx.buktiUrl);
+      const dISO = $('dateFilter').value;
+      return (kasDashboardData.transactions || []).filter((t) => {
+        if (kw && !String(t.keterangan || '').toLowerCase().includes(kw)) return false;
+        if (dISO && parseDateToISO(t.tanggal) !== dISO) return false;
+        if (cat === 'pemasukan' && t.pemasukan <= 0) return false;
+        if (cat === 'belanjaModal' && t.belanjaModal <= 0) return false;
+        if (cat === 'ongkir' && t.ongkir <= 0) return false;
+        if (cat === 'pengeluaranToko' && t.pengeluaranToko <= 0) return false;
+        if (cat === 'rumahTangga' && t.rumahTangga <= 0) return false;
+        if (cat === 'withProof' && !t.buktiUrl) return false;
         return true;
       });
     }
 
-    function resetFilters(silent) {
-      $('searchInput').value = '';
-      $('dateFilter').value = '';
-      $('categoryFilter').value = 'all';
-      if (!silent) { renderAnalytics(); renderTable(); }
+    function buildProofActionCells(t, closed) {
+      const proofCell = t.buktiUrl
+        ? `<button type="button" class="px-3 py-1 rounded-lg bg-emerald-50/90 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-bold text-[11px] transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs" onclick="openProofPreview('${esc(t.buktiUrl)}','${esc(t.keterangan)}')"><span>📄</span><span>Lihat</span></button>`
+        : (closed
+            ? '<span class="text-slate-300">-</span>'
+            : `<button type="button" class="px-3 py-1 rounded-lg bg-slate-50/80 hover:bg-indigo-50 border border-dashed border-slate-300 hover:border-indigo-300 text-slate-600 hover:text-indigo-700 font-bold text-[11px] transition inline-flex items-center justify-center gap-1 whitespace-nowrap" onclick="openUploadProofForRow(${t.rowIndex})">+ Bukti</button>`);
+
+      const actCell = closed
+        ? '<span class="text-slate-400">🔒</span>'
+        : `<div class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <button type="button" class="px-3 py-1 rounded-lg bg-indigo-50/90 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-700 font-bold text-[11px] transition" onclick="openEditModal(${t.rowIndex})">Edit</button>
+            <button type="button" class="px-3 py-1 rounded-lg bg-rose-50/90 hover:bg-rose-100 border border-rose-200/80 text-rose-700 font-bold text-[11px] transition" onclick="confirmDeleteKas(${t.rowIndex},'${esc(t.keterangan)}')">Hapus</button>
+          </div>`;
+
+      return { proofCell, actCell };
+    }
+
+    function renderTable() {
+      if (!kasDashboardData) return;
+      const closed = Boolean(kasDashboardData.isClosed);
+      const kw = ($('searchInput').value || '').trim();
+      const cat = $('categoryFilter').value;
+      const dISO = $('dateFilter').value;
+      const hasFilter = kw !== '' || cat !== 'all' || dISO !== '';
+      $('resetFilterBtn').classList.toggle('hidden', !hasFilter);
+
+      const allTxs = kasDashboardData.transactions || [];
+      const rowMetaByRef = new Map();
+      allTxs.forEach((tx, i) => {
+        const isOpen = i === 0 && /sisa\s*saldo/i.test(String(tx.keterangan || ''));
+        const prevSaldo = isOpen
+          ? (Number(tx.saldoKas) || 0)
+          : ((Number(tx.saldoKas) || 0) - (Number(tx.pemasukan) || 0) + (Number(tx.debit) || 0));
+        rowMetaByRef.set(tx, { no: i + 1, isOpen, prevSaldo });
+      });
+
+      const filtered = getFilteredTransactions();
+      const banner = $('activeFilterBanner');
+      if (hasFilter) {
+        let sumIn = 0, sumOut = 0;
+        filtered.forEach((t) => { sumIn += t.pemasukan || 0; sumOut += t.debit || 0; });
+        banner.classList.remove('hidden');
+        const db = $('filterDateBadge');
+        if (dISO) { db.textContent = '📅 ' + formatISOToIndo(dISO); db.classList.remove('hidden'); }
+        else db.classList.add('hidden');
+        $('filterResultCount').textContent = `Menampilkan ${filtered.length} dari ${allTxs.length} transaksi`;
+        $('filterSumMasuk').textContent = fmtIDR(sumIn, true);
+        $('filterSumKeluar').textContent = fmtIDR(sumOut, true);
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      const thead = $('tableHead'), tbody = $('tableBody');
+      if (!isFullTableView) {
+        thead.innerHTML = `<tr class="bg-slate-50/95 text-slate-600 font-extrabold text-[11px]">
+          <th class="py-3.5 px-3 text-center w-12">No</th>
+          <th class="py-3.5 px-3 text-left">Tanggal / Hari</th>
+          <th class="py-3.5 px-4 text-left">Keterangan &amp; Kategori</th>
+          <th class="py-3.5 px-4 text-right text-emerald-700">Uang Masuk</th>
+          <th class="py-3.5 px-4 text-right text-rose-700">Uang Keluar</th>
+          <th class="py-3.5 px-4 text-right text-indigo-950">Sisa Saldo</th>
+          <th class="py-3.5 px-3 text-center text-teal-700">Bukti</th>
+          <th class="py-3.5 px-3 text-center">Aksi</th>
+        </tr>`;
+
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-slate-400">Tidak ada transaksi ditemukan.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((t, idx) => {
+          const meta = rowMetaByRef.get(t) || { no: idx + 1, isOpen: false };
+          const badges = [];
+          if (t.pemasukan > 0 && !meta.isOpen) badges.push('<span class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200/80 text-emerald-700 font-bold text-[10px]">Pemasukan</span>');
+          if (t.belanjaModal > 0) badges.push('<span class="px-2 py-0.5 rounded-md bg-indigo-50 border border-indigo-200/80 text-indigo-700 font-bold text-[10px]">Belanja Modal</span>');
+          if (t.ongkir > 0) badges.push('<span class="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200/80 text-amber-800 font-bold text-[10px]">Ongkir</span>');
+          if (t.pengeluaranToko > 0) badges.push('<span class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200/80 text-emerald-700 font-bold text-[10px]">Toko</span>');
+          if (t.rumahTangga > 0) badges.push('<span class="px-2 py-0.5 rounded-md bg-rose-50 border border-rose-200/80 text-rose-700 font-bold text-[10px]">Rumah Tangga</span>');
+
+          const masukText = (!meta.isOpen && (Number(t.pemasukan) || 0) > 0) ? ('+' + fmtIDR(t.pemasukan)) : '-';
+          const keluarText = (Number(t.debit) || 0) > 0 ? ('-' + fmtIDR(t.debit)) : '-';
+          const { proofCell, actCell } = buildProofActionCells(t, closed);
+
+          return `<tr class="${meta.isOpen ? 'bg-slate-50/60' : 'hover:bg-slate-50/80'} transition">
+            <td class="num py-3.5 px-3 text-center font-semibold text-slate-400">${meta.no}</td>
+            <td class="py-3.5 px-3 whitespace-nowrap">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100/90 border border-slate-200/70 text-[11px] font-semibold text-slate-600">${esc(formatKasDateShort(t.tanggal))}</span>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="font-bold text-slate-900 text-xs">${esc(t.keterangan)}</div>
+              ${badges.length ? `<div class="flex flex-wrap gap-1 mt-1">${badges.join('')}</div>` : ''}
+            </td>
+            <td class="num py-3.5 px-4 text-right font-extrabold ${masukText !== '-' ? 'text-emerald-600' : 'text-slate-300'} whitespace-nowrap">${masukText}</td>
+            <td class="num py-3.5 px-4 text-right font-extrabold ${keluarText !== '-' ? 'text-rose-600' : 'text-slate-300'} whitespace-nowrap">${keluarText}</td>
+            <td class="num py-3.5 px-4 text-right font-extrabold text-indigo-950 whitespace-nowrap">${fmtIDR(t.saldoKas, true)}</td>
+            <td class="py-3.5 px-3 text-center">${proofCell}</td>
+            <td class="py-3.5 px-3 text-center">${actCell}</td>
+          </tr>`;
+        }).join('');
+      } else {
+        thead.innerHTML = `<tr class="bg-slate-50/95 text-slate-600 font-extrabold text-[11px]">
+          <th class="py-3.5 px-2.5 text-center w-11">No</th>
+          <th class="py-3.5 px-3 text-left">Tanggal/Hari</th>
+          <th class="py-3.5 px-3 text-left">Keterangan</th>
+          <th class="py-3.5 px-3 text-right">Saldo Kas</th>
+          <th class="py-3.5 px-3 text-right text-emerald-700">Pemasukan</th>
+          <th class="py-3.5 px-3 text-right text-indigo-700">Modal</th>
+          <th class="py-3.5 px-3 text-right text-amber-700">Ongkir</th>
+          <th class="py-3.5 px-3 text-right text-teal-700">Toko</th>
+          <th class="py-3.5 px-3 text-right text-rose-700">R. Tangga</th>
+          <th class="py-3.5 px-3 text-right text-indigo-950">Debit</th>
+          <th class="py-3.5 px-3 text-center text-teal-700">Bukti</th>
+          <th class="py-3.5 px-3 text-center">Aksi</th>
+        </tr>`;
+
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="12" class="py-10 text-center text-slate-400">Tidak ada transaksi ditemukan.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((t, idx) => {
+          const meta = rowMetaByRef.get(t) || { no: idx + 1, isOpen: false, prevSaldo: Number(t.saldoKas) || 0 };
+          const pemasukanCell = (!meta.isOpen && (Number(t.pemasukan) || 0) > 0) ? fmtIDR(t.pemasukan) : '-';
+          const modalCell = (Number(t.belanjaModal) || 0) > 0 ? fmtIDR(t.belanjaModal) : '-';
+          const ongkirCell = (Number(t.ongkir) || 0) > 0 ? fmtIDR(t.ongkir) : '-';
+          const tokoCell = (Number(t.pengeluaranToko) || 0) > 0 ? fmtIDR(t.pengeluaranToko) : '-';
+          const rtCell = (Number(t.rumahTangga) || 0) > 0 ? fmtIDR(t.rumahTangga) : '-';
+          const { proofCell, actCell } = buildProofActionCells(t, closed);
+
+          return `<tr class="${meta.isOpen ? 'bg-slate-50/60' : 'hover:bg-slate-50/80'} transition">
+            <td class="num py-3.5 px-2.5 text-center font-semibold text-slate-400">${meta.no}</td>
+            <td class="py-3.5 px-3 whitespace-nowrap text-slate-500 font-medium">${esc(formatKasDateShort(t.tanggal))}</td>
+            <td class="py-3.5 px-3 font-bold text-slate-900 whitespace-nowrap">${esc(t.keterangan)}</td>
+            <td class="num py-3.5 px-3 text-right font-semibold text-slate-400 whitespace-nowrap">${fmtIDR(meta.prevSaldo, true)}</td>
+            <td class="num py-3.5 px-3 text-right font-bold ${pemasukanCell !== '-' ? 'text-emerald-600' : 'text-slate-300'} whitespace-nowrap">${pemasukanCell}</td>
+            <td class="num py-3.5 px-3 text-right font-bold ${modalCell !== '-' ? 'text-indigo-700' : 'text-slate-300'} whitespace-nowrap">${modalCell}</td>
+            <td class="num py-3.5 px-3 text-right font-bold ${ongkirCell !== '-' ? 'text-amber-700' : 'text-slate-300'} whitespace-nowrap">${ongkirCell}</td>
+            <td class="num py-3.5 px-3 text-right font-bold ${tokoCell !== '-' ? 'text-teal-700' : 'text-slate-300'} whitespace-nowrap">${tokoCell}</td>
+            <td class="num py-3.5 px-3 text-right font-bold ${rtCell !== '-' ? 'text-rose-600' : 'text-slate-300'} whitespace-nowrap">${rtCell}</td>
+            <td class="num py-3.5 px-3 text-right font-extrabold text-indigo-950 whitespace-nowrap">${fmtIDR(t.saldoKas, true)}</td>
+            <td class="py-3.5 px-3 text-center">${proofCell}</td>
+            <td class="py-3.5 px-3 text-center">${actCell}</td>
+          </tr>`;
+        }).join('');
+      }
     }
 
     function toggleTableMode() {
@@ -3374,176 +3978,72 @@
       renderTable();
     }
 
-    let kasSearchTimer = null;
-    function debouncedRenderKasTable() {
-      clearTimeout(kasSearchTimer);
-      kasSearchTimer = setTimeout(renderTable, 120);
+    function resetFilters() {
+      $('searchInput').value = '';
+      $('categoryFilter').value = 'all';
+      $('dateFilter').value = '';
+      renderAnalytics();
+      renderTable();
     }
 
-    function renderTable() {
-      if (!kasDashboardData) return;
-      const head = $('tableHead');
-      const body = $('tableBody');
-      const isClosed = Boolean(kasDashboardData.isClosed);
+    function setFormMode(m) {
+      formMode = m;
+      $('tabExpense').className = 'tab-btn ' + (m === 'expense' ? 'active-exp' : '');
+      $('tabIncome').className = 'tab-btn ' + (m === 'income' ? 'active-inc' : '');
+      $('tabMulti').className = 'tab-btn ' + (m === 'multi' ? 'active-mul' : '');
+      $('panelExpense').classList.toggle('hidden', m !== 'expense');
+      $('panelIncome').classList.toggle('hidden', m !== 'income');
+      $('panelMulti').classList.toggle('hidden', m !== 'multi');
+      $('proofUploadSection').classList.remove('hidden');
+      refreshSelectedProofDisplayName();
+    }
 
-      // Header menyesuaikan gambar referensi (Tampilan Ringkas vs Tabel Lengkap)
-      head.innerHTML = isFullTableView
-        ? `<tr>
-            <th class="px-3.5 py-3.5 text-left font-bold text-slate-600 whitespace-nowrap">No</th>
-            <th class="px-3.5 py-3.5 text-left font-bold text-slate-600 whitespace-nowrap">Tanggal/Hari</th>
-            <th class="px-3.5 py-3.5 text-left font-bold text-slate-600 whitespace-nowrap">Keterangan</th>
-            <th class="px-3.5 py-3.5 text-right font-bold text-slate-600 whitespace-nowrap">Saldo Kas</th>
-            <th class="px-3.5 py-3.5 text-right font-bold text-emerald-600 whitespace-nowrap">Pemasukan</th>
-            <th class="px-3.5 py-3.5 text-right font-bold text-indigo-700 whitespace-nowrap">Modal</th>
-            <th class="px-3.5 py-3.5 text-right font-bold text-amber-700 whitespace-nowrap">Ongkir</th>
-            <th class="px-3.5 py-3.5 text-right font-bold text-teal-700 whitespace-nowrap">Toko</th>
-            <th class="px-3.5 py-3.5 text-right font-bold text-rose-600 whitespace-nowrap">R. Tangga</th>
-            <th class="px-3.5 py-3.5 text-right font-bold text-indigo-900 whitespace-nowrap">Debit</th>
-            <th class="px-3.5 py-3.5 text-center font-bold text-sky-700 whitespace-nowrap">Bukti</th>
-            <th class="px-4 py-3.5 text-center font-bold text-slate-600 whitespace-nowrap">Aksi</th>
-          </tr>`
-        : `<tr>
-            <th class="px-4 py-3.5 text-left font-bold text-slate-600 whitespace-nowrap">No</th>
-            <th class="px-4 py-3.5 text-left font-bold text-slate-600 whitespace-nowrap">Tanggal / Hari</th>
-            <th class="px-4 py-3.5 text-left font-bold text-slate-600">Keterangan &amp; Kategori</th>
-            <th class="px-4 py-3.5 text-right font-bold text-emerald-700 whitespace-nowrap">Uang Masuk</th>
-            <th class="px-4 py-3.5 text-right font-bold text-rose-600 whitespace-nowrap">Uang Keluar</th>
-            <th class="px-4 py-3.5 text-right font-bold text-indigo-800 whitespace-nowrap">Sisa Saldo</th>
-            <th class="px-4 py-3.5 text-center font-bold text-sky-700 whitespace-nowrap">Bukti</th>
-            <th class="px-4 py-3.5 text-center font-bold text-slate-600 whitespace-nowrap">Aksi</th>
-          </tr>`;
+    function selectExpenseCat(c) {
+      selectedExpenseCat = c;
+      document.querySelectorAll('.cat-pick').forEach((b) => { b.className = 'cat-pick' + (b.dataset.cat === c ? ' sel-' + c : ''); });
+    }
 
-      const q = ($('searchInput').value || '').trim();
-      const cat = $('categoryFilter').value;
-      const dateVal = $('dateFilter').value;
-      const hasFilter = Boolean(q || dateVal || cat !== 'all');
-      $('resetFilterBtn').classList.toggle('hidden', !hasFilter);
+    function syncDateFromPicker() { $('fieldTanggal').value = formatISOToIndo($('fieldDatePicker').value); }
 
-      const list = getFilteredTransactions();
-      const banner = $('activeFilterBanner');
-      if (hasFilter) {
-        let sumIn = 0, sumOut = 0;
-        list.forEach((t) => { sumIn += t.pemasukan; sumOut += (t.belanjaModal + t.ongkir + t.pengeluaranToko + t.rumahTangga); });
-        $('filterDateBadge').textContent = dateVal ? `📅 ${formatISOToTxDate(dateVal)}` : '';
-        $('filterDateBadge').classList.toggle('hidden', !dateVal);
-        $('filterResultCount').textContent = `Menampilkan ${list.length} transaksi`;
-        $('filterSumMasuk').textContent = fmtIDR(sumIn, true);
-        $('filterSumKeluar').textContent = fmtIDR(sumOut, true);
-        banner.classList.remove('hidden');
-      } else {
-        banner.classList.add('hidden');
+    function buildAutoProofFileName(keterangan, originalName) {
+      const extMatch = String(originalName || '').match(/(\.[a-zA-Z0-9]+)$/);
+      const ext = extMatch ? extMatch[1].toLowerCase() : '.jpg';
+      const cleanKet = String(keterangan || '').trim().replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ');
+      return (cleanKet || 'Bukti_Transaksi') + ext;
+    }
+
+    function refreshSelectedProofDisplayName() {
+      if (!selectedProofPayload) return;
+      const ket = $('fieldKeterangan').value;
+      const autoName = buildAutoProofFileName(ket, selectedProofPayload.originalName || selectedProofPayload.fileName);
+      selectedProofPayload.fileName = autoName;
+      $('newProofName').textContent = autoName;
+    }
+
+    function handleKeteranganInput() {
+      refreshSelectedProofDisplayName();
+    }
+
+    function triggerProofFilePicker() {
+      const inp = $('fieldProofFile');
+      if (inp) {
+        inp.value = '';
+        inp.click();
       }
-
-      const cols = isFullTableView ? 12 : 8;
-      if (list.length === 0) {
-        body.innerHTML = `<tr><td colspan="${cols}" class="py-10 text-center text-slate-400">Tidak ada transaksi yang cocok.</td></tr>`;
-        return;
-      }
-
-      body.innerHTML = list.map((tx) => {
-        const totalOut = tx.belanjaModal + tx.ongkir + tx.pengeluaranToko + tx.rumahTangga;
-        const proofHtml = tx.buktiUrl
-          ? `<button type="button" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 font-bold text-xs transition whitespace-nowrap" onclick="openProofPreview('${esc(tx.buktiUrl)}','${esc(tx.keterangan)}')"><span>&#128206;</span><span>Bukti</span></button>`
-          : '<span class="text-slate-400">-</span>';
-        const actHtml = isClosed
-          ? '<span class="text-slate-400 text-[11px] font-semibold">Terkunci</span>'
-          : `<div class="inline-flex items-center justify-center gap-3 whitespace-nowrap">
-               <button type="button" class="text-indigo-600 hover:text-indigo-800 hover:underline font-bold text-xs transition" onclick="openEditModal(${tx.rowIndex})">Edit</button>
-               <button type="button" class="text-rose-600 hover:text-rose-800 hover:underline font-bold text-xs transition" onclick="confirmDelete(${tx.rowIndex})">Hapus</button>
-             </div>`;
-
-        if (isFullTableView) {
-          return `<tr class="hover:bg-slate-50/75 transition">
-            <td class="px-3.5 py-3.5 text-slate-400 font-medium whitespace-nowrap">${tx.no}</td>
-            <td class="px-3.5 py-3.5 text-slate-600 whitespace-nowrap">${esc(tx.tanggal) || '-'}</td>
-            <td class="px-3.5 py-3.5 font-bold text-slate-900 whitespace-nowrap">${esc(tx.keterangan) || '-'}</td>
-            <td class="px-3.5 py-3.5 text-right num text-slate-500 whitespace-nowrap">${fmtIDR(tx.saldoKas, true)}</td>
-            <td class="px-3.5 py-3.5 text-right num font-semibold whitespace-nowrap ${tx.pemasukan > 0 ? 'text-emerald-600' : 'text-emerald-600/60'}">${tx.pemasukan > 0 ? fmtIDR(tx.pemasukan, true) : '-'}</td>
-            <td class="px-3.5 py-3.5 text-right num font-semibold whitespace-nowrap ${tx.belanjaModal > 0 ? 'text-indigo-700' : 'text-indigo-500/60'}">${tx.belanjaModal > 0 ? fmtIDR(tx.belanjaModal, true) : '-'}</td>
-            <td class="px-3.5 py-3.5 text-right num font-semibold whitespace-nowrap ${tx.ongkir > 0 ? 'text-amber-700' : 'text-amber-600/60'}">${tx.ongkir > 0 ? fmtIDR(tx.ongkir, true) : '-'}</td>
-            <td class="px-3.5 py-3.5 text-right num font-semibold whitespace-nowrap ${tx.pengeluaranToko > 0 ? 'text-teal-700' : 'text-teal-600/60'}">${tx.pengeluaranToko > 0 ? fmtIDR(tx.pengeluaranToko, true) : '-'}</td>
-            <td class="px-3.5 py-3.5 text-right num font-semibold whitespace-nowrap ${tx.rumahTangga > 0 ? 'text-rose-600' : 'text-rose-500/60'}">${tx.rumahTangga > 0 ? fmtIDR(tx.rumahTangga, true) : '-'}</td>
-            <td class="px-3.5 py-3.5 text-right num font-extrabold text-indigo-900 whitespace-nowrap">${fmtIDR(tx.debit, true)}</td>
-            <td class="px-3.5 py-3.5 text-center whitespace-nowrap">${proofHtml}</td>
-            <td class="px-4 py-3.5 text-center whitespace-nowrap">${actHtml}</td>
-          </tr>`;
-        }
-
-        const tags = [];
-        if (tx.pemasukan > 0) tags.push('<span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100/80 text-emerald-700 font-bold text-[11px]">Pemasukan</span>');
-        if (tx.belanjaModal > 0) tags.push('<span class="inline-block px-2.5 py-0.5 rounded-md bg-indigo-100/80 text-indigo-700 font-bold text-[11px]">Belanja Modal</span>');
-        if (tx.ongkir > 0) tags.push('<span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-100/90 text-amber-800 font-bold text-[11px]">Ongkir</span>');
-        if (tx.pengeluaranToko > 0) tags.push('<span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100/80 text-emerald-700 font-bold text-[11px]">Toko</span>');
-        if (tx.rumahTangga > 0) tags.push('<span class="inline-block px-2.5 py-0.5 rounded-md bg-rose-100/80 text-rose-700 font-bold text-[11px]">Rumah Tangga</span>');
-
-        const datePillHtml = tx.tanggal
-          ? `<span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-semibold text-xs whitespace-nowrap">${esc(tx.tanggal)}</span>`
-          : '<span class="text-slate-400">-</span>';
-
-        const masukHtml = tx.pemasukan > 0
-          ? `<span class="text-emerald-600 font-bold">+Rp ${Math.round(tx.pemasukan).toLocaleString('id-ID')}</span>`
-          : '<span class="text-slate-400">-</span>';
-
-        const keluarHtml = totalOut > 0
-          ? `<span class="text-rose-600 font-extrabold">-Rp ${Math.round(totalOut).toLocaleString('id-ID')}</span>`
-          : '<span class="text-slate-400">-</span>';
-
-        return `<tr class="hover:bg-slate-50/75 transition">
-          <td class="px-4 py-3.5 text-slate-400 font-medium whitespace-nowrap">${tx.no}</td>
-          <td class="px-4 py-3.5 whitespace-nowrap">${datePillHtml}</td>
-          <td class="px-4 py-3.5">
-            <div class="font-bold text-slate-900 text-[13px] leading-snug">${esc(tx.keterangan) || '-'}</div>
-            ${tags.length ? `<div class="flex flex-wrap gap-1.5 mt-1">${tags.join('')}</div>` : ''}
-          </td>
-          <td class="px-4 py-3.5 text-right num whitespace-nowrap">${masukHtml}</td>
-          <td class="px-4 py-3.5 text-right num whitespace-nowrap">${keluarHtml}</td>
-          <td class="px-4 py-3.5 text-right num font-extrabold text-indigo-900 whitespace-nowrap">${fmtIDR(tx.debit, true)}</td>
-          <td class="px-4 py-3.5 text-center whitespace-nowrap">${proofHtml}</td>
-          <td class="px-4 py-3.5 text-center whitespace-nowrap">${actHtml}</td>
-        </tr>`;
-      }).join('');
     }
 
-    // Form Modal Transaksi Kas
-    function setFormMode(mode) {
-      formMode = mode;
-      $('tabExpense').className = 'tab-btn ' + (mode === 'expense' ? 'active-exp' : '');
-      $('tabIncome').className = 'tab-btn ' + (mode === 'income' ? 'active-inc' : '');
-      $('tabMulti').className = 'tab-btn ' + (mode === 'multi' ? 'active-mul' : '');
-      $('panelExpense').classList.toggle('hidden', mode !== 'expense');
-      $('panelIncome').classList.toggle('hidden', mode !== 'income');
-      $('panelMulti').classList.toggle('hidden', mode !== 'multi');
-    }
-
-    function selectExpenseCat(cat) {
-      selectedExpenseCat = cat;
-      document.querySelectorAll('.cat-pick').forEach((b) => {
-        b.className = 'cat-pick' + (b.dataset.cat === cat ? ' sel-' + cat : '');
-      });
-    }
-
-    function syncDateFromPicker() {
-      const val = $('fieldDatePicker').value;
-      if (!val) return;
-      $('fieldTanggal').value = formatISOToTxDate(val);
-    }
-
-    function resetProofState(url) {
+    function resetProofFormState(url) {
       currentExistingProofUrl = url || '';
       shouldRemoveProof = false;
       selectedProofPayload = null;
-      $('fieldProofFile').value = '';
+      const fileInp = $('fieldProofFile');
+      if (fileInp) fileInp.value = '';
+      $('proofFolderPathLabel').textContent = 'KAS KEUANGAN / ' + (currentSheetName || '-');
+      $('existingProofBox').classList.toggle('hidden', !url);
       $('newProofPreview').classList.add('hidden');
-      $('proofFolderPathLabel').textContent = (kasDashboardData ? kasDashboardData.proofRootFolderName : 'Bukti Transaksi Artaa Grosir') + ' / ' + currentSheetName;
-      $('existingProofBox').classList.toggle('hidden', !currentExistingProofUrl);
-      $('uploadBtnLabel').textContent = currentExistingProofUrl ? '🔄 Ganti bukti transaksi (Foto / PDF)' : '⬆️ Klik pilih foto struk atau PDF';
-    }
-
-    function clearSelectedProofFile() {
-      selectedProofPayload = null;
-      $('fieldProofFile').value = '';
-      $('newProofPreview').classList.add('hidden');
-      $('uploadBtnLabel').textContent = currentExistingProofUrl && !shouldRemoveProof ? '🔄 Ganti bukti transaksi (Foto / PDF)' : '⬆️ Klik pilih foto struk atau PDF';
+      $('newProofThumb').classList.add('hidden');
+      $('newProofDocIcon').classList.add('hidden');
+      $('uploadBtnLabel').textContent = url ? '🔄 Ganti foto struk atau PDF' : '⬆️ Klik pilih foto struk atau PDF';
     }
 
     function markRemoveExistingProof() {
@@ -3553,493 +4053,469 @@
       $('uploadBtnLabel').textContent = '⬆️ Klik pilih foto struk atau PDF';
     }
 
-    function handleProofFileSelect(e) {
+    function clearSelectedProofFile() {
+      selectedProofPayload = null;
+      const fileInp = $('fieldProofFile');
+      if (fileInp) fileInp.value = '';
+      $('newProofPreview').classList.add('hidden');
+      $('newProofThumb').classList.add('hidden');
+      $('newProofDocIcon').classList.add('hidden');
+      $('uploadBtnLabel').textContent = currentExistingProofUrl ? '🔄 Ganti foto struk atau PDF' : '⬆️ Klik pilih foto struk atau PDF';
+    }
+
+    function compressImageHD(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Format gambar tidak valid.'));
+          img.onload = () => {
+            const maxDim = 2000;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+            resolve({
+              base64Data: dataUrl.split(',')[1],
+              mimeType: 'image/jpeg',
+              previewUrl: dataUrl,
+              meta: `${w}x${h} px • HD`
+            });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleProofFileSelect(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      if (file.size > 15 * 1024 * 1024) {
-        notify({ icon: 'error', title: 'Ukuran Terlalu Besar', text: 'Maksimal 15 MB.' });
-        clearSelectedProofFile();
-        return;
-      }
-      if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
-        const r = new FileReader();
-        r.onload = () => {
-          selectedProofPayload = { fileName: file.name, mimeType: 'application/pdf', base64Data: String(r.result).split(',')[1] };
+      $('uploadBtnLabel').textContent = '⏳ Memproses file bukti...';
+      const ketNow = $('fieldKeterangan').value;
+      const autoFileName = buildAutoProofFileName(ketNow, file.name);
+
+      try {
+        if (file.type && file.type.startsWith('image/')) {
+          const c = await compressImageHD(file);
+          selectedProofPayload = {
+            originalName: file.name,
+            fileName: autoFileName,
+            mimeType: c.mimeType,
+            base64Data: c.base64Data
+          };
+          $('newProofThumb').src = c.previewUrl;
+          $('newProofThumb').classList.remove('hidden');
+          $('newProofDocIcon').classList.add('hidden');
+          $('newProofName').textContent = autoFileName;
+          $('newProofMeta').textContent = `${c.meta} • Siap diunggah ke Drive`;
+        } else {
+          if (file.size > 15 * 1024 * 1024) throw new Error('Ukuran PDF maksimal 15 MB.');
+          const base64Data = await new Promise((res, rej) => {
+            const r = new FileReader();
+            r.onload = () => res(String(r.result).split(',')[1]);
+            r.onerror = () => rej(new Error('Gagal membaca file PDF.'));
+            r.readAsDataURL(file);
+          });
+          selectedProofPayload = {
+            originalName: file.name,
+            fileName: autoFileName,
+            mimeType: file.type || 'application/pdf',
+            base64Data
+          };
           $('newProofThumb').classList.add('hidden');
           $('newProofDocIcon').classList.remove('hidden');
-          $('newProofName').textContent = file.name;
-          $('newProofMeta').textContent = `PDF siap (${Math.round(file.size / 1024)} KB)`;
-          $('newProofPreview').classList.remove('hidden');
-        };
-        r.readAsDataURL(file);
-      } else if (file.type.startsWith('image/')) {
-        const r = new FileReader();
-        r.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const MAX = 1400;
-            let w = img.width, h = img.height;
-            if (w > MAX || h > MAX) {
-              if (w > h) { h = Math.round(h * (MAX / w)); w = MAX; }
-              else { w = Math.round(w * (MAX / h)); h = MAX; }
-            }
-            const c = document.createElement('canvas');
-            c.width = w; c.height = h;
-            c.getContext('2d').drawImage(img, 0, 0, w, h);
-            const dataUrl = c.toDataURL('image/jpeg', 0.80);
-            selectedProofPayload = {
-              fileName: file.name.replace(/\.[^.]+$/, '') + '.jpg',
-              mimeType: 'image/jpeg',
-              base64Data: dataUrl.split(',')[1]
-            };
-            $('newProofDocIcon').classList.add('hidden');
-            $('newProofThumb').src = dataUrl;
-            $('newProofThumb').classList.remove('hidden');
-            $('newProofName').textContent = selectedProofPayload.fileName;
-            $('newProofMeta').textContent = `Terkompres HD (${Math.round(selectedProofPayload.base64Data.length * 0.75 / 1024)} KB)`;
-            $('newProofPreview').classList.remove('hidden');
-          };
-          img.src = r.result;
-        };
-        r.readAsDataURL(file);
+          $('newProofName').textContent = autoFileName;
+          $('newProofMeta').textContent = `${(file.size / 1024).toFixed(0)} KB • Dokumen PDF`;
+        }
+        $('newProofPreview').classList.remove('hidden');
+        $('uploadBtnLabel').textContent = '🔄 Ganti file bukti';
+      } catch (err) {
+        clearSelectedProofFile();
+        notify({ icon: 'error', title: 'Gagal Memproses File', text: err.message });
       }
     }
 
     function openAddModal() {
-      if (kasDashboardData && kasDashboardData.isClosed) return;
-      $('modalTitle').textContent = `Catat Transaksi (${currentSheetName})`;
+      $('modalTitle').textContent = 'Catat Transaksi Baru';
       $('editRowIndex').value = '';
-      const today = new Date().toISOString().slice(0, 10);
-      $('fieldDatePicker').value = today;
-      syncDateFromPicker();
+      const iso = getTodayISO();
+      $('fieldDatePicker').value = iso;
+      $('fieldTanggal').value = formatISOToIndo(iso);
       $('fieldKeterangan').value = '';
       $('simpleExpenseAmount').value = '';
       $('simpleIncomeAmount').value = '';
-      ['fieldPemasukan','fieldBelanjaModal','fieldOngkir','fieldPengeluaranToko','fieldRumahTangga'].forEach((id) => $(id).value = '');
-      selectExpenseCat('belanjaModal');
+      $('fieldPemasukan').value = '';
+      $('fieldBelanjaModal').value = '';
+      $('fieldOngkir').value = '';
+      $('fieldPengeluaranToko').value = '';
+      $('fieldRumahTangga').value = '';
+      resetProofFormState('');
       setFormMode('expense');
-      resetProofState('');
+      selectExpenseCat('belanjaModal');
       $('txModal').classList.remove('hidden');
-      setTimeout(() => $('fieldKeterangan').focus(), 40);
     }
 
-    function openEditModal(rowIndex) {
-      if (!kasDashboardData || kasDashboardData.isClosed) return;
-      const tx = kasDashboardData.transactions.find((t) => t.rowIndex === rowIndex);
+    function openEditModal(rowIndex, autoOpenFilePicker) {
+      const tx = (kasDashboardData.transactions || []).find((x) => x.rowIndex === rowIndex);
       if (!tx) return;
-      $('modalTitle').textContent = `Edit Transaksi #${tx.no}`;
-      $('editRowIndex').value = tx.rowIndex;
-      $('fieldDatePicker').value = parseTxDateToISO(tx.tanggal);
+      $('modalTitle').textContent = autoOpenFilePicker ? 'Unggah Bukti Transaksi' : 'Edit Transaksi';
+      $('editRowIndex').value = rowIndex;
+      $('fieldDatePicker').value = parseDateToISO(tx.tanggal);
       $('fieldTanggal').value = tx.tanggal;
       $('fieldKeterangan').value = tx.keterangan;
-      $('fieldPemasukan').value = tx.pemasukan || '';
-      $('fieldBelanjaModal').value = tx.belanjaModal || '';
-      $('fieldOngkir').value = tx.ongkir || '';
-      $('fieldPengeluaranToko').value = tx.pengeluaranToko || '';
-      $('fieldRumahTangga').value = tx.rumahTangga || '';
-
-      const active = [
-        tx.pemasukan > 0 ? 'pemasukan' : null,
-        tx.belanjaModal > 0 ? 'belanjaModal' : null,
-        tx.ongkir > 0 ? 'ongkir' : null,
-        tx.pengeluaranToko > 0 ? 'pengeluaranToko' : null,
-        tx.rumahTangga > 0 ? 'rumahTangga' : null
-      ].filter(Boolean);
-
-      if (active.length === 1 && active[0] === 'pemasukan') {
-        $('simpleIncomeAmount').value = tx.pemasukan;
+      resetProofFormState(tx.buktiUrl || '');
+      const cats = CAT_META.filter((c) => tx[c.key] > 0);
+      if (tx.pemasukan > 0 && cats.length === 0) {
         setFormMode('income');
-      } else if (active.length === 1) {
-        selectExpenseCat(active[0]);
-        $('simpleExpenseAmount').value = tx[active[0]];
+        $('simpleIncomeAmount').value = tx.pemasukan;
+      } else if (tx.pemasukan === 0 && cats.length === 1) {
         setFormMode('expense');
+        selectExpenseCat(cats[0].key);
+        $('simpleExpenseAmount').value = tx[cats[0].key];
       } else {
         setFormMode('multi');
+        $('fieldPemasukan').value = tx.pemasukan || '';
+        $('fieldBelanjaModal').value = tx.belanjaModal || '';
+        $('fieldOngkir').value = tx.ongkir || '';
+        $('fieldPengeluaranToko').value = tx.pengeluaranToko || '';
+        $('fieldRumahTangga').value = tx.rumahTangga || '';
       }
-      resetProofState(tx.buktiUrl);
       $('txModal').classList.remove('hidden');
+      if (autoOpenFilePicker) {
+        setTimeout(() => triggerProofFilePicker(), 120);
+      }
     }
 
-    function closeModal() { $('txModal').classList.add('hidden'); }
+    function openUploadProofForRow(rowIndex) {
+      openEditModal(rowIndex, true);
+    }
+
+    function closeModal() {
+      $('txModal').classList.add('hidden');
+    }
 
     function handleSave(e) {
       e.preventDefault();
-      let pemasukan = 0, belanjaModal = 0, ongkir = 0, pengeluaranToko = 0, rumahTangga = 0;
-      if (formMode === 'income') pemasukan = Number($('simpleIncomeAmount').value) || 0;
-      else if (formMode === 'expense') {
-        const amt = Number($('simpleExpenseAmount').value) || 0;
-        if (selectedExpenseCat === 'belanjaModal') belanjaModal = amt;
-        if (selectedExpenseCat === 'ongkir') ongkir = amt;
-        if (selectedExpenseCat === 'pengeluaranToko') pengeluaranToko = amt;
-        if (selectedExpenseCat === 'rumahTangga') rumahTangga = amt;
-      } else {
-        pemasukan = Number($('fieldPemasukan').value) || 0;
-        belanjaModal = Number($('fieldBelanjaModal').value) || 0;
-        ongkir = Number($('fieldOngkir').value) || 0;
-        pengeluaranToko = Number($('fieldPengeluaranToko').value) || 0;
-        rumahTangga = Number($('fieldRumahTangga').value) || 0;
+      if (!kasDashboardData) return;
+      const rowIndex = $('editRowIndex').value;
+      const keterangan = $('fieldKeterangan').value.trim();
+
+      if (selectedProofPayload) {
+        selectedProofPayload.fileName = buildAutoProofFileName(keterangan, selectedProofPayload.originalName || selectedProofPayload.fileName);
       }
 
-      const proofToUpload = selectedProofPayload ? Object.assign({}, selectedProofPayload) : null;
-      const targetSheet = currentSheetName;
       const payload = {
-        sheetName: targetSheet,
-        rowIndex: $('editRowIndex').value ? Number($('editRowIndex').value) : null,
         tanggal: $('fieldTanggal').value.trim(),
-        keterangan: $('fieldKeterangan').value.trim(),
-        pemasukan, belanjaModal, ongkir, pengeluaranToko, rumahTangga,
-        removeProof: shouldRemoveProof
+        keterangan: keterangan,
+        pemasukan: 0,
+        belanjaModal: 0,
+        ongkir: 0,
+        pengeluaranToko: 0,
+        rumahTangga: 0,
+        buktiUrl: shouldRemoveProof ? '' : currentExistingProofUrl,
+        proofFile: selectedProofPayload
       };
 
-      const btn = $('saveBtn');
-      btn.disabled = true; btn.textContent = 'Menyimpan...';
-      inFlightWrites++;
-
-      if (hasBackendConnection()) {
-        callBackend('saveTransaction', payload)
-          .then((res) => {
-            inFlightWrites = Math.max(0, inFlightWrites - 1);
-            btn.disabled = false; btn.textContent = 'Simpan';
-            closeModal();
-            applyKasDashboard(res);
-            notify({ icon: 'success', title: 'Transaksi Tersimpan!', timer: 1100, showConfirmButton: false });
-            if (proofToUpload && res.savedRowIndex) {
-              uploadProofInBackground({
-                sheetName: targetSheet,
-                rowIndex: res.savedRowIndex,
-                tanggal: payload.tanggal,
-                keterangan: payload.keterangan,
-                proofFile: proofToUpload
-              });
-            }
-          })
-          .catch((err) => {
-            inFlightWrites = Math.max(0, inFlightWrites - 1);
-            btn.disabled = false; btn.textContent = 'Simpan';
-            notify({ icon: 'error', title: 'Gagal Simpan', text: err.message });
-          });
+      if (formMode === 'expense') {
+        payload[selectedExpenseCat] = Number($('simpleExpenseAmount').value) || 0;
+      } else if (formMode === 'income') {
+        payload.pemasukan = Number($('simpleIncomeAmount').value) || 0;
       } else {
-        inFlightWrites = Math.max(0, inFlightWrites - 1);
-        btn.disabled = false; btn.textContent = 'Simpan';
-        closeModal();
-        notify({ icon: 'warning', title: 'Koneksi API Belum Diatur', text: 'Atur URL Google Apps Script di menu Pengaturan agar transaksi tersimpan ke Spreadsheet.' });
+        payload.pemasukan = Number($('fieldPemasukan').value) || 0;
+        payload.belanjaModal = Number($('fieldBelanjaModal').value) || 0;
+        payload.ongkir = Number($('fieldOngkir').value) || 0;
+        payload.pengeluaranToko = Number($('fieldPengeluaranToko').value) || 0;
+        payload.rumahTangga = Number($('fieldRumahTangga').value) || 0;
       }
-    }
 
-    function uploadProofInBackground(upPayload) {
-      const pill = $('bgUploadPill');
-      $('bgUploadText').textContent = `Mengunggah "${upPayload.keterangan}" ke Drive...`;
-      pill.classList.remove('hidden');
+      const hasProofUpload = Boolean(selectedProofPayload);
+      const proofFileCopy = selectedProofPayload ? Object.assign({}, selectedProofPayload) : null;
+      const sheetSnapshot = currentSheetName;
+
+      if (rowIndex) {
+        const idx = kasDashboardData.transactions.findIndex((x) => x.rowIndex === Number(rowIndex));
+        if (idx >= 0) {
+          kasDashboardData.transactions[idx] = Object.assign({}, kasDashboardData.transactions[idx], payload);
+        }
+      } else {
+        const nextRow = kasDashboardData.transactions.length > 0
+          ? Math.max(...kasDashboardData.transactions.map((x) => x.rowIndex || 1)) + 1
+          : 2;
+        kasDashboardData.transactions.push(Object.assign({ rowIndex: nextRow }, payload));
+      }
+      recalculateKasLocalState(kasDashboardData);
+      applyKasDashboard(kasDashboardData);
+      closeModal();
+
+      if (!hasBackendConnection()) {
+        notify({ icon: 'success', title: 'Tersimpan di Lokal', timer: 1200, showConfirmButton: false });
+        return;
+      }
+
+      if (hasProofUpload) {
+        setBgUpload(true, `Mengunggah bukti "${proofFileCopy.fileName}" ke Drive...`);
+      }
+
       inFlightWrites++;
-      callBackend('uploadTransactionProof', upPayload)
-        .then((uRes) => {
-          inFlightWrites = Math.max(0, inFlightWrites - 1);
-          pill.classList.add('hidden');
-          if (kasDashboardData && kasDashboardData.sheetName === uRes.sheetName) {
-            const tx = kasDashboardData.transactions.find((t) => t.rowIndex === uRes.rowIndex);
-            if (tx) tx.buktiUrl = uRes.buktiUrl;
-            if (uRes.proofFolderUrl) kasDashboardData.proofFolderUrl = uRes.proofFolderUrl;
-            applyKasDashboard(kasDashboardData);
-          }
-          notify({ icon: 'success', title: 'Bukti Terunggah ke Drive!', timer: 1200, showConfirmButton: false });
-        })
-        .catch(() => {
-          inFlightWrites = Math.max(0, inFlightWrites - 1);
-          pill.classList.add('hidden');
+      updateSyncStatusUI('SYNCING', 'Menyimpan transaksi...');
+
+      const done = (res) => {
+        inFlightWrites = Math.max(0, inFlightWrites - 1);
+        if (hasProofUpload) setBgUpload(false);
+        if (res && res.sheetName && inFlightWrites === 0) applyKasDashboard(res);
+        notify({
+          icon: 'success',
+          title: hasProofUpload ? 'Transaksi & Bukti Tersimpan!' : 'Transaksi Tersimpan!',
+          text: hasProofUpload ? `File "${proofFileCopy.fileName}" berhasil diunggah ke Google Drive.` : '',
+          timer: 1500,
+          showConfirmButton: false
         });
+      };
+
+      const fail = (err) => {
+        inFlightWrites = Math.max(0, inFlightWrites - 1);
+        if (hasProofUpload) setBgUpload(false);
+        notify({ icon: 'error', title: 'Gagal Sinkronisasi Server', text: err.message });
+      };
+
+      if (rowIndex) callBackend('updateTransaction', sheetSnapshot, Number(rowIndex), payload).then(done).catch(fail);
+      else callBackend('addTransaction', sheetSnapshot, payload).then(done).catch(fail);
     }
 
-    function confirmDelete(rowIndex) {
-      if (!kasDashboardData || kasDashboardData.isClosed) return;
-      const tx = kasDashboardData.transactions.find((t) => t.rowIndex === rowIndex);
-      if (!tx) return;
+    function confirmDeleteKas(rowIndex, label) {
       askConfirmation({
         title: 'Hapus Transaksi Kas?',
-        message: `Hapus transaksi "${tx.keterangan}" (${tx.tanggal}) secara permanen?`,
-        confirmText: 'Ya, Hapus',
+        message: `Transaksi "${label}" akan dihapus permanen dan saldo kas otomatis dihitung ulang.`,
+        confirmText: 'Ya, Hapus Transaksi',
         onConfirm: () => {
-          setKasLoading(true, 'Menghapus transaksi...');
-          inFlightWrites++;
-          callBackend('deleteTransaction', currentSheetName, rowIndex)
-            .then((res) => { inFlightWrites = Math.max(0, inFlightWrites - 1); setKasLoading(false); applyKasDashboard(res); notify({ icon: 'success', title: 'Transaksi Dihapus', timer: 1100, showConfirmButton: false }); })
-            .catch((err) => { inFlightWrites = Math.max(0, inFlightWrites - 1); setKasLoading(false); notify({ icon: 'error', title: 'Gagal Menghapus', text: err.message }); });
+          const sheetSnapshot = currentSheetName;
+          kasDashboardData.transactions = (kasDashboardData.transactions || []).filter((x) => x.rowIndex !== rowIndex);
+          recalculateKasLocalState(kasDashboardData);
+          applyKasDashboard(kasDashboardData);
+          notify({ icon: 'success', title: 'Transaksi Dihapus', timer: 1100, showConfirmButton: false });
+          if (hasBackendConnection()) {
+            inFlightWrites++;
+            updateSyncStatusUI('SYNCING', 'Menghapus transaksi...');
+            callBackend('deleteTransaction', sheetSnapshot, rowIndex)
+              .then((res) => {
+                inFlightWrites = Math.max(0, inFlightWrites - 1);
+                if (res && res.sheetName && inFlightWrites === 0) applyKasDashboard(res);
+              })
+              .catch((err) => {
+                inFlightWrites = Math.max(0, inFlightWrites - 1);
+                notify({ icon: 'error', title: 'Gagal Menghapus di Server', text: err.message });
+              });
+          }
         }
       });
     }
 
-    // Pratinjau Bukti Drive
-    function extractDriveFileId(url) {
-      const m = String(url || '').match(/\/d\/([a-zA-Z0-9_-]+)/) || String(url || '').match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      return m ? m[1] : '';
+    // Manajemen Tab Bulan & Tutup Buku
+    function fillMonthSelect(id, idx) {
+      $(id).innerHTML = BULAN_ID.map((b, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${b}</option>`).join('');
     }
-
-    function base64ToBlobUrl(base64, mimeType) {
-      const bin = atob(base64);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return URL.createObjectURL(new Blob([bytes], { type: mimeType }));
+    function getNextPeriod(name) {
+      const m = String(name || '').match(/^([A-Za-z]+)\s+(\d{4})$/);
+      if (!m) { const n = new Date(); return { mIdx: n.getMonth(), year: n.getFullYear() }; }
+      const i = BULAN_ID.findIndex((b) => b.toLowerCase() === m[1].toLowerCase());
+      const y = parseInt(m[2], 10);
+      return i === 11 ? { mIdx: 0, year: y + 1 } : { mIdx: (i >= 0 ? i : 0) + 1, year: y };
     }
-
-    function toggleProofZoom() { $('proofFastImg').classList.toggle('zoomed'); }
-
-    function downloadActiveProof() {
-      if (!activeViewerBlobUrl) return;
-      const a = document.createElement('a');
-      a.href = activeViewerBlobUrl;
-      a.download = activeViewerFileName || 'bukti_transaksi';
-      a.click();
-    }
-
-    function renderProofContent(res, extUrl) {
-      const loader = $('proofViewerLoader');
-      const imgWrap = $('proofFastImgWrap');
-      const imgEl = $('proofFastImg');
-      const frame = $('proofPreviewFrame');
-      const dlBtn = $('downloadProofBtn');
-      const fileId = extractDriveFileId(extUrl);
-
-      if (res && !res.tooLarge && res.base64) {
-        if (activeViewerBlobUrl) { try { URL.revokeObjectURL(activeViewerBlobUrl); } catch (e) {} }
-        const blobUrl = base64ToBlobUrl(res.base64, res.mimeType);
-        activeViewerBlobUrl = blobUrl;
-        activeViewerFileName = res.name || 'bukti';
-        dlBtn.classList.remove('hidden');
-
-        if (String(res.mimeType).startsWith('image/')) {
-          imgEl.onload = () => loader.classList.add('hidden');
-          imgEl.src = blobUrl;
-          imgWrap.classList.remove('hidden');
-        } else {
-          frame.onload = () => loader.classList.add('hidden');
-          frame.src = blobUrl;
-          frame.classList.remove('hidden');
-        }
-      } else if (fileId) {
-        frame.onload = () => loader.classList.add('hidden');
-        frame.src = 'https://drive.google.com/file/d/' + fileId + '/preview';
-        frame.classList.remove('hidden');
-      } else {
-        loader.classList.add('hidden');
-      }
-    }
-
-    function openProofPreview(url, title) {
-      if (!url) return;
-      const modal = $('proofPreviewModal');
-      const loader = $('proofViewerLoader');
-      $('proofPreviewTitle').textContent = title || 'Bukti Transaksi';
-      $('proofExternalLink').href = url;
-      $('downloadProofBtn').classList.add('hidden');
-      $('proofFastImgWrap').classList.add('hidden');
-      $('proofFastImg').classList.remove('zoomed');
-      $('proofPreviewFrame').classList.add('hidden');
-      loader.classList.remove('hidden');
-      modal.classList.remove('hidden');
-
-      if (proofContentCache[url]) {
-        renderProofContent(proofContentCache[url], url);
-        return;
-      }
-      if (hasBackendConnection()) {
-        callBackend('getProofFileContent', url)
-          .then((res) => {
-            if (res && !res.tooLarge && res.base64) proofContentCache[url] = res;
-            if (!modal.classList.contains('hidden')) renderProofContent(res, url);
-          })
-          .catch(() => renderProofContent(null, url));
-      } else {
-        renderProofContent(null, url);
-      }
-    }
-
-    function closeProofPreview() {
-      $('proofPreviewModal').classList.add('hidden');
-      $('proofFastImg').src = '';
-      $('proofPreviewFrame').src = 'about:blank';
-    }
-
-    // Bulan Baru, Tutup Buku & Cetak PDF A4
-    function populateMonthSelect(id, idx) {
-      $(id).innerHTML = BULAN_ID.map((m, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${m}</option>`).join('');
-    }
-
-    function parseNextMonthYear(name) {
-      const parts = String(name || '').trim().split(/\s+/);
-      const mIdx = BULAN_ID.findIndex((b) => b.toLowerCase() === (parts[0] || '').toLowerCase());
-      const yr = parseInt(parts[1], 10) || new Date().getFullYear();
-      if (mIdx >= 0) return { monthIdx: (mIdx + 1) % 12, year: mIdx === 11 ? yr + 1 : yr };
-      const now = new Date();
-      return { monthIdx: now.getMonth(), year: now.getFullYear() };
-    }
-
     function openMonthModal() {
-      const next = parseNextMonthYear(currentSheetName);
-      populateMonthSelect('newMonthSelect', next.monthIdx);
-      $('newYearInput').value = next.year;
+      const nx = getNextPeriod(currentSheetName);
+      fillMonthSelect('newMonthSelect', nx.mIdx);
+      $('newYearInput').value = nx.year;
       $('carryBalanceCheck').checked = true;
       $('newInitialBalance').disabled = false;
-      $('newInitialBalance').value = kasDashboardData ? Math.max(0, Math.round(kasDashboardData.summary.saldoKas)) : 0;
+      $('newInitialBalance').value = (kasDashboardData && kasDashboardData.summary && kasDashboardData.summary.saldoKas) || 0;
       updateMonthPreview();
       $('monthModal').classList.remove('hidden');
     }
-
     function closeMonthModal() { $('monthModal').classList.add('hidden'); }
-    function updateMonthPreview() { $('newTabPreview').textContent = `${BULAN_ID[Number($('newMonthSelect').value)]} ${$('newYearInput').value}`; }
-    function toggleCarryBalance() {
-      const chk = $('carryBalanceCheck').checked;
-      $('newInitialBalance').disabled = !chk;
-      if (!chk) $('newInitialBalance').value = 0;
-    }
-
+    function updateMonthPreview() { $('newTabPreview').textContent = `${BULAN_ID[+$('newMonthSelect').value]} ${$('newYearInput').value}`; }
+    function toggleCarryBalance() { $('newInitialBalance').disabled = !$('carryBalanceCheck').checked; }
     function handleCreateMonth(e) {
       e.preventDefault();
-      const mIdx = Number($('newMonthSelect').value);
-      const yr = Number($('newYearInput').value);
-      const name = `${BULAN_ID[mIdx]} ${yr}`;
-      const bal = $('carryBalanceCheck').checked ? (Number($('newInitialBalance').value) || 0) : 0;
-      const d = new Date(yr, mIdx, 1);
-      const dateLbl = `${HARI_ID[d.getDay()]} - 01.${String(mIdx + 1).padStart(2, '0')}.${String(yr).slice(-2)}`;
-
-      const btn = $('createMonthBtn');
-      btn.disabled = true; btn.textContent = 'Membuat...';
-      inFlightWrites++;
-      callBackend('createMonthSheet', { sheetName: name, sourceSheetName: currentSheetName, initialBalance: bal, initialDateLabel: dateLbl })
-        .then((res) => { inFlightWrites = Math.max(0, inFlightWrites - 1); btn.disabled = false; btn.textContent = 'Buat Tab'; closeMonthModal(); applyKasDashboard(res); notify({ icon: 'success', title: `Tab "${name}" Dibuat!` }); })
-        .catch((err) => { inFlightWrites = Math.max(0, inFlightWrites - 1); btn.disabled = false; btn.textContent = 'Buat Tab'; notify({ icon: 'error', title: 'Gagal', text: err.message }); });
+      if (!hasBackendConnection()) { notify({ icon: 'warning', title: 'Koneksi Diperlukan', text: 'Hubungkan URL Google Apps Script terlebih dahulu.' }); return; }
+      const newName = `${BULAN_ID[+$('newMonthSelect').value]} ${$('newYearInput').value}`;
+      const carry = $('carryBalanceCheck').checked;
+      const initBal = carry ? (Number($('newInitialBalance').value) || 0) : 0;
+      setLoading(true, 'Membuat tab bulan baru...');
+      callBackend('createNewMonthSheet', { newSheetName: newName, carryForward: carry, initialBalance: initBal, sourceSheetName: currentSheetName })
+        .then((res) => { setLoading(false); closeMonthModal(); applyKasDashboard(res); notify({ icon: 'success', title: 'Tab Bulan Dibuat!', timer: 1200, showConfirmButton: false }); })
+        .catch((err) => { setLoading(false); notify({ icon: 'error', title: 'Gagal Membuat Tab', text: err.message }); });
     }
 
     function openManageMonthModal() {
       if (!kasDashboardData) return;
-      const isClosed = Boolean(kasDashboardData.isClosed);
       $('manageMonthName').textContent = currentSheetName;
-      $('closeBookSection').classList.toggle('hidden', isClosed);
-      $('reopenBookSection').classList.toggle('hidden', !isClosed);
-      const next = parseNextMonthYear(currentSheetName);
-      populateMonthSelect('closeNextMonthSelect', next.monthIdx);
-      $('closeNextYearInput').value = next.year;
       $('deleteMonthTargetLabel').textContent = currentSheetName;
       $('deleteConfirmInput').value = '';
       $('deleteMonthBtn').disabled = true;
+      const closed = Boolean(kasDashboardData.isClosed);
+      $('closeBookSection').classList.toggle('hidden', closed);
+      $('reopenBookSection').classList.toggle('hidden', !closed);
+      const nx = getNextPeriod(currentSheetName);
+      fillMonthSelect('closeNextMonthSelect', nx.mIdx);
+      $('closeNextYearInput').value = nx.year;
+      $('closeAndCreateNext').checked = true;
+      $('nextCloseFields').classList.remove('hidden');
       $('manageMonthModal').classList.remove('hidden');
     }
-
     function closeManageMonthModal() { $('manageMonthModal').classList.add('hidden'); }
     function toggleCloseNextFields() { $('nextCloseFields').classList.toggle('hidden', !$('closeAndCreateNext').checked); }
     function validateDeleteInput() { $('deleteMonthBtn').disabled = $('deleteConfirmInput').value.trim() !== currentSheetName; }
-
     function handleCloseBook() {
+      if (!hasBackendConnection()) return;
       const createNext = $('closeAndCreateNext').checked;
-      const mIdx = Number($('closeNextMonthSelect').value);
-      const yr = Number($('closeNextYearInput').value);
-      const nextName = `${BULAN_ID[mIdx]} ${yr}`;
-      const d = new Date(yr, mIdx, 1);
-      const nextDateLbl = `${HARI_ID[d.getDay()]} - 01.${String(mIdx + 1).padStart(2, '0')}.${String(yr).slice(-2)}`;
-
-      setKasLoading(true, 'Memproses Tutup Buku...');
-      inFlightWrites++;
-      callBackend('closeMonthBook', { sheetName: currentSheetName, createNextMonth: createNext, nextSheetName: nextName, nextDateLabel: nextDateLbl })
-        .then((res) => { inFlightWrites = Math.max(0, inFlightWrites - 1); setKasLoading(false); closeManageMonthModal(); applyKasDashboard(res); notify({ icon: 'success', title: 'Tutup Buku Berhasil!' }); })
-        .catch((err) => { inFlightWrites = Math.max(0, inFlightWrites - 1); setKasLoading(false); notify({ icon: 'error', title: 'Gagal', text: err.message }); });
+      const nextName = `${BULAN_ID[+$('closeNextMonthSelect').value]} ${$('closeNextYearInput').value}`;
+      setLoading(true, 'Memproses tutup buku...');
+      callBackend('closeMonthBook', { sheetName: currentSheetName, createNext, nextSheetName: nextName })
+        .then((res) => { setLoading(false); closeManageMonthModal(); applyKasDashboard(res); notify({ icon: 'success', title: 'Tutup Buku Berhasil!', timer: 1300, showConfirmButton: false }); })
+        .catch((err) => { setLoading(false); notify({ icon: 'error', title: 'Gagal Tutup Buku', text: err.message }); });
     }
-
     function handleReopenBook() {
-      setKasLoading(true, 'Membuka kunci buku...');
-      inFlightWrites++;
+      if (!hasBackendConnection()) return;
+      setLoading(true, 'Membuka kunci bulan...');
       callBackend('reopenMonthBook', currentSheetName)
-        .then((res) => { inFlightWrites = Math.max(0, inFlightWrites - 1); setKasLoading(false); closeManageMonthModal(); applyKasDashboard(res); notify({ icon: 'success', title: 'Kunci Buku Dibuka!' }); })
-        .catch((err) => { inFlightWrites = Math.max(0, inFlightWrites - 1); setKasLoading(false); notify({ icon: 'error', title: 'Gagal', text: err.message }); });
+        .then((res) => { setLoading(false); closeManageMonthModal(); applyKasDashboard(res); notify({ icon: 'success', title: 'Kunci Bulan Dibuka!', timer: 1200, showConfirmButton: false }); })
+        .catch((err) => { setLoading(false); notify({ icon: 'error', title: 'Gagal Buka Kunci', text: err.message }); });
     }
-
     function handleDeleteMonth() {
-      setKasLoading(true, 'Menghapus tab bulan...');
-      inFlightWrites++;
+      if (!hasBackendConnection()) return;
+      setLoading(true, 'Menghapus tab bulan...');
       callBackend('deleteMonthSheet', currentSheetName)
-        .then((res) => { inFlightWrites = Math.max(0, inFlightWrites - 1); setKasLoading(false); closeManageMonthModal(); applyKasDashboard(res); notify({ icon: 'success', title: 'Tab Bulan Dihapus!' }); })
-        .catch((err) => { inFlightWrites = Math.max(0, inFlightWrites - 1); setKasLoading(false); notify({ icon: 'error', title: 'Gagal', text: err.message }); });
+        .then((res) => { setLoading(false); closeManageMonthModal(); applyKasDashboard(res); notify({ icon: 'success', title: 'Tab Bulan Dihapus!', timer: 1200, showConfirmButton: false }); })
+        .catch((err) => { setLoading(false); notify({ icon: 'error', title: 'Gagal Menghapus Tab', text: err.message }); });
     }
 
     // Ekspor CSV & Cetak PDF A4
     function exportKasToCSV() {
       if (!kasDashboardData) return;
-      const list = getFilteredTransactions();
-      const headers = ['No','Tanggal/Hari','Keterangan','Saldo Kas','Pemasukan','Belanja Modal','Ongkir','Pengeluaran Toko','Rumah Tangga','Debit'];
-      const rows = list.map((t) => [t.no, `"${t.tanggal}"`, `"${t.keterangan.replace(/"/g, '""')}"`, t.saldoKas, t.pemasukan, t.belanjaModal, t.ongkir, t.pengeluaranToko, t.rumahTangga, t.debit]);
-      const csv = '\uFEFF' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
+      const rows = [['Tanggal', 'Keterangan', 'Pemasukan', 'Belanja Modal', 'Ongkir', 'Pengeluaran Toko', 'Rumah Tangga', 'Total Pengeluaran', 'Saldo Kas', 'Link Bukti']];
+      getFilteredTransactions().forEach((t) => {
+        rows.push([t.tanggal, t.keterangan, t.pemasukan, t.belanjaModal, t.ongkir, t.pengeluaranToko, t.rumahTangga, t.debit, t.saldoKas, t.buktiUrl || '']);
+      });
+      const csv = '\uFEFF' + rows.map((r) => r.map((v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\n');
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `Kas_ArtaaGrosir_${currentSheetName.replace(/\s+/g, '_')}.csv`;
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `Kas_Artaa_Grosir_${currentSheetName.replace(/\s+/g, '_')}.csv`;
       a.click();
-      URL.revokeObjectURL(url);
     }
 
-    function buildPrintReportHTML(scope, showSign) {
-      if (!kasDashboardData) return '';
-      const list = scope === 'filtered' ? getFilteredTransactions() : kasDashboardData.transactions;
-      let sMasuk = 0, sModal = 0, sOngkir = 0, sToko = 0, sRt = 0;
-      list.forEach((t) => { sMasuk += t.pemasukan; sModal += t.belanjaModal; sOngkir += t.ongkir; sToko += t.pengeluaranToko; sRt += t.rumahTangga; });
-      const sKeluar = sModal + sOngkir + sToko + sRt;
-      const akhirSaldo = list.length ? list[list.length - 1].debit : kasDashboardData.summary.saldoKas;
-      const nowStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
-
-      const rowsHtml = list.map((t) => `<tr>
-        <td class="c">${t.no}</td>
-        <td>${esc(t.tanggal)}</td>
-        <td><strong>${esc(t.keterangan)}</strong></td>
-        <td class="n">${fmtNum(t.saldoKas, true)}</td>
-        <td class="n" style="color:#047857">${fmtNum(t.pemasukan)}</td>
-        <td class="n">${fmtNum(t.belanjaModal)}</td>
-        <td class="n">${fmtNum(t.ongkir)}</td>
-        <td class="n">${fmtNum(t.pengeluaranToko)}</td>
-        <td class="n" style="color:#be123c">${fmtNum(t.rumahTangga)}</td>
-        <td class="n" style="font-weight:800;color:#312e81">${fmtNum(t.debit, true)}</td>
-      </tr>`).join('');
-
-      return `<div class="rpt-sheet">
-        <div class="rpt-accent"></div>
-        <div class="rpt-head">
-          <div><h1 class="rpt-brand">ARTAA GROSIR — LAPORAN KAS</h1><span class="rpt-month">Periode: ${esc(currentSheetName)}</span></div>
-          <div class="rpt-meta"><div>Dicetak: <strong>${nowStr}</strong></div><div>Oleh: <strong>${esc(currentUser ? currentUser.nama_lengkap : 'Admin')}</strong></div></div>
-        </div>
-        <div class="rpt-kpi">
-          <div class="rpt-kpi-box pri"><div class="rpt-kpi-lbl">Saldo Kas Akhir</div><div class="rpt-kpi-v" style="color:#312e81">${fmtIDR(akhirSaldo, true)}</div></div>
-          <div class="rpt-kpi-box"><div class="rpt-kpi-lbl">Total Pemasukan</div><div class="rpt-kpi-v" style="color:#047857">${fmtIDR(sMasuk, true)}</div></div>
-          <div class="rpt-kpi-box"><div class="rpt-kpi-lbl">Total Pengeluaran</div><div class="rpt-kpi-v" style="color:#be123c">${fmtIDR(sKeluar, true)}</div></div>
-          <div class="rpt-kpi-box"><div class="rpt-kpi-lbl">Arus Kas Bersih</div><div class="rpt-kpi-v">${fmtIDR(sMasuk - sKeluar, true)}</div></div>
-        </div>
-        <div class="rpt-cat">
-          <div class="rpt-cat-i"><span>Belanja Modal</span><strong>${fmtIDR(sModal, true)}</strong></div>
-          <div class="rpt-cat-i"><span>Ongkir</span><strong>${fmtIDR(sOngkir, true)}</strong></div>
-          <div class="rpt-cat-i"><span>Pengeluaran Toko</span><strong>${fmtIDR(sToko, true)}</strong></div>
-          <div class="rpt-cat-i"><span>Rumah Tangga</span><strong>${fmtIDR(sRt, true)}</strong></div>
-        </div>
-        <table class="rpt-tbl">
-          <thead><tr><th class="c">No</th><th class="l">Tanggal</th><th class="l">Keterangan</th><th>Saldo Kas</th><th>Masuk</th><th>Modal</th><th>Ongkir</th><th>Toko</th><th>R. Tangga</th><th>Debit</th></tr></thead>
-          <tbody>${rowsHtml}</tbody>
-          <tfoot><tr><td colspan="4" class="l">TOTAL (${list.length} TRANSAKSI)</td><td>${fmtNum(sMasuk, true)}</td><td>${fmtNum(sModal, true)}</td><td>${fmtNum(sOngkir, true)}</td><td>${fmtNum(sToko, true)}</td><td>${fmtNum(sRt, true)}</td><td>${fmtNum(akhirSaldo, true)}</td></tr></tfoot>
-        </table>
-        ${showSign ? `<div class="rpt-sign"><div><div>Dibuat Oleh (Admin Kas),</div><div class="rpt-line"></div><div><strong>${esc(currentUser ? currentUser.nama_lengkap : 'Administrator')}</strong></div></div><div><div>Disetujui Oleh (Owner),</div><div class="rpt-line"></div><div><strong>Owner Artaa Grosir</strong></div></div></div>` : ''}
-      </div>`;
-    }
-
-    function openPrintModal() {
-      if (!kasDashboardData) return;
-      updatePrintPreview();
-      $('printModal').classList.remove('hidden');
-    }
+    function openPrintModal() { if (!kasDashboardData) return; updatePrintPreview(); $('printModal').classList.remove('hidden'); }
     function closePrintModal() { $('printModal').classList.add('hidden'); }
+    function buildReportHTML(scope, showSign) {
+      const list = scope === 'filtered' ? getFilteredTransactions() : (kasDashboardData.transactions || []);
+      let totIn = 0, totMod = 0, totOng = 0, totTok = 0, totRum = 0, totDeb = 0;
+      list.forEach((t) => {
+        totIn += t.pemasukan || 0; totMod += t.belanjaModal || 0; totOng += t.ongkir || 0;
+        totTok += t.pengeluaranToko || 0; totRum += t.rumahTangga || 0; totDeb += t.debit || 0;
+      });
+      const endSaldo = list.length ? list[list.length - 1].saldoKas : (kasDashboardData.summary ? kasDashboardData.summary.saldoKas : 0);
+      const now = new Date();
+      const cetakStr = `${String(now.getDate()).padStart(2, '0')} ${BULAN_ID[now.getMonth()]} ${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      return `
+        <div class="rpt-sheet">
+          <div class="rpt-accent"></div>
+          <div class="rpt-head">
+            <div><h1 class="rpt-brand">ARTAA GROSIR</h1><div style="font-size:11px;color:#475569;">Laporan Buku Kas Keuangan</div><div class="rpt-month">Periode: ${esc(currentSheetName)}</div></div>
+            <div class="rpt-meta"><div>Dicetak: <strong>${esc(cetakStr)}</strong></div><div>Total Baris: <strong>${list.length} transaksi</strong></div><div>Ukuran: <strong>A4 Portrait</strong></div></div>
+          </div>
+          <div class="rpt-kpi">
+            <div class="rpt-kpi-box pri"><div class="rpt-kpi-lbl">Saldo Akhir</div><div class="rpt-kpi-v" style="color:#312e81;">${fmtIDR(endSaldo, true)}</div></div>
+            <div class="rpt-kpi-box"><div class="rpt-kpi-lbl">Total Pemasukan</div><div class="rpt-kpi-v" style="color:#047857;">${fmtIDR(totIn, true)}</div></div>
+            <div class="rpt-kpi-box"><div class="rpt-kpi-lbl">Total Pengeluaran</div><div class="rpt-kpi-v" style="color:#be123c;">${fmtIDR(totDeb, true)}</div></div>
+            <div class="rpt-kpi-box"><div class="rpt-kpi-lbl">Arus Kas Bersih</div><div class="rpt-kpi-v">${(totIn - totDeb >= 0 ? '+ ' : '') + fmtIDR(totIn - totDeb, true)}</div></div>
+          </div>
+          <div class="rpt-cat">
+            <div class="rpt-cat-i"><span>Belanja Modal</span><strong>${fmtIDR(totMod, true)}</strong></div>
+            <div class="rpt-cat-i"><span>Ongkir</span><strong>${fmtIDR(totOng, true)}</strong></div>
+            <div class="rpt-cat-i"><span>Peng. Toko</span><strong>${fmtIDR(totTok, true)}</strong></div>
+            <div class="rpt-cat-i"><span>Rumah Tangga</span><strong>${fmtIDR(totRum, true)}</strong></div>
+          </div>
+          <div class="rpt-note"><span>* Angka dalam Rupiah (IDR)</span><span>Artaa Grosir — Dokumen Keuangan Internal</span></div>
+          <table class="rpt-tbl">
+            <thead><tr><th class="c" style="width:24px;">No</th><th class="l" style="width:105px;">Tanggal</th><th class="l">Keterangan</th><th>Masuk</th><th>Modal</th><th>Ongkir</th><th>Toko</th><th>R.Tangga</th><th>Keluar</th><th>Saldo Kas</th></tr></thead>
+            <tbody>
+              ${list.map((t, i) => `<tr><td class="c">${i + 1}</td><td>${esc(t.tanggal)}</td><td><strong>${esc(t.keterangan)}</strong></td><td class="n">${fmtNum(t.pemasukan)}</td><td class="n">${fmtNum(t.belanjaModal)}</td><td class="n">${fmtNum(t.ongkir)}</td><td class="n">${fmtNum(t.pengeluaranToko)}</td><td class="n">${fmtNum(t.rumahTangga)}</td><td class="n">${fmtNum(t.debit)}</td><td class="n"><strong>${fmtNum(t.saldoKas, true)}</strong></td></tr>`).join('')}
+            </tbody>
+            <tfoot><tr><td colspan="3" class="l">TOTAL KESELURUHAN (${list.length} TRANSAKSI)</td><td>${fmtNum(totIn, true)}</td><td>${fmtNum(totMod, true)}</td><td>${fmtNum(totOng, true)}</td><td>${fmtNum(totTok, true)}</td><td>${fmtNum(totRum, true)}</td><td>${fmtNum(totDeb, true)}</td><td>${fmtNum(endSaldo, true)}</td></tr></tfoot>
+          </table>
+          ${showSign ? `<div class="rpt-sign"><div><div>Dibuat / Admin Kas,</div><div class="rpt-line"></div><strong>( _______________________ )</strong></div><div><div>Diperiksa / Pemilik Toko,</div><div class="rpt-line"></div><strong>( _______________________ )</strong></div></div>` : ''}
+        </div>`;
+    }
     function updatePrintPreview() {
-      const html = buildPrintReportHTML($('printScopeSelect').value, $('printShowSignCheck').checked);
+      const html = buildReportHTML($('printScopeSelect').value, $('printShowSignCheck').checked);
       $('printPreviewBox').innerHTML = html;
       $('printReport').innerHTML = html;
     }
-    function executePrint() {
-      updatePrintPreview();
-      setTimeout(() => window.print(), 100);
-    }
+    function executePrint() { updatePrintPreview(); closePrintModal(); setTimeout(() => window.print(), 180); }
 
-    // Boot Initialization
+    // Pratinjau Bukti Drive
+    function extractDriveId(url) { const m = String(url || '').match(/[-\w]{25,}/); return m ? m[0] : ''; }
+    function releaseViewerBlob() { if (activeViewerBlobUrl) { URL.revokeObjectURL(activeViewerBlobUrl); activeViewerBlobUrl = ''; } }
+    function toggleProofZoom() { $('proofFastImg').classList.toggle('zoomed'); }
+    function downloadActiveProof() {
+      if (!activeViewerBlobUrl) return;
+      const a = document.createElement('a'); a.href = activeViewerBlobUrl; a.download = activeViewerFileName || 'Bukti_Transaksi'; a.click();
+    }
+    function renderProofPayload(p, id) {
+      releaseViewerBlob();
+      const bin = atob(p.base64Data), bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const blob = new Blob([bytes], { type: p.mimeType });
+      activeViewerBlobUrl = URL.createObjectURL(blob);
+      activeViewerFileName = p.fileName || ('Bukti_' + id);
+      $('downloadProofBtn').classList.remove('hidden');
+      $('proofViewerLoader').classList.add('hidden');
+      if (p.mimeType.startsWith('image/')) {
+        $('proofFastImg').src = activeViewerBlobUrl;
+        $('proofFastImgWrap').classList.remove('hidden');
+      } else {
+        $('proofPreviewFrame').src = activeViewerBlobUrl;
+        $('proofPreviewFrame').classList.remove('hidden');
+      }
+    }
+    function openProofPreview(url, title) {
+      const id = extractDriveId(url);
+      if (!id) { window.open(url, '_blank'); return; }
+      $('proofPreviewTitle').textContent = title || 'Bukti Transaksi';
+      $('proofExternalLink').href = 'https://drive.google.com/file/d/' + id + '/view';
+      $('proofFastImgWrap').classList.add('hidden');
+      $('proofPreviewFrame').classList.add('hidden');
+      $('downloadProofBtn').classList.add('hidden');
+      $('proofViewerLoader').classList.remove('hidden');
+      $('proofPreviewModal').classList.remove('hidden');
+      if (proofContentCache[id]) { renderProofPayload(proofContentCache[id], id); return; }
+      if (!hasBackendConnection()) {
+        $('proofViewerLoader').classList.add('hidden');
+        $('proofPreviewFrame').src = 'https://drive.google.com/file/d/' + id + '/preview';
+        $('proofPreviewFrame').classList.remove('hidden');
+        return;
+      }
+      callBackend('getProofFileContent', id)
+        .then((res) => {
+          if (res && res.success) { proofContentCache[id] = res; renderProofPayload(res, id); }
+          else { $('proofViewerLoader').classList.add('hidden'); $('proofPreviewFrame').src = 'https://drive.google.com/file/d/' + id + '/preview'; $('proofPreviewFrame').classList.remove('hidden'); }
+        })
+        .catch(() => { $('proofViewerLoader').classList.add('hidden'); $('proofPreviewFrame').src = 'https://drive.google.com/file/d/' + id + '/preview'; $('proofPreviewFrame').classList.remove('hidden'); });
+    }
+    function closeProofPreview() { $('proofPreviewModal').classList.add('hidden'); releaseViewerBlob(); }
+
+    // =========================================================
+    // BOOTSTRAP SAAT HALAMAN DIMUAT
+    // =========================================================
     window.addEventListener('DOMContentLoaded', () => {
       resolveGasApiUrl();
       loadAppStorage();
