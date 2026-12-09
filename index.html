@@ -1641,6 +1641,8 @@
     let activeGasApiUrl = '';
     let isCloudConnected = false;
     let inFlightWrites = 0;
+    let appWriteVersion = 0;
+    let kasWriteVersion = 0;
     let isSyncingNow = false;
     let autoSyncTimer = null;
 
@@ -1810,7 +1812,7 @@
       try {
         const res = await callBackend('pingWarmup');
         box.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
-        box.textContent = `Berhasil terhubung! Backend v${res.version || '3.1'} aktif dan siap sinkronisasi.`;
+        box.textContent = `Berhasil terhubung! Backend v${res.version || '3.4'} aktif dan siap sinkronisasi.`;
         box.classList.remove('hidden');
       } catch (err) {
         activeGasApiUrl = prevUrl;
@@ -1865,13 +1867,15 @@
       isSyncingNow = true;
       updateSyncStatusUI('SYNCING');
       try {
+        const writeSnap = appWriteVersion;
         const initRes = await callBackend('getInitialAppData');
         if (initRes && initRes.success) {
-          applyCombinedAppData(initRes);
+          applyCombinedAppData(initRes, writeSnap);
         }
         if (kasAdminUnlocked) {
+          const kasWriteSnap = kasWriteVersion;
           const kasRes = await callBackend('getDashboardData', currentSheetName || '');
-          if (kasRes && kasRes.sheetName && inFlightWrites === 0) {
+          if (kasRes && kasRes.sheetName && inFlightWrites === 0 && kasWriteSnap === kasWriteVersion) {
             applyKasDashboard(kasRes);
           }
         }
@@ -1985,6 +1989,16 @@
         .replace(/"/g, '&quot;');
     }
 
+    function formatNowLocalDateTime() {
+      const n = new Date();
+      const yyyy = n.getFullYear();
+      const mm = String(n.getMonth() + 1).padStart(2, '0');
+      const dd = String(n.getDate()).padStart(2, '0');
+      const hh = String(n.getHours()).padStart(2, '0');
+      const mi = String(n.getMinutes()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd} ${hh}:${mi}`;
+    }
+
     function loadAppStorage() {
       try {
         const u = storageGet('artaa_unified_users');
@@ -2013,17 +2027,22 @@
         updateSyncStatusUI('UNCONFIGURED');
         return;
       }
+      const writeSnap = appWriteVersion;
       updateSyncStatusUI('SYNCING');
       callBackend('getInitialAppData')
         .then((res) => {
-          if (res && res.success) applyCombinedAppData(res);
-          updateSyncStatusUI('SYNCED');
+          if (res && res.success) applyCombinedAppData(res, writeSnap);
+          if (inFlightWrites === 0) updateSyncStatusUI('SYNCED');
         })
         .catch(() => {});
     }
 
-    function applyCombinedAppData(res) {
-      if (!res || !res.success) return;
+    function applyCombinedAppData(res, expectedWriteVersion) {
+      if (!res || !res.success) return false;
+      if (inFlightWrites > 0) return false;
+      if (typeof expectedWriteVersion === 'number' && expectedWriteVersion !== appWriteVersion) {
+        return false;
+      }
       if (Array.isArray(res.users) && res.users.length > 0) {
         appState.users = res.users.map((srvU) => {
           if (srvU.password === '******') {
@@ -2045,6 +2064,7 @@
       $('badge-catalog-count').textContent = appState.catalog.length;
       if (activeTabId === 'tab-catalog') renderCatalogTable();
       if (activeTabId === 'tab-users') renderUsersTable();
+      return true;
     }
 
     // =========================================================
@@ -2167,12 +2187,13 @@
         }
         enterWorkspace(cachedMatch, true);
         if (hasBackendConnection()) {
+          const writeSnap = appWriteVersion;
           callBackend('loginUser', username, password)
             .then((res) => {
               if (res && res.success) {
                 currentUser = res.user;
                 updateUserProfileHeader();
-                if (res.appData) applyCombinedAppData(res.appData);
+                if (res.appData) applyCombinedAppData(res.appData, writeSnap);
               }
             })
             .catch(() => {});
@@ -2184,11 +2205,12 @@
       btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Memverifikasi...</span>';
 
       if (hasBackendConnection()) {
+        const writeSnap = appWriteVersion;
         callBackend('loginUser', username, password)
           .then((res) => {
             resetBtn();
             if (res && res.success) {
-              if (res.appData) applyCombinedAppData(res.appData);
+              if (res.appData) applyCombinedAppData(res.appData, writeSnap);
               enterWorkspace(res.user, true);
             } else {
               notify({ icon: res && res.status === 'PENDING' ? 'warning' : 'error', title: 'Gagal Masuk', text: (res && res.message) || 'Username atau password salah!' });
@@ -2235,16 +2257,18 @@
       };
 
       if (hasBackendConnection()) {
+        appWriteVersion++;
         inFlightWrites++;
         callBackend('registerUserToSheet', newUser)
           .then((res) => {
-            inFlightWrites = Math.max(0, inFlightWrites - 1);
             if (res && res.success) finishLocal();
-            else notify({ icon: 'error', title: 'Gagal Daftar', text: res.message || 'Gagal.' });
+            else notify({ icon: 'error', title: 'Gagal Daftar', text: (res && res.message) || 'Gagal mendaftar ke server.' });
           })
-          .catch(() => {
+          .catch((err) => {
+            notify({ icon: 'error', title: 'Gagal Daftar ke Server', text: (err && err.message) || 'Koneksi terputus saat mendaftar.' });
+          })
+          .finally(() => {
             inFlightWrites = Math.max(0, inFlightWrites - 1);
-            finishLocal();
           });
       } else {
         finishLocal();
@@ -2815,8 +2839,13 @@
     }
 
     function applyInstantPriceToSku(idProduk, suggestedPrice) {
-      const idx = appState.catalog.findIndex((x) => x.id_produk === idProduk);
+      const targetId = String(idProduk || '').trim();
+      const idx = appState.catalog.findIndex((x) => String(x.id_produk || '').trim() === targetId);
       if (idx < 0) return;
+
+      const prevCatalog = JSON.parse(JSON.stringify(appState.catalog));
+      const wasEditingSame = String($('calc-id-produk').value || '').trim() === targetId;
+      const prevCalcSellingPrice = $('calc-harga-jual').value;
 
       const p = appState.catalog[idx];
       const s = appState.settings;
@@ -2832,7 +2861,8 @@
       const newMarginPersen = newSellingPrice > 0 ? Number(((newLabaBersih / newSellingPrice) * 100).toFixed(2)) : 0;
 
       const updatedItem = Object.assign({}, p, {
-        tanggal_simpan: new Date().toISOString().slice(0, 16).replace('T', ' '),
+        id_produk: targetId,
+        tanggal_simpan: formatNowLocalDateTime(),
         harga_jual: newSellingPrice,
         total_persen: Number(totalPersen.toFixed(2)),
         biaya_fix: biayaFix,
@@ -2844,8 +2874,9 @@
 
       appState.catalog[idx] = updatedItem;
       persistAppStorage();
+      $('badge-catalog-count').textContent = appState.catalog.length;
 
-      if ($('calc-id-produk').value === idProduk) {
+      if (wasEditingSame) {
         $('calc-harga-jual').value = newSellingPrice;
         calculateFromSellingPrice();
       }
@@ -2853,21 +2884,64 @@
       renderDashboardHome();
       renderCatalogTable();
 
-      if (hasBackendConnection()) {
-        inFlightWrites++;
-        updateSyncStatusUI('SYNCING', 'Menyimpan harga baru...');
-        callBackend('saveProductToSheet', updatedItem)
-          .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
-          .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
+      if (!hasBackendConnection()) {
+        notify({
+          icon: 'success',
+          title: 'Harga Diterapkan (Mode Lokal)',
+          text: `${updatedItem.nama_barang} diperbarui menjadi ${fmtIDR(newSellingPrice, true)} (Margin ${fmtPct(newMarginPersen)}).`,
+          timer: 2200,
+          showConfirmButton: false
+        });
+        return;
       }
 
-      notify({
-        icon: 'success',
-        title: 'Harga Berhasil Diterapkan!',
-        text: `${updatedItem.nama_barang} diperbarui menjadi ${fmtIDR(newSellingPrice, true)} (Margin ${fmtPct(newMarginPersen)}).`,
-        timer: 2400,
-        showConfirmButton: false
-      });
+      appWriteVersion++;
+      inFlightWrites++;
+      setLoading(true, 'Menyimpan harga baru ke Spreadsheet...');
+      updateSyncStatusUI('SYNCING', 'Menyimpan harga baru...');
+
+      callBackend('saveProductToSheet', updatedItem)
+        .then((res) => {
+          if (!res || res.success !== true) {
+            throw new Error((res && res.message) || 'Server menolak pembaruan harga produk.');
+          }
+          if (Array.isArray(res.catalog)) {
+            appState.catalog = res.catalog;
+          }
+          persistAppStorage();
+          $('badge-catalog-count').textContent = appState.catalog.length;
+          renderDashboardHome();
+          renderCatalogTable();
+          updateSyncStatusUI('SYNCED', 'Harga produk tersimpan');
+          notify({
+            icon: 'success',
+            title: 'Harga Berhasil Diterapkan!',
+            text: `${updatedItem.nama_barang} diperbarui menjadi ${fmtIDR(newSellingPrice, true)} (Margin ${fmtPct(newMarginPersen)}).`,
+            timer: 2400,
+            showConfirmButton: false
+          });
+        })
+        .catch((err) => {
+          appState.catalog = prevCatalog;
+          if (wasEditingSame) {
+            $('calc-harga-jual').value = prevCalcSellingPrice;
+            calculateFromSellingPrice();
+          }
+          persistAppStorage();
+          $('badge-catalog-count').textContent = appState.catalog.length;
+          renderDashboardHome();
+          renderCatalogTable();
+          updateSyncStatusUI('ERROR', 'Gagal simpan harga');
+          notify({
+            icon: 'error',
+            title: 'Gagal Menyimpan ke Spreadsheet',
+            text: (err && err.message) || 'Terjadi gangguan koneksi saat menyimpan harga baru.'
+          });
+        })
+        .finally(() => {
+          inFlightWrites = Math.max(0, inFlightWrites - 1);
+          setLoading(false);
+        });
     }
 
     function openSkuInCalculator(idProduk) {
@@ -3107,6 +3181,11 @@
         notify({ icon: 'warning', title: 'Nama Barang Kosong', text: 'Isi nama barang terlebih dahulu.' });
         return;
       }
+
+      const prevCatalog = JSON.parse(JSON.stringify(appState.catalog));
+      const prevCalcId = String($('calc-id-produk').value || '').trim();
+      const wasEditBadgeVisible = !$('editing-product-badge').classList.contains('hidden');
+
       const modal = parseFloat($('calc-harga-modal').value) || 0;
       const tambahan = parseFloat($('calc-biaya-tambahan').value) || 0;
       const sellingPrice = parseFloat($('calc-harga-jual').value) || 0;
@@ -3116,10 +3195,22 @@
       const netProfit = Math.round(netDisbursement - (modal + tambahan));
       const marginJual = sellingPrice > 0 ? Number(((netProfit / sellingPrice) * 100).toFixed(2)) : 0;
 
-      const existingId = $('calc-id-produk').value;
+      const existingId = prevCalcId;
+      let productId = existingId;
+      if (!productId) {
+        let attempts = 0;
+        do {
+          productId = 'PRD-' + Math.floor(100 + Math.random() * 900);
+          attempts++;
+        } while (attempts < 30 && appState.catalog.some((x) => String(x.id_produk || '').trim() === productId));
+        if (appState.catalog.some((x) => String(x.id_produk || '').trim() === productId)) {
+          productId = 'PRD-' + String(Date.now()).slice(-5);
+        }
+      }
+
       const item = {
-        id_produk: existingId || 'PRD-' + Math.floor(100 + Math.random() * 900),
-        tanggal_simpan: new Date().toISOString().slice(0, 16).replace('T', ' '),
+        id_produk: productId,
+        tanggal_simpan: formatNowLocalDateTime(),
         nama_barang: namaBarang,
         harga_modal: modal,
         harga_jual: sellingPrice,
@@ -3132,7 +3223,7 @@
         margin_persen: marginJual
       };
 
-      const idx = appState.catalog.findIndex((x) => x.id_produk === item.id_produk);
+      const idx = appState.catalog.findIndex((x) => String(x.id_produk || '').trim() === item.id_produk);
       if (idx >= 0) appState.catalog[idx] = item;
       else appState.catalog.unshift(item);
 
@@ -3140,16 +3231,68 @@
       $('badge-catalog-count').textContent = appState.catalog.length;
       $('calc-id-produk').value = item.id_produk;
       $('editing-product-badge').classList.remove('hidden');
-
-      if (hasBackendConnection()) {
-        inFlightWrites++;
-        updateSyncStatusUI('SYNCING', 'Menyimpan produk...');
-        callBackend('saveProductToSheet', item)
-          .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
-          .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
-      }
       renderDashboardHome();
-      notify({ icon: 'success', title: 'Tersimpan ke Katalog!', timer: 1200, showConfirmButton: false });
+      renderCatalogTable();
+
+      if (!hasBackendConnection()) {
+        notify({
+          icon: 'success',
+          title: 'Tersimpan di Lokal!',
+          text: 'Hubungkan URL Backend Google Apps Script untuk sinkronisasi ke Spreadsheet.',
+          timer: 1500,
+          showConfirmButton: false
+        });
+        return;
+      }
+
+      appWriteVersion++;
+      inFlightWrites++;
+      setLoading(true, 'Menyimpan produk ke Spreadsheet...');
+      updateSyncStatusUI('SYNCING', 'Menyimpan produk...');
+
+      callBackend('saveProductToSheet', item)
+        .then((res) => {
+          if (!res || res.success !== true) {
+            throw new Error((res && res.message) || 'Server menolak penyimpanan produk ke Spreadsheet.');
+          }
+          if (Array.isArray(res.catalog)) {
+            appState.catalog = res.catalog;
+          }
+          const savedId = String(res.id_produk || item.id_produk).trim();
+          $('calc-id-produk').value = savedId;
+          $('editing-product-badge').classList.remove('hidden');
+          persistAppStorage();
+          $('badge-catalog-count').textContent = appState.catalog.length;
+          renderDashboardHome();
+          renderCatalogTable();
+          updateSyncStatusUI('SYNCED', 'Produk tersimpan ke Spreadsheet');
+          notify({
+            icon: 'success',
+            title: existingId ? 'Produk Berhasil Diperbarui!' : 'Tersimpan ke Katalog!',
+            text: `${item.nama_barang} tersimpan permanen di Google Spreadsheet.`,
+            timer: 1500,
+            showConfirmButton: false
+          });
+        })
+        .catch((err) => {
+          appState.catalog = prevCatalog;
+          $('calc-id-produk').value = prevCalcId;
+          $('editing-product-badge').classList.toggle('hidden', !wasEditBadgeVisible);
+          persistAppStorage();
+          $('badge-catalog-count').textContent = appState.catalog.length;
+          renderDashboardHome();
+          renderCatalogTable();
+          updateSyncStatusUI('ERROR', 'Gagal simpan produk');
+          notify({
+            icon: 'error',
+            title: 'Gagal Menyimpan ke Spreadsheet',
+            text: (err && err.message) || 'Koneksi terputus atau server gagal menyimpan produk.'
+          });
+        })
+        .finally(() => {
+          inFlightWrites = Math.max(0, inFlightWrites - 1);
+          setLoading(false);
+        });
     }
 
     // =========================================================
@@ -3227,9 +3370,10 @@
     }
 
     function loadProductToCalculator(idProduk) {
-      const p = appState.catalog.find((x) => x.id_produk === idProduk);
+      const targetId = String(idProduk || '').trim();
+      const p = appState.catalog.find((x) => String(x.id_produk || '').trim() === targetId);
       if (!p) return;
-      $('calc-id-produk').value = p.id_produk;
+      $('calc-id-produk').value = String(p.id_produk || '').trim();
       $('calc-nama-barang').value = p.nama_barang;
       $('calc-harga-modal').value = p.harga_modal;
       $('calc-biaya-tambahan').value = p.biaya_tambahan || 0;
@@ -3240,24 +3384,71 @@
     }
 
     function deleteProductFromCatalog(idProduk) {
+      const targetId = String(idProduk || '').trim();
       askConfirmation({
         title: 'Hapus Produk Katalog?',
         message: 'Produk ini akan dihapus secara permanen dari katalog dan Google Spreadsheet.',
         confirmText: 'Ya, Hapus Produk',
         onConfirm: () => {
-          appState.catalog = appState.catalog.filter((x) => x.id_produk !== idProduk);
+          const prevCatalog = JSON.parse(JSON.stringify(appState.catalog));
+          const prevCalcId = String($('calc-id-produk').value || '').trim();
+
+          appState.catalog = appState.catalog.filter((x) => String(x.id_produk || '').trim() !== targetId);
           persistAppStorage();
           $('badge-catalog-count').textContent = appState.catalog.length;
           renderCatalogTable();
           renderDashboardHome();
-          if (hasBackendConnection()) {
-            inFlightWrites++;
-            updateSyncStatusUI('SYNCING', 'Menghapus produk...');
-            callBackend('deleteProductFromSheet', idProduk)
-              .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
-              .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
+
+          if (!hasBackendConnection()) {
+            if (prevCalcId === targetId) {
+              $('calc-id-produk').value = '';
+              $('editing-product-badge').classList.add('hidden');
+            }
+            notify({ icon: 'success', title: 'Produk Dihapus (Lokal)', timer: 1100, showConfirmButton: false });
+            return;
           }
-          notify({ icon: 'success', title: 'Produk Dihapus', timer: 1100, showConfirmButton: false });
+
+          appWriteVersion++;
+          inFlightWrites++;
+          setLoading(true, 'Menghapus produk dari Spreadsheet...');
+          updateSyncStatusUI('SYNCING', 'Menghapus produk...');
+
+          callBackend('deleteProductFromSheet', targetId)
+            .then((res) => {
+              if (!res || res.success !== true) {
+                throw new Error((res && res.message) || 'Server gagal menghapus produk dari Spreadsheet.');
+              }
+              if (Array.isArray(res.catalog)) {
+                appState.catalog = res.catalog;
+              }
+              if (prevCalcId === targetId) {
+                $('calc-id-produk').value = '';
+                $('editing-product-badge').classList.add('hidden');
+              }
+              persistAppStorage();
+              $('badge-catalog-count').textContent = appState.catalog.length;
+              renderCatalogTable();
+              renderDashboardHome();
+              updateSyncStatusUI('SYNCED', 'Produk dihapus dari Spreadsheet');
+              notify({ icon: 'success', title: 'Produk Dihapus', text: 'Produk berhasil dihapus dari Spreadsheet.', timer: 1300, showConfirmButton: false });
+            })
+            .catch((err) => {
+              appState.catalog = prevCatalog;
+              persistAppStorage();
+              $('badge-catalog-count').textContent = appState.catalog.length;
+              renderCatalogTable();
+              renderDashboardHome();
+              updateSyncStatusUI('ERROR', 'Gagal hapus produk');
+              notify({
+                icon: 'error',
+                title: 'Gagal Menghapus dari Spreadsheet',
+                text: (err && err.message) || 'Koneksi terputus saat menghapus produk.'
+              });
+            })
+            .finally(() => {
+              inFlightWrites = Math.max(0, inFlightWrites - 1);
+              setLoading(false);
+            });
         }
       });
     }
@@ -3297,13 +3488,23 @@
       calculateFromSellingPrice();
       renderDashboardHome();
       if (hasBackendConnection()) {
+        appWriteVersion++;
         inFlightWrites++;
         updateSyncStatusUI('SYNCING', 'Menyimpan pengaturan...');
         callBackend('saveDefaultSettingsToSheet', appState.settings)
-          .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
-          .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
+          .then((res) => {
+            if (!res || res.success === false) {
+              throw new Error((res && res.message) || 'Gagal menyimpan pengaturan ke Spreadsheet.');
+            }
+            notify({ icon: 'success', title: 'Pengaturan Disimpan!', timer: 1200, showConfirmButton: false });
+          })
+          .catch((err) => {
+            notify({ icon: 'error', title: 'Gagal Menyimpan Pengaturan', text: (err && err.message) || 'Koneksi terputus.' });
+          })
+          .finally(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
+      } else {
+        notify({ icon: 'success', title: 'Pengaturan Disimpan (Lokal)!', timer: 1200, showConfirmButton: false });
       }
-      notify({ icon: 'success', title: 'Pengaturan Disimpan!', timer: 1200, showConfirmButton: false });
     }
 
     // =========================================================
@@ -3411,13 +3612,23 @@
       renderUsersTable();
       closeUserModal();
       if (hasBackendConnection()) {
+        appWriteVersion++;
         inFlightWrites++;
         updateSyncStatusUI('SYNCING', 'Menyimpan pengguna...');
         callBackend('saveUserToSheet', userObj)
-          .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
-          .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
+          .then((res) => {
+            if (!res || res.success === false) {
+              throw new Error((res && res.message) || 'Gagal menyimpan pengguna ke Spreadsheet.');
+            }
+            notify({ icon: 'success', title: 'Data Pengguna Disimpan!', timer: 1100, showConfirmButton: false });
+          })
+          .catch((err) => {
+            notify({ icon: 'error', title: 'Gagal Menyimpan Pengguna', text: (err && err.message) || 'Koneksi terputus.' });
+          })
+          .finally(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
+      } else {
+        notify({ icon: 'success', title: 'Data Pengguna Disimpan!', timer: 1100, showConfirmButton: false });
       }
-      notify({ icon: 'success', title: 'Data Pengguna Disimpan!', timer: 1100, showConfirmButton: false });
     }
 
     function approveUserAccount(userId) {
@@ -3428,11 +3639,13 @@
       updatePendingBadgesUI();
       renderUsersTable();
       if (hasBackendConnection()) {
+        appWriteVersion++;
         inFlightWrites++;
         updateSyncStatusUI('SYNCING', 'Menyetujui akun...');
-        callBackend('saveUserToSheet', appState.users[idx])
-          .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
-          .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
+        callBackend('approveUserInSheet', userId)
+          .catch(() => callBackend('saveUserToSheet', appState.users[idx]))
+          .catch(() => {})
+          .finally(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
       }
       notify({ icon: 'success', title: 'Akun Disetujui!', timer: 1100, showConfirmButton: false });
     }
@@ -3442,10 +3655,12 @@
         if ((u.status || '').toUpperCase() === 'PENDING') {
           u.status = 'ACTIVE';
           if (hasBackendConnection()) {
+            appWriteVersion++;
             inFlightWrites++;
-            callBackend('saveUserToSheet', u)
-              .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
-              .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
+            callBackend('approveUserInSheet', u.id_user)
+              .catch(() => callBackend('saveUserToSheet', u))
+              .catch(() => {})
+              .finally(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
           }
         }
       });
@@ -3466,11 +3681,12 @@
           updatePendingBadgesUI();
           renderUsersTable();
           if (hasBackendConnection()) {
+            appWriteVersion++;
             inFlightWrites++;
             updateSyncStatusUI('SYNCING', 'Menghapus pengguna...');
             callBackend('deleteUserFromSheet', userId)
-              .then(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); })
-              .catch(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
+              .catch(() => {})
+              .finally(() => { inFlightWrites = Math.max(0, inFlightWrites - 1); });
           }
         }
       });
@@ -3566,11 +3782,12 @@
         return;
       }
 
+      const kasWriteSnap = kasWriteVersion;
       if (!silent && !kasDashboardData) setLoading(true, 'Memuat data kas...');
       callBackend('getDashboardData', requested)
         .then((res) => {
           setLoading(false);
-          if (inFlightWrites === 0) applyKasDashboard(res);
+          if (inFlightWrites === 0 && kasWriteSnap === kasWriteVersion) applyKasDashboard(res);
         })
         .catch((err) => {
           setLoading(false);
@@ -3986,7 +4203,77 @@
       renderTable();
     }
 
-    function setFormMode(m) {
+    const MULTI_EXPENSE_FIELD_MAP = {
+      belanjaModal: 'fieldBelanjaModal',
+      ongkir: 'fieldOngkir',
+      pengeluaranToko: 'fieldPengeluaranToko',
+      rumahTangga: 'fieldRumahTangga'
+    };
+
+    function syncFormValuesBetweenModes(prevMode, nextMode) {
+      if (!prevMode || !nextMode || prevMode === nextMode) return;
+
+      if (prevMode === 'expense') {
+        const expVal = Number($('simpleExpenseAmount').value) || 0;
+        if (nextMode === 'multi') {
+          $('fieldPemasukan').value = '';
+          Object.keys(MULTI_EXPENSE_FIELD_MAP).forEach((catKey) => {
+            $(MULTI_EXPENSE_FIELD_MAP[catKey]).value = (catKey === selectedExpenseCat && expVal > 0) ? expVal : '';
+          });
+        } else if (nextMode === 'income') {
+          if (!$('simpleIncomeAmount').value && expVal > 0) {
+            $('simpleIncomeAmount').value = expVal;
+          }
+        }
+        return;
+      }
+
+      if (prevMode === 'income') {
+        const incVal = Number($('simpleIncomeAmount').value) || 0;
+        if (nextMode === 'multi') {
+          $('fieldPemasukan').value = incVal > 0 ? incVal : '';
+          Object.keys(MULTI_EXPENSE_FIELD_MAP).forEach((catKey) => {
+            $(MULTI_EXPENSE_FIELD_MAP[catKey]).value = '';
+          });
+        } else if (nextMode === 'expense') {
+          if (!$('simpleExpenseAmount').value && incVal > 0) {
+            $('simpleExpenseAmount').value = incVal;
+          }
+        }
+        return;
+      }
+
+      if (prevMode === 'multi') {
+        const mInc = Number($('fieldPemasukan').value) || 0;
+        const mExp = {
+          belanjaModal: Number($('fieldBelanjaModal').value) || 0,
+          ongkir: Number($('fieldOngkir').value) || 0,
+          pengeluaranToko: Number($('fieldPengeluaranToko').value) || 0,
+          rumahTangga: Number($('fieldRumahTangga').value) || 0
+        };
+        if (nextMode === 'income') {
+          $('simpleIncomeAmount').value = mInc > 0 ? mInc : '';
+        } else if (nextMode === 'expense') {
+          if (mExp[selectedExpenseCat] > 0) {
+            $('simpleExpenseAmount').value = mExp[selectedExpenseCat];
+          } else {
+            const firstNonZero = CAT_META.find((c) => mExp[c.key] > 0);
+            if (firstNonZero) {
+              selectExpenseCat(firstNonZero.key);
+              $('simpleExpenseAmount').value = mExp[firstNonZero.key];
+            } else {
+              $('simpleExpenseAmount').value = '';
+            }
+          }
+        }
+      }
+    }
+
+    function setFormMode(m, skipSync) {
+      const prevMode = formMode;
+      if (!skipSync && prevMode !== m) {
+        syncFormValuesBetweenModes(prevMode, m);
+      }
       formMode = m;
       $('tabExpense').className = 'tab-btn ' + (m === 'expense' ? 'active-exp' : '');
       $('tabIncome').className = 'tab-btn ' + (m === 'income' ? 'active-inc' : '');
@@ -4160,8 +4447,8 @@
       $('fieldPengeluaranToko').value = '';
       $('fieldRumahTangga').value = '';
       resetProofFormState('');
-      setFormMode('expense');
       selectExpenseCat('belanjaModal');
+      setFormMode('expense', true);
       $('txModal').classList.remove('hidden');
     }
 
@@ -4174,22 +4461,38 @@
       $('fieldTanggal').value = tx.tanggal;
       $('fieldKeterangan').value = tx.keterangan;
       resetProofFormState(tx.buktiUrl || '');
-      const cats = CAT_META.filter((c) => tx[c.key] > 0);
-      if (tx.pemasukan > 0 && cats.length === 0) {
-        setFormMode('income');
-        $('simpleIncomeAmount').value = tx.pemasukan;
-      } else if (tx.pemasukan === 0 && cats.length === 1) {
-        setFormMode('expense');
+
+      // Inisialisasi penuh seluruh kolom Multi Kolom & mode sederhana agar perpindahan tab tidak membawa sisa data lama
+      const txPemasukan = Number(tx.pemasukan) || 0;
+      const txBelanjaModal = Number(tx.belanjaModal) || 0;
+      const txOngkir = Number(tx.ongkir) || 0;
+      const txPengeluaranToko = Number(tx.pengeluaranToko) || 0;
+      const txRumahTangga = Number(tx.rumahTangga) || 0;
+
+      $('fieldPemasukan').value = txPemasukan > 0 ? txPemasukan : '';
+      $('fieldBelanjaModal').value = txBelanjaModal > 0 ? txBelanjaModal : '';
+      $('fieldOngkir').value = txOngkir > 0 ? txOngkir : '';
+      $('fieldPengeluaranToko').value = txPengeluaranToko > 0 ? txPengeluaranToko : '';
+      $('fieldRumahTangga').value = txRumahTangga > 0 ? txRumahTangga : '';
+      $('simpleIncomeAmount').value = txPemasukan > 0 ? txPemasukan : '';
+
+      const cats = CAT_META.filter((c) => (Number(tx[c.key]) || 0) > 0);
+      if (cats.length > 0) {
         selectExpenseCat(cats[0].key);
-        $('simpleExpenseAmount').value = tx[cats[0].key];
+        $('simpleExpenseAmount').value = Number(tx[cats[0].key]) || '';
       } else {
-        setFormMode('multi');
-        $('fieldPemasukan').value = tx.pemasukan || '';
-        $('fieldBelanjaModal').value = tx.belanjaModal || '';
-        $('fieldOngkir').value = tx.ongkir || '';
-        $('fieldPengeluaranToko').value = tx.pengeluaranToko || '';
-        $('fieldRumahTangga').value = tx.rumahTangga || '';
+        selectExpenseCat('belanjaModal');
+        $('simpleExpenseAmount').value = '';
       }
+
+      if (txPemasukan > 0 && cats.length === 0) {
+        setFormMode('income', true);
+      } else if (txPemasukan === 0 && cats.length === 1) {
+        setFormMode('expense', true);
+      } else {
+        setFormMode('multi', true);
+      }
+
       $('txModal').classList.remove('hidden');
       if (autoOpenFilePicker) {
         setTimeout(() => triggerProofFilePicker(), 120);
@@ -4266,6 +4569,7 @@
         setBgUpload(true, `Mengunggah bukti "${proofFileCopy.fileName}" ke Drive...`);
       }
 
+      kasWriteVersion++;
       inFlightWrites++;
       updateSyncStatusUI('SYNCING', 'Menyimpan transaksi...');
 
@@ -4304,6 +4608,7 @@
           applyKasDashboard(kasDashboardData);
           notify({ icon: 'success', title: 'Transaksi Dihapus', timer: 1100, showConfirmButton: false });
           if (hasBackendConnection()) {
+            kasWriteVersion++;
             inFlightWrites++;
             updateSyncStatusUI('SYNCING', 'Menghapus transaksi...');
             callBackend('deleteTransaction', sheetSnapshot, rowIndex)
