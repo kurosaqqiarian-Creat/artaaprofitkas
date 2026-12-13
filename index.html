@@ -7,15 +7,15 @@
   <meta name="description" content="Artaa Grosir — Sistem Kalkulasi Laba Marketplace & Kas Keuangan Terintegrasi Google Spreadsheet" />
   <title>Artaa Grosir — Dashboard Profit &amp; Kas Keuangan</title>
 
-  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1ZHyWzFABz0nCzwDGBHZelfHVx2UYX0-X" />
-  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1ZHyWzFABz0nCzwDGBHZelfHVx2UYX0-X" />
+  <link id="app-favicon" rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1ZHyWzFABz0nCzwDGBHZelfHVx2UYX0-X" />
+  <link id="app-apple-icon" rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1ZHyWzFABz0nCzwDGBHZelfHVx2UYX0-X" />
 
-  <!-- Tailwind CSS, Font Awesome, Inter Font & SweetAlert2 -->
+  <!-- Tailwind CSS, Font Awesome, Inter & Pacifico Fonts & SweetAlert2 -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
   <style>
@@ -70,6 +70,77 @@
         overflow: hidden;
       }
       #mobile-header, #mobile-bottom-nav { display: none !important; }
+    }
+
+    /* Scenic Purple Mountain Login Theme */
+    .font-welcome-script {
+      font-family: 'Pacifico', 'Brush Script MT', cursive;
+    }
+    #login-screen {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #862297 0%, #9b43b5 52%, #8e5fc5 100%);
+    }
+    #login-custom-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: 1;
+      transition: opacity 0.25s ease;
+    }
+    #login-bg-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      transition: background 0.25s ease;
+    }
+    .login-glass-card {
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 26px 64px rgba(24, 9, 58, 0.34);
+    }
+    .login-hero-pane {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.19) 0%, rgba(255, 255, 255, 0.11) 100%);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .login-form-pane {
+      background: rgba(243, 240, 251, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .login-pill-input {
+      background: rgba(255, 255, 255, 0.94);
+      color: #334155;
+      box-shadow: 0 3px 12px rgba(72, 42, 130, 0.08);
+      transition: all 0.18s ease;
+    }
+    .login-pill-input::placeholder {
+      color: #8f96d6;
+    }
+    .login-pill-input:focus {
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(168, 72, 206, 0.24), 0 4px 14px rgba(72, 42, 130, 0.12);
+    }
+    .login-icon-bubble {
+      background: rgba(255, 255, 255, 0.95);
+      color: #d09ae4;
+      box-shadow: 0 3px 10px rgba(72, 42, 130, 0.08);
+    }
+    .login-cta-btn {
+      background: linear-gradient(90deg, #b844c7 0%, #9b3ec6 100%);
+      box-shadow: 0 8px 20px rgba(155, 62, 198, 0.35);
+    }
+    .login-cta-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .login-cta-btn:active {
+      transform: translateY(0);
     }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -211,111 +282,251 @@
   <div id="toastBannerContainer" class="no-print fixed bottom-20 lg:bottom-5 right-4 z-[90] flex flex-col gap-2 max-w-xs pointer-events-none"></div>
 
   <!-- =========================================================
-       1. HALAMAN LOGIN & PENDAFTARAN MANDIRI
+       1. HALAMAN LOGIN & PENDAFTARAN MANDIRI (SCENIC GLASS UI)
        ========================================================= -->
-  <div id="login-screen" class="no-print min-h-screen w-full flex items-center justify-center p-4 bg-gradient-to-br from-[#e8effa] via-[#f1f5f9] to-[#dde7f5]">
-    <div class="bg-white w-full max-w-[430px] rounded-3xl shadow-[0_20px_50px_rgba(15,23,42,0.12)] border border-slate-100 p-7 sm:p-9 animate-fade-in relative overflow-hidden">
-      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#312e81] via-[#2563eb] to-emerald-500"></div>
+  <div id="login-screen" class="no-print min-h-screen w-full flex items-center justify-center p-4 sm:p-6">
 
-      <!-- Status Koneksi Cloud API (Klik untuk atur URL Apps Script) -->
-      <div class="flex justify-end mb-2">
-        <button type="button" onclick="openApiConfigModal()" id="login-sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 hover:bg-blue-50 hover:text-[#1e3a8a] border border-slate-200 transition">
-          <span id="login-sync-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
-          <span id="login-sync-text">Cek Koneksi Cloud...</span>
-        </button>
-      </div>
+    <!-- Latar Belakang Default: Ilustrasi Gunung Ungu (Otomatis tersembunyi jika Admin mengganti background) -->
+    <svg id="login-default-scene" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none z-0" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="lg-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#842496" />
+          <stop offset="52%" stop-color="#9e45b7" />
+          <stop offset="100%" stop-color="#8e62c7" />
+        </linearGradient>
+        <linearGradient id="lg-mtn-l" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5d52c9" />
+          <stop offset="100%" stop-color="#6b56c6" />
+        </linearGradient>
+        <linearGradient id="lg-mtn-r" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5354c7" />
+          <stop offset="100%" stop-color="#6e5ac8" />
+        </linearGradient>
+        <linearGradient id="lg-hill-l" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#8c45be" />
+          <stop offset="100%" stop-color="#b49be4" />
+        </linearGradient>
+        <linearGradient id="lg-hill-r" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#9073d6" />
+          <stop offset="100%" stop-color="#a286dc" />
+        </linearGradient>
+        <linearGradient id="lg-cloud" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03" />
+        </linearGradient>
+      </defs>
 
-      <!-- Logo Resmi Artaa Grosir -->
-      <div class="flex justify-center mb-4">
-        <div class="w-20 h-20 rounded-2xl bg-white p-2 flex items-center justify-center shadow-lg shadow-indigo-950/15 border border-slate-100 ring-4 ring-indigo-50 overflow-hidden">
-          <img
-            src="https://lh3.googleusercontent.com/d/1ZHyWzFABz0nCzwDGBHZelfHVx2UYX0-X"
-            alt="Logo Artaa Grosir"
-            class="w-full h-full object-contain"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div style="display:none;" class="w-full h-full items-center justify-center text-[#1e3a8a] font-extrabold text-xl">AG</div>
-        </div>
-      </div>
+      <!-- Sky -->
+      <rect width="1440" height="900" fill="url(#lg-sky)" />
 
-      <div class="text-center mb-6">
-        <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Artaa Grosir</h1>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1 font-medium">Sistem Kalkulasi Laba &amp; Kas Keuangan</p>
-      </div>
+      <!-- Stars -->
+      <g fill="#ffffff" fill-opacity="0.45">
+        <circle cx="62" cy="54" r="3" /><circle cx="152" cy="34" r="2.2" /><circle cx="210" cy="60" r="2.5" />
+        <circle cx="348" cy="88" r="3.5" /><circle cx="396" cy="36" r="3" /><circle cx="525" cy="70" r="2.6" />
+        <circle cx="600" cy="148" r="4" /><circle cx="715" cy="96" r="2.4" /><circle cx="835" cy="62" r="2.8" />
+        <circle cx="970" cy="86" r="3.8" /><circle cx="1020" cy="36" r="2.4" /><circle cx="1138" cy="52" r="3.2" />
+        <circle cx="1245" cy="68" r="2.8" /><circle cx="1392" cy="105" r="3.8" /><circle cx="1335" cy="36" r="2.4" />
+        <circle cx="130" cy="152" r="2.6" /><circle cx="145" cy="260" r="3.5" /><circle cx="58" cy="195" r="2.4" />
+        <circle cx="315" cy="215" r="2.5" /><circle cx="445" cy="255" r="3.2" /><circle cx="396" cy="350" r="3.4" />
+        <circle cx="125" cy="378" r="3.2" /><circle cx="48" cy="436" r="3" /><circle cx="288" cy="478" r="2.5" />
+        <circle cx="752" cy="152" r="2.8" /><circle cx="878" cy="150" r="3.2" /><circle cx="1122" cy="162" r="2.6" />
+        <circle cx="1300" cy="226" r="3.4" /><circle cx="1210" cy="276" r="2.6" /><circle cx="1386" cy="272" r="3" />
+        <circle cx="1282" cy="328" r="2.6" /><circle cx="1212" cy="408" r="3.4" /><circle cx="1128" cy="358" r="2.2" />
+        <circle cx="88" cy="300" r="2" /><circle cx="555" cy="312" r="2.2" /><circle cx="888" cy="306" r="2.2" />
+      </g>
 
-      <!-- Switcher Login vs Daftar -->
-      <div class="grid grid-cols-2 gap-1.5 p-1.5 bg-slate-100 rounded-xl mb-6 border border-slate-200/70">
-        <button type="button" id="tab-btn-login" onclick="switchAuthTab('LOGIN')" class="py-2.5 px-3 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-2 bg-white text-[#1e3a8a] shadow-sm">
-          <i class="fa-solid fa-right-to-bracket"></i><span>Masuk (Login)</span>
-        </button>
-        <button type="button" id="tab-btn-register" onclick="switchAuthTab('REGISTER')" class="py-2.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 text-slate-500 hover:text-slate-800">
-          <i class="fa-solid fa-user-plus"></i><span>Daftar Akun</span>
-        </button>
-      </div>
+      <!-- Clouds -->
+      <path d="M40 104 C54 78 92 78 108 92 C128 54 198 52 222 92 C238 84 260 92 268 104 Z" fill="url(#lg-cloud)" />
+      <path d="M210 308 C226 276 266 274 282 288 C312 224 422 224 466 286 C486 278 514 290 524 308 Z" fill="url(#lg-cloud)" />
+      <path d="M962 134 C978 104 1014 104 1028 118 C1054 66 1146 66 1180 120 C1198 110 1226 118 1236 134 Z" fill="url(#lg-cloud)" />
+      <path d="M1174 374 C1188 352 1218 352 1230 362 C1256 324 1326 324 1354 362 C1370 356 1390 364 1398 374 Z" fill="url(#lg-cloud)" />
 
-      <!-- Form Login -->
-      <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
-        <div>
-          <label for="login-username" class="block text-xs font-bold text-slate-700 mb-1.5">Username</label>
-          <div class="relative">
-            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-regular fa-user text-sm"></i></span>
-            <input type="text" id="login-username" required placeholder="Masukkan username Anda" autocomplete="username" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] transition" />
+      <!-- Mountains Left -->
+      <polygon points="-40,680 138,396 362,670" fill="url(#lg-mtn-l)" />
+      <polygon points="138,396 52,512 96,492 108,508 138,472 174,442" fill="#a8b4f0" fill-opacity="0.88" />
+      <polygon points="210,670 374,502 560,690" fill="#6f60cf" />
+      <polygon points="374,502 318,560 352,550 374,568 408,538" fill="#b4bff2" fill-opacity="0.82" />
+
+      <!-- Mountains Right -->
+      <polygon points="840,680 1024,380 1230,660" fill="#6559cc" />
+      <polygon points="1024,380 960,468 994,454 1012,472 1058,428" fill="#adb8f2" fill-opacity="0.86" />
+      <polygon points="1070,660 1212,464 1350,650" fill="#7062d2" />
+      <polygon points="1212,464 1172,516 1200,506 1214,522 1244,502" fill="#b4bff2" fill-opacity="0.8" />
+      <polygon points="1220,690 1440,206 1490,710" fill="url(#lg-mtn-r)" />
+      <polygon points="1440,206 1352,374 1396,340 1398,378 1440,322 1456,280" fill="#9eaef0" fill-opacity="0.9" />
+
+      <!-- Foreground Rolling Hills -->
+      <path d="M0 600 C270 595 590 730 1010 900 L0 900 Z" fill="url(#lg-hill-l)" />
+      <path d="M490 900 C740 610 1120 570 1440 640 L1440 900 Z" fill="url(#lg-hill-r)" />
+      <path d="M365 900 C515 715 730 610 995 605 C815 685 695 790 615 900 Z" fill="#ffffff" fill-opacity="0.09" />
+    </svg>
+
+    <!-- Custom Background Image Layer (Aktif saat Admin mengisi/mengunggah background kustom) -->
+    <div id="login-custom-bg" class="hidden"></div>
+    <div id="login-bg-overlay"></div>
+
+    <!-- KARTU LOGIN UTAMA (VERTICAL SPLIT GLASS CARD) -->
+    <div class="login-glass-card w-full max-w-[465px] rounded-md overflow-hidden animate-fade-in border border-white/25">
+
+      <!-- BAGIAN ATAS: BRAND LOGO + WELCOME HERO -->
+      <div class="login-hero-pane px-6 sm:px-8 pt-5 pb-8 text-white relative">
+        <!-- Top Row: Logo + Nama Toko (Kiri) & Status Cloud (Kanan) -->
+        <div class="flex items-center justify-between gap-2 mb-6">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-lg bg-white/95 p-1 flex items-center justify-center shadow-sm shrink-0 overflow-hidden">
+              <img
+                id="login-brand-logo"
+                data-brand-logo
+                src="https://lh3.googleusercontent.com/d/1ZHyWzFABz0nCzwDGBHZelfHVx2UYX0-X"
+                alt="Logo Artaa Grosir"
+                class="w-full h-full object-contain"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none;" class="w-full h-full items-center justify-center text-[#1e3a8a] font-extrabold text-xs">AG</div>
+            </div>
+            <div class="min-w-0">
+              <span class="block text-sm font-extrabold tracking-tight text-white leading-tight truncate drop-shadow-xs">Artaa<span class="font-medium text-white/90">Grosir</span></span>
+              <span class="block text-[9px] uppercase tracking-wider text-white/75 font-semibold truncate">Profit &amp; Kas</span>
+            </div>
           </div>
+
+          <button type="button" onclick="openApiConfigModal()" id="login-sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/15 hover:bg-white/25 text-white border border-white/25 backdrop-blur-xs transition shrink-0">
+            <span id="login-sync-dot" class="w-2 h-2 rounded-full bg-amber-300"></span>
+            <span id="login-sync-text">Cek Koneksi...</span>
+          </button>
         </div>
 
-        <div>
-          <label for="login-password" class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
-          <div class="relative">
-            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400"><i class="fa-solid fa-lock text-sm"></i></span>
-            <input type="password" id="login-password" required placeholder="Masukkan password Anda" autocomplete="current-password" class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1e3a8a] transition" />
-            <button type="button" onclick="togglePasswordVisibility('login-password', 'toggle-login-pass-icon')" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
-              <i id="toggle-login-pass-icon" class="fa-regular fa-eye text-sm"></i>
+        <!-- Center Welcome Hero -->
+        <div class="text-center px-2">
+          <h1 class="font-welcome-script text-5xl sm:text-[56px] leading-tight text-white drop-shadow-[0_4px_12px_rgba(38,10,66,0.28)]">Welcome</h1>
+          <p class="text-xl sm:text-2xl font-extrabold tracking-tight text-white mt-1 drop-shadow-xs">to Artaa Grosir</p>
+          <p class="text-xs text-white/85 mt-3 max-w-[330px] mx-auto leading-relaxed font-medium">
+            Sistem Kalkulasi Laba Marketplace &amp; Buku Kas Keuangan Terintegrasi Google Spreadsheet.
+          </p>
+        </div>
+      </div>
+
+      <!-- BAGIAN BAWAH: FORM USER LOGIN / DAFTAR AKUN -->
+      <div class="login-form-pane px-6 sm:px-10 py-7 sm:py-8">
+        <h2 id="auth-panel-heading" class="text-center text-base sm:text-lg font-semibold tracking-[0.16em] text-[#3d4dc2] uppercase mb-6">
+          USER LOGIN
+        </h2>
+
+        <!-- Form Login -->
+        <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+          <!-- Username Pill Row -->
+          <div class="flex items-center gap-3">
+            <div class="login-icon-bubble w-11 h-11 rounded-full flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-user text-base"></i>
+            </div>
+            <div class="flex-1 relative">
+              <input
+                type="text"
+                id="login-username"
+                required
+                placeholder="Username"
+                autocomplete="username"
+                class="login-pill-input w-full h-11 px-5 rounded-full text-sm font-medium focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Password Pill Row -->
+          <div class="flex items-center gap-3">
+            <div class="login-icon-bubble w-11 h-11 rounded-full flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-lock text-base"></i>
+            </div>
+            <div class="flex-1 relative">
+              <input
+                type="password"
+                id="login-password"
+                required
+                placeholder="Password"
+                autocomplete="current-password"
+                class="login-pill-input w-full h-11 pl-5 pr-11 rounded-full text-sm font-medium focus:outline-none"
+              />
+              <button type="button" onclick="togglePasswordVisibility('login-password', 'toggle-login-pass-icon')" class="absolute inset-y-0 right-0 pr-4 flex items-center text-[#989fd9] hover:text-[#3d4dc2] transition">
+                <i id="toggle-login-pass-icon" class="fa-regular fa-eye text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember & Forgot Password Row -->
+          <div class="flex items-center justify-between pt-1 px-1 text-xs">
+            <label for="login-remember" class="inline-flex items-center gap-2 text-[#4554c7] font-medium cursor-pointer select-none">
+              <input type="checkbox" id="login-remember" class="w-4 h-4 rounded border-slate-300 accent-[#9b3ec6] cursor-pointer" />
+              <span>Remember</span>
+            </label>
+            <button type="button" onclick="handleForgotPasswordInfo()" class="text-[#4554c7] hover:text-[#2f3da8] font-medium hover:underline transition">
+              Forgot password?
             </button>
           </div>
-        </div>
 
-        <button type="submit" id="btn-login" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] hover:brightness-105 active:scale-[0.99] text-white font-bold text-sm shadow-md shadow-blue-900/20 transition flex items-center justify-center gap-2">
-          <span>Masuk ke Sistem</span>
-          <i class="fa-solid fa-arrow-right-to-bracket text-xs"></i>
-        </button>
-      </form>
-
-      <!-- Form Daftar Akun Baru -->
-      <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-4 animate-fade-in">
-        <div class="p-3 rounded-xl bg-blue-50/80 border border-blue-200/80 text-[11px] text-slate-600 leading-relaxed flex items-start gap-2.5">
-          <i class="fa-solid fa-circle-info text-[#1e3a8a] mt-0.5 text-sm"></i>
-          <div>Akun baru akan berstatus <span class="font-bold text-amber-700">PENDING</span> hingga disetujui oleh Administrator.</div>
-        </div>
-
-        <div>
-          <label for="reg-username" class="block text-xs font-bold text-slate-700 mb-1.5">Username Baru *</label>
-          <input type="text" id="reg-username" required placeholder="Contoh: staf_gudang" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]" />
-        </div>
-
-        <div>
-          <label for="reg-password" class="block text-xs font-bold text-slate-700 mb-1.5">Password *</label>
-          <div class="relative">
-            <input type="password" id="reg-password" required placeholder="Buat password akun" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]" />
-            <button type="button" onclick="togglePasswordVisibility('reg-password', 'toggle-reg-pass-icon')" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600">
-              <i id="toggle-reg-pass-icon" class="fa-regular fa-eye text-sm"></i>
+          <!-- Centered Pill Login Button -->
+          <div class="pt-3 flex justify-center">
+            <button type="submit" id="btn-login" class="login-cta-btn min-w-[168px] py-2.5 px-8 rounded-full text-white font-extrabold text-xs tracking-[0.16em] uppercase transition flex items-center justify-center gap-2">
+              <span>LOGIN</span>
             </button>
           </div>
+
+          <!-- Switch to Register -->
+          <div class="pt-2 text-center text-[11px] text-slate-500">
+            Belum punya akun?
+            <button type="button" onclick="switchAuthTab('REGISTER')" class="font-extrabold text-[#5b3ec6] hover:text-[#3d4dc2] hover:underline ml-1">Daftar Akun</button>
+          </div>
+        </form>
+
+        <!-- Form Daftar Akun Baru -->
+        <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-3.5 animate-fade-in">
+          <div class="p-2.5 rounded-2xl bg-white/80 border border-indigo-100 text-[11px] text-slate-600 leading-relaxed flex items-start gap-2">
+            <i class="fa-solid fa-circle-info text-[#5b3ec6] mt-0.5 text-xs shrink-0"></i>
+            <div>Akun baru berstatus <span class="font-bold text-amber-700">PENDING</span> hingga disetujui oleh Administrator.</div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="login-icon-bubble w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-user-plus text-sm"></i>
+            </div>
+            <input type="text" id="reg-username" required placeholder="Username Baru *" class="login-pill-input flex-1 h-10 px-4 rounded-full text-xs sm:text-sm font-medium focus:outline-none" />
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="login-icon-bubble w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-lock text-sm"></i>
+            </div>
+            <div class="flex-1 relative">
+              <input type="password" id="reg-password" required placeholder="Password *" class="login-pill-input w-full h-10 pl-4 pr-10 rounded-full text-xs sm:text-sm font-medium focus:outline-none" />
+              <button type="button" onclick="togglePasswordVisibility('reg-password', 'toggle-reg-pass-icon')" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#989fd9] hover:text-[#3d4dc2]">
+                <i id="toggle-reg-pass-icon" class="fa-regular fa-eye text-xs"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="login-icon-bubble w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-id-card text-sm"></i>
+            </div>
+            <input type="text" id="reg-nama" placeholder="Nama Lengkap (Opsional)" class="login-pill-input flex-1 h-10 px-4 rounded-full text-xs sm:text-sm font-medium focus:outline-none" />
+          </div>
+
+          <div class="pt-2 flex justify-center">
+            <button type="submit" id="btn-register" class="login-cta-btn min-w-[190px] py-2.5 px-7 rounded-full text-white font-extrabold text-xs tracking-[0.12em] uppercase transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane text-[11px]"></i>
+              <span>DAFTAR AKUN</span>
+            </button>
+          </div>
+
+          <div class="pt-1 text-center text-[11px] text-slate-500">
+            Sudah punya akun?
+            <button type="button" onclick="switchAuthTab('LOGIN')" class="font-extrabold text-[#5b3ec6] hover:text-[#3d4dc2] hover:underline ml-1">Masuk (Login)</button>
+          </div>
+        </form>
+
+        <!-- Footer Info -->
+        <div class="mt-5 pt-3 border-t border-indigo-200/60 flex items-center justify-between text-[10px] text-slate-500 font-medium">
+          <span><i class="fa-solid fa-shield-halved mr-1 text-emerald-600"></i>Artaa Grosir v3.8</span>
+          <span><i class="fa-solid fa-cloud mr-1 text-[#5b3ec6]"></i>Web App + Vercel Sync</span>
         </div>
-
-        <div>
-          <label for="reg-nama" class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap (Opsional)</label>
-          <input type="text" id="reg-nama" placeholder="Nama lengkap pengguna" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/60 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]" />
-        </div>
-
-        <button type="submit" id="btn-register" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
-          <i class="fa-solid fa-paper-plane text-xs"></i>
-          <span>Daftar &amp; Ajukan Persetujuan</span>
-        </button>
-      </form>
-
-      <div class="mt-6 pt-3.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-        <span><i class="fa-solid fa-shield-halved mr-1 text-emerald-600"></i>Artaa Grosir v3.6</span>
-        <span><i class="fa-solid fa-cloud mr-1 text-[#1e3a8a]"></i>Web App + Vercel Sync</span>
       </div>
     </div>
   </div>
@@ -344,7 +555,7 @@
       <div id="sidebar-header-box" class="shrink-0 p-4 border-b border-slate-800 flex items-center justify-between gap-2">
         <div onclick="toggleDesktopSidebar()" class="flex items-center gap-3 overflow-hidden cursor-pointer group flex-1" title="Klik untuk buka / tutup menu samping">
           <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-md shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
-            <img src="https://lh3.googleusercontent.com/d/1ZHyWzFABz0nCzwDGBHZelfHVx2UYX0-X" alt="Logo Artaa Grosir" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <img data-brand-logo src="https://lh3.googleusercontent.com/d/1ZHyWzFABz0nCzwDGBHZelfHVx2UYX0-X" alt="Logo Artaa Grosir" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
             <div style="display:none;" class="w-full h-full items-center justify-center text-[#1e3a8a] font-extrabold text-sm">AG</div>
           </div>
           <div class="sb-text overflow-hidden">
@@ -360,7 +571,7 @@
       <!-- Cloud Sync Status Pill in Sidebar -->
       <div class="sb-text shrink-0 px-3 pt-3">
         <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2">
-          <button type="button" onclick="openApiConfigModal()" class="flex items-center gap-2 min-w-0 text-left">
+          <button type="button" id="sb-sync-config-btn" onclick="openApiConfigModal()" class="flex items-center gap-2 min-w-0 text-left">
             <span id="sb-sync-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
             <div class="min-w-0">
               <p id="sb-sync-title" class="text-[11px] font-bold text-slate-200 truncate">Menyambungkan...</p>
@@ -399,30 +610,32 @@
           <span id="badge-catalog-count" class="sb-text text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-emerald-400 font-bold">0</span>
         </button>
 
-        <div class="sb-group-lbl px-3 pt-4 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Keuangan &amp; Sistem</div>
+        <div id="sb-admin-section" class="space-y-1.5">
+          <div class="sb-group-lbl px-3 pt-4 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Keuangan &amp; Sistem</div>
 
-        <button onclick="switchTab('tab-kas')" id="nav-desk-kas" title="Kas Keuangan (Verifikasi Admin)" class="sb-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
-          <div class="sb-item-left flex items-center gap-3">
-            <i class="fa-solid fa-wallet w-5 text-center text-sm text-emerald-400 shrink-0"></i>
-            <span class="sb-text truncate">Kas Keuangan</span>
-          </div>
-          <span id="kas-lock-pill-desk" class="sb-text text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-extrabold">🔒 Admin</span>
-        </button>
+          <button onclick="switchTab('tab-kas')" id="nav-desk-kas" title="Kas Keuangan (Verifikasi Admin)" class="sb-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+            <div class="sb-item-left flex items-center gap-3">
+              <i class="fa-solid fa-wallet w-5 text-center text-sm text-emerald-400 shrink-0"></i>
+              <span class="sb-text truncate">Kas Keuangan</span>
+            </div>
+            <span id="kas-lock-pill-desk" class="sb-text text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-extrabold">🔒 Admin</span>
+          </button>
 
-        <button onclick="switchTab('tab-settings')" id="nav-desk-settings" title="Pengaturan Potongan & Koneksi Cloud" class="sb-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
-          <div class="sb-item-left flex items-center gap-3">
-            <i class="fa-solid fa-gear w-5 text-center text-sm shrink-0"></i>
-            <span class="sb-text truncate">Pengaturan &amp; Cloud</span>
-          </div>
-        </button>
+          <button onclick="switchTab('tab-settings')" id="nav-desk-settings" title="Pengaturan Potongan & Koneksi Cloud" class="sb-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+            <div class="sb-item-left flex items-center gap-3">
+              <i class="fa-solid fa-gear w-5 text-center text-sm shrink-0"></i>
+              <span class="sb-text truncate">Pengaturan &amp; Cloud</span>
+            </div>
+          </button>
 
-        <button onclick="switchTab('tab-users')" id="nav-desk-users" title="Kelola Pengguna & Approval" class="sb-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
-          <div class="sb-item-left flex items-center gap-3">
-            <i class="fa-solid fa-users-gear w-5 text-center text-sm shrink-0"></i>
-            <span class="sb-text truncate">Kelola Pengguna</span>
-          </div>
-          <span id="badge-pending-desk" class="sb-text hidden text-[10px] px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 font-extrabold">0</span>
-        </button>
+          <button onclick="switchTab('tab-users')" id="nav-desk-users" title="Kelola Pengguna & Approval" class="sb-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800/80 hover:text-white transition">
+            <div class="sb-item-left flex items-center gap-3">
+              <i class="fa-solid fa-users-gear w-5 text-center text-sm shrink-0"></i>
+              <span class="sb-text truncate">Kelola Pengguna</span>
+            </div>
+            <span id="badge-pending-desk" class="sb-text hidden text-[10px] px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 font-extrabold">0</span>
+          </button>
+        </div>
       </nav>
 
       <!-- Active User Card -->
@@ -455,7 +668,7 @@
     <header id="mobile-header" class="lg:hidden sticky top-0 z-30 bg-[#0f172a] text-white px-4 py-3 flex items-center justify-between shadow-md">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-white p-0.5 flex items-center justify-center shadow overflow-hidden shrink-0">
-          <img src="https://lh3.googleusercontent.com/d/1ZHyWzFABz0nCzwDGBHZelfHVx2UYX0-X" alt="Logo Artaa Grosir" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <img data-brand-logo src="https://lh3.googleusercontent.com/d/1ZHyWzFABz0nCzwDGBHZelfHVx2UYX0-X" alt="Logo Artaa Grosir" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
           <div style="display:none;" class="w-full h-full items-center justify-center text-[#1e3a8a] font-extrabold text-xs">AG</div>
         </div>
         <div class="min-w-0">
@@ -495,13 +708,13 @@
                 </button>
               </div>
               <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Halo, <span id="dash-welcome-name">Administrator</span>!</h2>
-              <p class="text-xs sm:text-sm text-blue-100/90 mt-1 max-w-xl">Pantau margin produk marketplace, proyeksi keuntungan, dan arus kas harian Artaa Grosir yang tersinkron otomatis ke Google Spreadsheet.</p>
+              <p id="dash-hero-desc" class="text-xs sm:text-sm text-blue-100/90 mt-1 max-w-xl">Pantau margin produk marketplace, proyeksi keuntungan, dan arus kas harian Artaa Grosir yang tersinkron otomatis ke Google Spreadsheet.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2.5 shrink-0">
               <button onclick="switchTab('tab-calculator')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow-md transition flex items-center gap-2">
                 <i class="fa-solid fa-calculator"></i> Hitung Laba Baru
               </button>
-              <button onclick="switchTab('tab-kas')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-bold text-xs transition flex items-center gap-2">
+              <button id="dash-btn-open-kas" onclick="switchTab('tab-kas')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-bold text-xs transition flex items-center gap-2">
                 <i class="fa-solid fa-wallet text-amber-300"></i> Buka Buku Kas
               </button>
             </div>
@@ -509,7 +722,7 @@
         </div>
 
         <!-- 4 KPI Utama Dashboard -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div id="dash-kpi-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div onclick="switchTab('tab-catalog')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:border-blue-300 transition">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-extrabold uppercase text-slate-400">Total SKU Katalog</span>
@@ -537,7 +750,7 @@
             <p id="dash-kpi-best-name" class="text-[11px] text-slate-500 mt-1 truncate">-</p>
           </div>
 
-          <div onclick="switchTab('tab-kas')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:border-amber-300 transition">
+          <div id="dash-kpi-kas-card" onclick="switchTab('tab-kas')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:border-amber-300 transition">
             <div class="flex items-center justify-between">
               <span class="text-[11px] font-extrabold uppercase text-slate-400">Status Kas Keuangan</span>
               <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-shield-halved text-xs"></i></span>
@@ -577,7 +790,7 @@
             <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-3">
               <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <h3 class="text-sm font-extrabold text-slate-900">Tarif Potongan Marketplace Aktif</h3>
-                <button onclick="switchTab('tab-settings')" class="text-xs font-bold text-indigo-600 hover:underline">Ubah</button>
+                <button id="dash-btn-edit-fees" onclick="switchTab('tab-settings')" class="text-xs font-bold text-indigo-600 hover:underline">Ubah</button>
               </div>
               <div id="dash-fee-summary-grid" class="grid grid-cols-2 gap-2.5 text-xs"></div>
             </div>
@@ -1017,7 +1230,7 @@
               <div>
                 <div class="flex items-center gap-2">
                   <h2 class="text-base font-extrabold text-slate-900">Koneksi Backend Google Apps Script</h2>
-                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Code.gs v3.6</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Code.gs v3.7</span>
                 </div>
                 <p class="text-xs text-slate-500 mt-1">Atur URL Web App Google Apps Script (<code>/exec</code>) untuk sinkronisasi otomatis dari Vercel.</p>
               </div>
@@ -1068,6 +1281,132 @@
               <p class="text-[10px] text-slate-600"><i class="fa-solid fa-shield-halved mr-1 text-emerald-600"></i>Sesi login bertahan saat halaman di-refresh pada tab yang sama, dan otomatis meminta login ulang jika dibuka di tab baru atau browser baru.</p>
             </div>
           </div>
+        </div>
+
+        <!-- PENGATURAN TAMPILAN LOGIN & BRANDING TOKO (KHUSUS ADMINISTRATOR) -->
+        <div id="branding-settings-card" class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#9b3ec6] to-[#4f46e5] text-white flex items-center justify-center shadow-sm shrink-0">
+                <i class="fa-solid fa-palette text-sm"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 class="text-base font-extrabold text-slate-900">Tampilan Login &amp; Branding Toko</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[10px] font-extrabold">Khusus Administrator</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-0.5">Ganti Logo Toko (Login, Sidebar, Mobile) &amp; Background halaman Login dengan tetap mempertahankan nama <strong>Artaa Grosir</strong>.</p>
+              </div>
+            </div>
+            <div id="branding-admin-status-badge" class="px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
+              <i class="fa-solid fa-user-shield mr-1"></i>Izin Edit Admin Aktif
+            </div>
+          </div>
+
+          <!-- Peringatan Read-Only jika login sebagai Staf -->
+          <div id="branding-nonadmin-notice" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-center gap-2.5">
+            <i class="fa-solid fa-lock text-amber-600 text-sm shrink-0"></i>
+            <span>Hanya akun berstatus <strong>Administrator</strong> yang dapat mengubah atau mengunggah Logo Toko dan Background halaman Login.</span>
+          </div>
+
+          <form id="branding-settings-form" onsubmit="handleSaveBrandingSettings(event)" class="space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- KOLOM 1: LOGO TOKO -->
+              <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3.5">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                    <i class="fa-solid fa-image text-indigo-600"></i> 1. Logo Toko (Artaa Grosir)
+                  </h3>
+                  <button type="button" id="btn-reset-brand-logo" onclick="resetBrandLogoToDefault()" class="text-[11px] font-bold text-rose-600 hover:underline">Reset Default</button>
+                </div>
+
+                <!-- Preview Logo -->
+                <div class="flex items-center gap-4 p-3 rounded-xl bg-white border border-slate-200">
+                  <div class="w-16 h-16 rounded-2xl bg-slate-50 border border-slate-200 p-1.5 flex items-center justify-center overflow-hidden shrink-0">
+                    <img id="preview-brand-logo" src="https://lh3.googleusercontent.com/d/1ZHyWzFABz0nCzwDGBHZelfHVx2UYX0-X" alt="Preview Logo" class="w-full h-full object-contain" onerror="this.src='https://lh3.googleusercontent.com/d/1ZHyWzFABz0nCzwDGBHZelfHVx2UYX0-X';" />
+                  </div>
+                  <div class="min-w-0 flex-1 space-y-1">
+                    <p class="text-sm font-extrabold text-slate-900 truncate">Artaa Grosir</p>
+                    <p id="brand-logo-status-txt" class="text-[11px] text-slate-500">Menggunakan logo default Artaa Grosir</p>
+                    <div class="pt-1 flex flex-wrap gap-2">
+                      <input type="file" id="input-brand-logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="hidden" onchange="handleBrandLogoFileSelect(event)" />
+                      <button type="button" id="btn-upload-brand-logo" onclick="triggerBrandFileInput('input-brand-logo-file')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold transition inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-upload"></i> Upload Gambar Logo
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="set-brand-logo-url" class="block text-[11px] font-bold text-slate-600 mb-1">Atau Tempel URL Logo (Mendukung Link Google Drive)</label>
+                  <input type="text" id="set-brand-logo-url" oninput="previewBrandingFromInputs()" placeholder="https://lh3.googleusercontent.com/d/... atau link gambar langsung" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-mono text-[11px] text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+                </div>
+              </div>
+
+              <!-- KOLOM 2: BACKGROUND HALAMAN LOGIN -->
+              <div class="p-4 rounded-2xl bg-slate-50/80 border border-slate-200/80 space-y-3.5">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                    <i class="fa-solid fa-mountain-sun text-purple-600"></i> 2. Background Halaman Login
+                  </h3>
+                  <button type="button" id="btn-reset-brand-bg" onclick="resetBrandBgToDefault()" class="text-[11px] font-bold text-rose-600 hover:underline">Reset Gunung Ungu</button>
+                </div>
+
+                <!-- Mini Live Preview Layar Login -->
+                <div id="preview-brand-bg-box" class="relative h-32 rounded-xl overflow-hidden border border-slate-200 flex items-center justify-center" style="background: linear-gradient(135deg, #842496 0%, #6559cc 55%, #9d7be0 100%);">
+                  <div id="preview-brand-bg-img" class="hidden absolute inset-0 bg-cover bg-center"></div>
+                  <div id="preview-brand-bg-overlay" class="absolute inset-0 bg-slate-950/20"></div>
+                  <!-- Miniatur Kartu Login -->
+                  <div class="relative z-10 w-36 rounded overflow-hidden shadow-lg border border-white/30">
+                    <div class="px-2 py-2 text-center text-white" style="background: rgba(255,255,255,0.2); backdrop-filter: blur(4px);">
+                      <div class="font-welcome-script text-sm leading-none">Welcome</div>
+                      <div class="text-[7px] font-extrabold mt-0.5">to Artaa Grosir</div>
+                    </div>
+                    <div class="px-2.5 py-2 bg-white/90 space-y-1">
+                      <div class="text-[6px] font-bold text-center text-indigo-700 tracking-widest">USER LOGIN</div>
+                      <div class="h-2 rounded-full bg-white border border-slate-200"></div>
+                      <div class="h-2 rounded-full bg-white border border-slate-200"></div>
+                      <div class="h-2 w-12 mx-auto rounded-full bg-purple-600"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <input type="file" id="input-brand-bg-file" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleBrandBgFileSelect(event)" />
+                    <button type="button" id="btn-upload-brand-bg" onclick="triggerBrandFileInput('input-brand-bg-file')" class="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-bold transition inline-flex items-center gap-1.5">
+                      <i class="fa-solid fa-cloud-arrow-up"></i> Upload Background
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-2 text-[11px]">
+                    <label for="set-brand-bg-overlay" class="font-bold text-slate-600">Overlay Gelap:</label>
+                    <select id="set-brand-bg-overlay" onchange="previewBrandingFromInputs()" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white font-bold text-slate-700 outline-none">
+                      <option value="0">0% (Asli)</option>
+                      <option value="15">15% (Tipis)</option>
+                      <option value="25" selected>25% (Seimbang)</option>
+                      <option value="40">40% (Kontras)</option>
+                      <option value="55">55% (Gelap)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="set-brand-bg-url" class="block text-[11px] font-bold text-slate-600 mb-1">Atau Tempel URL Background (Kosongkan untuk Gunung Ungu Default)</label>
+                  <input type="text" id="set-brand-bg-url" oninput="previewBrandingFromInputs()" placeholder="Kosong = tema Gunung Ungu default (atau tempel link gambar / Google Drive)" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-mono text-[11px] text-slate-700 focus:outline-none focus:ring-2 focus:ring-purple-500/30" />
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <p class="text-[11px] text-slate-500 flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-info text-indigo-500"></i>
+                <span>File yang diunggah otomatis disimpan ke Google Drive &amp; langsung diterapkan di seluruh perangkat.</span>
+              </p>
+              <button type="submit" id="btn-save-branding" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#9b3ec6] to-[#4f46e5] hover:brightness-105 text-white text-xs font-extrabold shadow-md transition flex items-center gap-2">
+                <i class="fa-solid fa-floppy-disk"></i> Simpan Logo &amp; Background
+              </button>
+            </div>
+          </form>
         </div>
       </section>
 
@@ -1677,6 +2016,10 @@
       { key: 'rumahTangga', label: 'Rumah Tangga', cls: 'c-rose', hex: '#f43f5e', grad: 'linear-gradient(90deg,#fb7185,#e11d48)' }
     ];
 
+    const DEFAULT_LOGO_URL = 'https://lh3.googleusercontent.com/d/1ZHyWzFABz0nCzwDGBHZelfHVx2UYX0-X';
+    const DEFAULT_BRANDING = { logoUrl: DEFAULT_LOGO_URL, bgUrl: '', bgOverlayOpacity: 25 };
+    const BRANDING_STORAGE_KEY = 'artaa_branding_v1';
+    const REMEMBER_USER_KEY = 'artaa_remembered_username';
     const DEFAULT_FEES = { admin: 8.25, live: 3.00, ongkir: 9.00, promo: 4.50, pajak: 0.50, fix: 1250 };
     const DEFAULT_USERS = [
       { id_user: 'USR-01', username: 'Artaa', password: '123456', nama_lengkap: 'Administrator Artaa Grosir', role: 'admin', status: 'ACTIVE', tanggal_daftar: '2026-01-01 08:00' },
@@ -1877,6 +2220,10 @@
     }
 
     function openApiConfigModal() {
+      if (currentUser && !isCurrentUserAdmin()) {
+        notify({ icon: 'info', title: 'Khusus Administrator', text: 'Pengaturan koneksi Cloud hanya dapat diubah oleh Administrator.', timer: 1800, showConfirmButton: false });
+        return;
+      }
       resolveGasApiUrl();
       $('input-gas-api-url').value = activeGasApiUrl;
       $('api-test-result-box').classList.add('hidden');
@@ -2082,8 +2429,11 @@
     let appState = {
       users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
       catalog: JSON.parse(JSON.stringify(DEFAULT_CATALOG)),
-      settings: Object.assign({}, DEFAULT_FEES)
+      settings: Object.assign({}, DEFAULT_FEES),
+      branding: Object.assign({}, DEFAULT_BRANDING)
     };
+    let pendingBrandLogoUpload = null;
+    let pendingBrandBgUpload = null;
 
     function fmtIDR(v, showZero) {
       const n = Number(v) || 0;
@@ -2136,9 +2486,11 @@
         const c = storageGet('artaa_unified_catalog');
         const s = storageGet('artaa_unified_settings');
         const k = storageGet('artaa_kas_cache_v1');
+        const b = storageGet(BRANDING_STORAGE_KEY);
         if (u) appState.users = JSON.parse(u);
         if (c) appState.catalog = JSON.parse(c);
         if (s) appState.settings = Object.assign({}, DEFAULT_FEES, JSON.parse(s));
+        if (b) appState.branding = Object.assign({}, DEFAULT_BRANDING, JSON.parse(b));
         if (k) kasCacheBySheet = JSON.parse(k);
       } catch (e) {}
     }
@@ -2147,6 +2499,7 @@
       storageSet('artaa_unified_users', JSON.stringify(appState.users));
       storageSet('artaa_unified_catalog', JSON.stringify(appState.catalog));
       storageSet('artaa_unified_settings', JSON.stringify(appState.settings));
+      storageSet(BRANDING_STORAGE_KEY, JSON.stringify(appState.branding || DEFAULT_BRANDING));
     }
 
     function persistKasCache() {
@@ -2182,12 +2535,30 @@
           }
           return srvU;
         });
+        if (currentUser) {
+          const syncedMe = appState.users.find(
+            (u) => u.id_user === currentUser.id_user || u.username.toLowerCase() === currentUser.username.toLowerCase()
+          );
+          if (syncedMe) {
+            currentUser = Object.assign({}, currentUser, {
+              nama_lengkap: syncedMe.nama_lengkap,
+              role: String(syncedMe.role || 'staf').toLowerCase(),
+              status: syncedMe.status
+            });
+            updateUserProfileHeader();
+          }
+        }
       }
       if (Array.isArray(res.catalog)) appState.catalog = res.catalog;
       if (res.settings && Object.keys(res.settings).length > 0) {
         appState.settings = Object.assign({}, appState.settings, res.settings);
       }
+      if (res.branding && typeof res.branding === 'object') {
+        appState.branding = Object.assign({}, DEFAULT_BRANDING, res.branding);
+      }
       persistAppStorage();
+      applyBrandingToUI();
+      if (activeTabId === 'tab-settings') syncBrandingSettingsForm();
       applyDefaultSettingsToInputs();
       calculateFromSellingPrice();
       updatePendingBadgesUI();
@@ -2457,11 +2828,13 @@
       $('login-screen').classList.add('hidden');
       $('app-shell').classList.remove('hidden');
       updateUserProfileHeader();
+      applyRoleBasedNavigation();
       updatePendingBadgesUI();
       renderDashboardHome();
       $('badge-catalog-count').textContent = appState.catalog.length;
 
-      const targetTab = options.targetTab || 'tab-dashboard';
+      const requestedTab = options.targetTab || 'tab-dashboard';
+      const targetTab = (!isCurrentUserAdmin() && ADMIN_ONLY_TABS.includes(requestedTab)) ? 'tab-dashboard' : requestedTab;
       switchTab(targetTab);
       if (targetTab === 'tab-kas' && kasAdminUnlocked) {
         loadKasData(currentSheetName || '', true);
@@ -2508,13 +2881,14 @@
           return false;
         }
 
-        const safeTab = parsed.activeTabId === 'tab-kas' && !parsed.kasAdminUnlocked
+        const restoredIsAdmin = String(restoredUser.role || '').trim().toLowerCase() === 'admin';
+        const safeTab = (!restoredIsAdmin && ADMIN_ONLY_TABS.includes(parsed.activeTabId))
           ? 'tab-dashboard'
-          : (parsed.activeTabId || 'tab-dashboard');
+          : ((parsed.activeTabId === 'tab-kas' && !parsed.kasAdminUnlocked) ? 'tab-dashboard' : (parsed.activeTabId || 'tab-dashboard'));
 
         enterAuthenticatedWorkspace(restoredUser, {
           targetTab: safeTab,
-          kasAdminUnlocked: Boolean(parsed.kasAdminUnlocked),
+          kasAdminUnlocked: restoredIsAdmin && Boolean(parsed.kasAdminUnlocked),
           currentSheetName: parsed.currentSheetName || '',
           kasCurrentPage: parsed.kasCurrentPage || 1,
           isFullTableView: Boolean(parsed.isFullTableView),
@@ -2536,12 +2910,16 @@
       const isLogin = mode === 'LOGIN';
       $('login-form').classList.toggle('hidden', !isLogin);
       $('register-form').classList.toggle('hidden', isLogin);
-      $('tab-btn-login').className = isLogin
-        ? 'py-2.5 px-3 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-2 bg-white text-[#1e3a8a] shadow-sm'
-        : 'py-2.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 text-slate-500 hover:text-slate-800';
-      $('tab-btn-register').className = !isLogin
-        ? 'py-2.5 px-3 rounded-lg text-xs font-extrabold transition flex items-center justify-center gap-2 bg-white text-[#1e3a8a] shadow-sm'
-        : 'py-2.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-2 text-slate-500 hover:text-slate-800';
+      const heading = $('auth-panel-heading');
+      if (heading) heading.textContent = isLogin ? 'USER LOGIN' : 'DAFTAR AKUN';
+    }
+
+    function handleForgotPasswordInfo() {
+      notify({
+        icon: 'info',
+        title: 'Lupa Password?',
+        text: 'Silakan hubungi Administrator Artaa Grosir untuk reset password melalui menu Kelola Pengguna.'
+      });
     }
 
     function togglePasswordVisibility(inputId, iconId) {
@@ -2559,6 +2937,13 @@
       const password = $('login-password').value.trim();
       const btn = $('btn-login');
 
+      const rememberChk = $('login-remember');
+      if (rememberChk && rememberChk.checked) {
+        storageSet(REMEMBER_USER_KEY, username);
+      } else {
+        storageSet(REMEMBER_USER_KEY, '');
+      }
+
       const enterWorkspace = (userObj, showToast) => {
         enterAuthenticatedWorkspace(userObj, {
           targetTab: 'tab-dashboard',
@@ -2570,7 +2955,7 @@
 
       const resetBtn = () => {
         btn.disabled = false;
-        btn.innerHTML = '<span>Masuk ke Sistem</span><i class="fa-solid fa-arrow-right-to-bracket text-xs"></i>';
+        btn.innerHTML = '<span>LOGIN</span>';
       };
 
       const cachedMatch = appState.users.find(
@@ -2700,6 +3085,7 @@
       $('user-role-desk').textContent = currentUser.role;
       const initials = currentUser.nama_lengkap.split(' ').map((w) => w[0]).join('').substring(0, 2).toUpperCase();
       $('user-avatar-desk').textContent = initials || 'AG';
+      applyRoleBasedNavigation();
     }
 
     function updateKasLockBadgeUI() {
@@ -2726,14 +3112,80 @@
       }
     }
 
+    const ADMIN_ONLY_TABS = ['tab-kas', 'tab-settings', 'tab-users'];
+
+    function isCurrentUserAdmin() {
+      return Boolean(currentUser && String(currentUser.role || '').trim().toLowerCase() === 'admin');
+    }
+
+    function applyRoleBasedNavigation() {
+      const isAdmin = isCurrentUserAdmin();
+
+      // 1. Sidebar Desktop: sembunyikan seluruh grup "Keuangan & Sistem" (Kas, Pengaturan & Cloud, Kelola Pengguna) untuk staf/anggota
+      const sbAdminSec = $('sb-admin-section');
+      if (sbAdminSec) sbAdminSec.classList.toggle('hidden', !isAdmin);
+
+      // 2. Sidebar Cloud Sync Pill: untuk staf hanya tampilan status (tidak membuka pengaturan API)
+      const sbSyncBtn = $('sb-sync-config-btn');
+      if (sbSyncBtn) {
+        sbSyncBtn.classList.toggle('cursor-default', !isAdmin);
+        sbSyncBtn.title = isAdmin ? 'Klik untuk atur koneksi Cloud' : 'Status sinkronisasi Cloud';
+      }
+
+      // 3. Mobile Bottom Nav: 6 kolom untuk Admin, 3 kolom (Home, Hitung, Katalog) untuk Staf/Anggota
+      const mobNav = $('mobile-bottom-nav');
+      if (mobNav) {
+        mobNav.classList.toggle('grid-cols-6', isAdmin);
+        mobNav.classList.toggle('grid-cols-3', !isAdmin);
+      }
+      ['nav-mob-kas', 'nav-mob-settings', 'nav-mob-users'].forEach((id) => {
+        const el = $(id);
+        if (el) el.classList.toggle('hidden', !isAdmin);
+      });
+
+      // 4. Pintasan & Kartu Dashboard Utama yang mengarah ke Kas Keuangan / Pengaturan
+      const btnOpenKas = $('dash-btn-open-kas');
+      if (btnOpenKas) btnOpenKas.classList.toggle('hidden', !isAdmin);
+
+      const kpiKasCard = $('dash-kpi-kas-card');
+      if (kpiKasCard) kpiKasCard.classList.toggle('hidden', !isAdmin);
+
+      const kpiGrid = $('dash-kpi-grid');
+      if (kpiGrid) {
+        kpiGrid.className = isAdmin
+          ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4'
+          : 'grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-4';
+      }
+
+      const btnEditFees = $('dash-btn-edit-fees');
+      if (btnEditFees) btnEditFees.classList.toggle('hidden', !isAdmin);
+
+      const heroDesc = $('dash-hero-desc');
+      if (heroDesc) {
+        heroDesc.textContent = isAdmin
+          ? 'Pantau margin produk marketplace, proyeksi keuntungan, dan arus kas harian Artaa Grosir yang tersinkron otomatis ke Google Spreadsheet.'
+          : 'Pantau margin produk marketplace dan proyeksi keuntungan Artaa Grosir yang tersinkron otomatis ke Google Spreadsheet.';
+      }
+
+      // 5. Jika peran turun menjadi non-admin saat berada di tab admin, paksa kembali ke Dashboard
+      if (!isAdmin) {
+        kasAdminUnlocked = false;
+        if (ADMIN_ONLY_TABS.includes(activeTabId)) {
+          switchTab('tab-dashboard');
+        }
+      }
+    }
+
     function switchTab(tabId) {
-      if (tabId === 'tab-kas' && !kasAdminUnlocked) {
-        openKasAdminGate();
+      const isAdmin = isCurrentUserAdmin();
+
+      if (ADMIN_ONLY_TABS.includes(tabId) && !isAdmin) {
+        notify({ icon: 'error', title: 'Akses Ditolak', text: 'Menu Keuangan & Sistem hanya dapat diakses oleh Administrator.' });
         return;
       }
 
-      if (tabId === 'tab-users' && currentUser && currentUser.role !== 'admin') {
-        notify({ icon: 'error', title: 'Akses Ditolak', text: 'Hanya Administrator yang dapat mengelola pengguna.' });
+      if (tabId === 'tab-kas' && !kasAdminUnlocked) {
+        openKasAdminGate();
         return;
       }
 
@@ -2771,16 +3223,21 @@
             : `sb-nav-btn w-full flex items-center ${isDesktopSidebarCollapsed ? 'justify-center px-2' : 'justify-between px-3.5'} py-2.5 rounded-xl text-xs font-semibold text-slate-300 hover:bg-slate-800/80 hover:text-white transition`;
         }
         if (mEl) {
-          mEl.className = active
+          const hideMob = ADMIN_ONLY_TABS.includes(key) && !isAdmin;
+          mEl.className = (active
             ? 'relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[#1e3a8a] bg-blue-50 font-bold text-[10px]'
-            : 'relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold text-[10px]';
+            : 'relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-semibold text-[10px]')
+            + (hideMob ? ' hidden' : '');
         }
       });
 
       if (tabId === 'tab-dashboard') renderDashboardHome();
       if (tabId === 'tab-catalog') renderCatalogTable();
       if (tabId === 'tab-users') renderUsersTable();
-      if (tabId === 'tab-settings') updateSyncStatusUI(isCloudConnected ? 'SYNCED' : (hasBackendConnection() ? 'SYNCING' : 'UNCONFIGURED'));
+      if (tabId === 'tab-settings') {
+        updateSyncStatusUI(isCloudConnected ? 'SYNCED' : (hasBackendConnection() ? 'SYNCING' : 'UNCONFIGURED'));
+        syncBrandingSettingsForm();
+      }
       if (tabId === 'tab-kas' && !kasDashboardData) loadKasData(currentSheetName || '');
       saveTabSession();
     }
@@ -3917,10 +4374,379 @@
     }
 
     // =========================================================
+    // PENGATURAN LOGO TOKO & BACKGROUND LOGIN (ADMINISTRATOR)
+    // =========================================================
+    function normalizeBrandImageUrl(rawUrl) {
+      const s = String(rawUrl || '').trim();
+      if (!s) return '';
+      if (s.startsWith('data:image/')) return s;
+      const mDrive = s.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?[^#]*id=)([a-zA-Z0-9_-]{20,})/);
+      if (mDrive && mDrive[1]) {
+        return `https://lh3.googleusercontent.com/d/${mDrive[1]}`;
+      }
+      return s;
+    }
+
+    function applyBrandingToUI(customPreview) {
+      const cfg = Object.assign({}, DEFAULT_BRANDING, appState.branding || {}, customPreview || {});
+      const logoUrl = normalizeBrandImageUrl(cfg.logoUrl) || DEFAULT_LOGO_URL;
+      const bgUrl = normalizeBrandImageUrl(cfg.bgUrl);
+      const overlayPct = Math.max(0, Math.min(75, Number(cfg.bgOverlayOpacity != null ? cfg.bgOverlayOpacity : 25) || 0));
+
+      // 1. Terapkan Logo ke Login, Sidebar Desktop, Header Mobile, & Favicon
+      document.querySelectorAll('img[data-brand-logo]').forEach((img) => {
+        img.style.display = '';
+        if (img.nextElementSibling) img.nextElementSibling.style.display = 'none';
+        if (img.getAttribute('src') !== logoUrl) {
+          img.src = logoUrl;
+        }
+      });
+      const fav = $('app-favicon');
+      const appleFav = $('app-apple-icon');
+      if (fav && !logoUrl.startsWith('data:image/svg')) fav.href = logoUrl;
+      if (appleFav && !logoUrl.startsWith('data:image/svg')) appleFav.href = logoUrl;
+
+      // 2. Terapkan Background Login (Default Gunung Ungu vs Gambar Kustom)
+      const defaultScene = $('login-default-scene');
+      const customBg = $('login-custom-bg');
+      const bgOverlay = $('login-bg-overlay');
+
+      if (bgUrl) {
+        if (defaultScene) defaultScene.classList.add('hidden');
+        if (customBg) {
+          customBg.style.backgroundImage = `url("${bgUrl.replace(/"/g, '\"')}")`;
+          customBg.classList.remove('hidden');
+        }
+        if (bgOverlay) {
+          const alphaTop = (overlayPct / 100).toFixed(2);
+          const alphaBot = Math.min(0.75, (overlayPct + 12) / 100).toFixed(2);
+          bgOverlay.style.background = `linear-gradient(180deg, rgba(22, 10, 48, ${alphaTop}) 0%, rgba(15, 23, 42, ${alphaBot}) 100%)`;
+        }
+      } else {
+        if (defaultScene) defaultScene.classList.remove('hidden');
+        if (customBg) {
+          customBg.style.backgroundImage = '';
+          customBg.classList.add('hidden');
+        }
+        if (bgOverlay) {
+          bgOverlay.style.background = 'transparent';
+        }
+      }
+    }
+
+    function syncBrandingSettingsForm() {
+      const cfg = Object.assign({}, DEFAULT_BRANDING, appState.branding || {});
+      const isAdmin = Boolean(currentUser && (currentUser.role || '').toLowerCase() === 'admin');
+
+      const notice = $('branding-nonadmin-notice');
+      const statusBadge = $('branding-admin-status-badge');
+      if (notice) notice.classList.toggle('hidden', isAdmin);
+      if (statusBadge) {
+        statusBadge.className = isAdmin
+          ? 'px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold'
+          : 'px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold';
+        statusBadge.innerHTML = isAdmin
+          ? '<i class="fa-solid fa-user-shield mr-1"></i>Izin Edit Admin Aktif'
+          : '<i class="fa-solid fa-lock mr-1"></i>Mode Baca Saja';
+      }
+
+      const logoInp = $('set-brand-logo-url');
+      const bgInp = $('set-brand-bg-url');
+      const overlaySel = $('set-brand-bg-overlay');
+
+      if (logoInp) logoInp.value = cfg.logoUrl === DEFAULT_LOGO_URL ? '' : (cfg.logoUrl || '');
+      if (bgInp) bgInp.value = cfg.bgUrl || '';
+      if (overlaySel) {
+        const val = String(cfg.bgOverlayOpacity != null ? cfg.bgOverlayOpacity : 25);
+        overlaySel.value = ['0', '15', '25', '40', '55'].includes(val) ? val : '25';
+      }
+
+      [
+        'set-brand-logo-url', 'set-brand-bg-url', 'set-brand-bg-overlay',
+        'btn-upload-brand-logo', 'btn-upload-brand-bg',
+        'btn-reset-brand-logo', 'btn-reset-brand-bg', 'btn-save-branding'
+      ].forEach((id) => {
+        const el = $(id);
+        if (el) {
+          el.disabled = !isAdmin;
+          el.classList.toggle('opacity-50', !isAdmin);
+          el.classList.toggle('cursor-not-allowed', !isAdmin);
+        }
+      });
+
+      pendingBrandLogoUpload = null;
+      pendingBrandBgUpload = null;
+      previewBrandingFromInputs();
+    }
+
+    function previewBrandingFromInputs() {
+      const rawLogo = ($('set-brand-logo-url') && $('set-brand-logo-url').value.trim()) || '';
+      const rawBg = ($('set-brand-bg-url') && $('set-brand-bg-url').value.trim()) || '';
+      const overlayPct = Number(($('set-brand-bg-overlay') && $('set-brand-bg-overlay').value) || 25);
+
+      const previewLogoUrl = pendingBrandLogoUpload
+        ? pendingBrandLogoUpload.previewUrl
+        : (normalizeBrandImageUrl(rawLogo) || DEFAULT_LOGO_URL);
+
+      const previewBgUrl = pendingBrandBgUpload
+        ? pendingBrandBgUpload.previewUrl
+        : normalizeBrandImageUrl(rawBg);
+
+      const prevLogoImg = $('preview-brand-logo');
+      if (prevLogoImg) prevLogoImg.src = previewLogoUrl;
+
+      const logoStatus = $('brand-logo-status-txt');
+      if (logoStatus) {
+        if (pendingBrandLogoUpload) {
+          logoStatus.textContent = `File siap diunggah: ${pendingBrandLogoUpload.fileName}`;
+          logoStatus.className = 'text-[11px] text-emerald-600 font-bold';
+        } else if (rawLogo) {
+          logoStatus.textContent = 'Menggunakan URL logo kustom';
+          logoStatus.className = 'text-[11px] text-indigo-600 font-semibold';
+        } else {
+          logoStatus.textContent = 'Menggunakan logo default Artaa Grosir';
+          logoStatus.className = 'text-[11px] text-slate-500';
+        }
+      }
+
+      const prevBgImg = $('preview-brand-bg-img');
+      const prevBgOv = $('preview-brand-bg-overlay');
+      if (prevBgImg && prevBgOv) {
+        if (previewBgUrl) {
+          prevBgImg.style.backgroundImage = `url("${previewBgUrl.replace(/"/g, '\"')}")`;
+          prevBgImg.classList.remove('hidden');
+          prevBgOv.style.background = `rgba(15, 23, 42, ${(overlayPct / 100).toFixed(2)})`;
+        } else {
+          prevBgImg.style.backgroundImage = '';
+          prevBgImg.classList.add('hidden');
+          prevBgOv.style.background = 'transparent';
+        }
+      }
+    }
+
+    function triggerBrandFileInput(inputId) {
+      if (!currentUser || (currentUser.role || '').toLowerCase() !== 'admin') {
+        notify({ icon: 'error', title: 'Akses Ditolak', text: 'Hanya Administrator yang dapat mengganti Logo dan Background.' });
+        return;
+      }
+      const inp = $(inputId);
+      if (inp) {
+        inp.value = '';
+        inp.click();
+      }
+    }
+
+    function compressBrandingImage(file, maxDim, preservePng) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Format gambar tidak didukung.'));
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, w, h);
+
+            const isPng = preservePng && file.type && (file.type === 'image/png' || file.type === 'image/webp' || file.type === 'image/svg+xml');
+            const outMime = isPng ? 'image/png' : 'image/jpeg';
+            const outExt = isPng ? '.png' : '.jpg';
+            const dataUrl = isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.86);
+
+            resolve({
+              base64Data: dataUrl.split(',')[1],
+              mimeType: outMime,
+              ext: outExt,
+              previewUrl: dataUrl,
+              width: w,
+              height: h
+            });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleBrandLogoFileSelect(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const c = await compressBrandingImage(file, 512, true);
+        pendingBrandLogoUpload = {
+          kind: 'logo',
+          fileName: 'Logo_Artaa_Grosir' + c.ext,
+          mimeType: c.mimeType,
+          base64Data: c.base64Data,
+          previewUrl: c.previewUrl
+        };
+        $('set-brand-logo-url').value = '';
+        previewBrandingFromInputs();
+        notify({ icon: 'info', title: 'Logo Siap Disimpan', text: 'Klik tombol "Simpan Logo & Background" untuk menerapkan perubahan.', timer: 2000, showConfirmButton: false });
+      } catch (err) {
+        notify({ icon: 'error', title: 'Gagal Memproses Logo', text: err.message });
+      }
+    }
+
+    async function handleBrandBgFileSelect(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const c = await compressBrandingImage(file, 1920, false);
+        pendingBrandBgUpload = {
+          kind: 'background',
+          fileName: 'Background_Login_Artaa_Grosir' + c.ext,
+          mimeType: c.mimeType,
+          base64Data: c.base64Data,
+          previewUrl: c.previewUrl
+        };
+        $('set-brand-bg-url').value = '';
+        previewBrandingFromInputs();
+        notify({ icon: 'info', title: 'Background Siap Disimpan', text: 'Klik tombol "Simpan Logo & Background" untuk menerapkan perubahan.', timer: 2000, showConfirmButton: false });
+      } catch (err) {
+        notify({ icon: 'error', title: 'Gagal Memproses Background', text: err.message });
+      }
+    }
+
+    function resetBrandLogoToDefault() {
+      if (!currentUser || (currentUser.role || '').toLowerCase() !== 'admin') return;
+      pendingBrandLogoUpload = null;
+      $('set-brand-logo-url').value = '';
+      previewBrandingFromInputs();
+    }
+
+    function resetBrandBgToDefault() {
+      if (!currentUser || (currentUser.role || '').toLowerCase() !== 'admin') return;
+      pendingBrandBgUpload = null;
+      $('set-brand-bg-url').value = '';
+      $('set-brand-bg-overlay').value = '25';
+      previewBrandingFromInputs();
+    }
+
+    async function handleSaveBrandingSettings(e) {
+      e.preventDefault();
+      if (!currentUser || (currentUser.role || '').toLowerCase() !== 'admin') {
+        notify({ icon: 'error', title: 'Akses Ditolak', text: 'Hanya Administrator yang dapat menyimpan pengaturan Logo & Background.' });
+        return;
+      }
+
+      const btn = $('btn-save-branding');
+      const prevBranding = Object.assign({}, appState.branding || DEFAULT_BRANDING);
+      const rawLogoInput = $('set-brand-logo-url').value.trim();
+      const rawBgInput = $('set-brand-bg-url').value.trim();
+      const overlayPct = Number($('set-brand-bg-overlay').value) || 0;
+
+      let finalLogoUrl = normalizeBrandImageUrl(rawLogoInput) || DEFAULT_LOGO_URL;
+      let finalBgUrl = normalizeBrandImageUrl(rawBgInput);
+      let writeTracked = false;
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Menyimpan...';
+
+      try {
+        if (hasBackendConnection()) {
+          appWriteVersion++;
+          inFlightWrites++;
+          writeTracked = true;
+          setLoading(true, 'Mengunggah & menyimpan tampilan ke Cloud...');
+          updateSyncStatusUI('SYNCING', 'Menyimpan tampilan...');
+
+          if (pendingBrandLogoUpload) {
+            const upLogo = await callBackend('uploadBrandingAsset', {
+              actorUsername: currentUser.username,
+              kind: 'logo',
+              fileName: pendingBrandLogoUpload.fileName,
+              mimeType: pendingBrandLogoUpload.mimeType,
+              base64Data: pendingBrandLogoUpload.base64Data
+            });
+            if (!upLogo || !upLogo.success || !upLogo.url) {
+              throw new Error((upLogo && upLogo.message) || 'Gagal mengunggah Logo ke Google Drive.');
+            }
+            finalLogoUrl = upLogo.url;
+          }
+
+          if (pendingBrandBgUpload) {
+            const upBg = await callBackend('uploadBrandingAsset', {
+              actorUsername: currentUser.username,
+              kind: 'background',
+              fileName: pendingBrandBgUpload.fileName,
+              mimeType: pendingBrandBgUpload.mimeType,
+              base64Data: pendingBrandBgUpload.base64Data
+            });
+            if (!upBg || !upBg.success || !upBg.url) {
+              throw new Error((upBg && upBg.message) || 'Gagal mengunggah Background ke Google Drive.');
+            }
+            finalBgUrl = upBg.url;
+          }
+
+          const saveRes = await callBackend('saveBrandingSettings', {
+            actorUsername: currentUser.username,
+            logoUrl: finalLogoUrl,
+            bgUrl: finalBgUrl,
+            bgOverlayOpacity: overlayPct
+          });
+          if (!saveRes || !saveRes.success) {
+            throw new Error((saveRes && saveRes.message) || 'Server menolak penyimpanan tampilan.');
+          }
+          appState.branding = Object.assign({}, DEFAULT_BRANDING, saveRes.branding || {
+            logoUrl: finalLogoUrl,
+            bgUrl: finalBgUrl,
+            bgOverlayOpacity: overlayPct
+          });
+          updateSyncStatusUI('SYNCED', 'Tampilan & Logo tersimpan');
+        } else {
+          if (pendingBrandLogoUpload) finalLogoUrl = pendingBrandLogoUpload.previewUrl;
+          if (pendingBrandBgUpload) finalBgUrl = pendingBrandBgUpload.previewUrl;
+          appState.branding = {
+            logoUrl: finalLogoUrl,
+            bgUrl: finalBgUrl,
+            bgOverlayOpacity: overlayPct
+          };
+        }
+
+        pendingBrandLogoUpload = null;
+        pendingBrandBgUpload = null;
+        persistAppStorage();
+        applyBrandingToUI();
+        syncBrandingSettingsForm();
+        notify({
+          icon: 'success',
+          title: 'Tampilan Berhasil Diperbarui!',
+          text: 'Logo & Background Login baru telah diterapkan dan disimpan.',
+          timer: 1800,
+          showConfirmButton: false
+        });
+      } catch (err) {
+        appState.branding = prevBranding;
+        applyBrandingToUI();
+        notify({
+          icon: 'error',
+          title: 'Gagal Menyimpan Tampilan',
+          text: (err && err.message) || 'Terjadi gangguan saat menyimpan logo/background.'
+        });
+      } finally {
+        if (writeTracked) inFlightWrites = Math.max(0, inFlightWrites - 1);
+        setLoading(false);
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Simpan Logo &amp; Background';
+      }
+    }
+
+    // =========================================================
     // KELOLA PENGGUNA & APPROVAL ADMIN
     // =========================================================
     function updatePendingBadgesUI() {
-      const pendingCount = appState.users.filter((u) => (u.status || 'ACTIVE').toUpperCase() === 'PENDING').length;
+      const pendingCount = isCurrentUserAdmin()
+        ? appState.users.filter((u) => (u.status || 'ACTIVE').toUpperCase() === 'PENDING').length
+        : 0;
       const bDesk = $('badge-pending-desk');
       const bMob = $('badge-pending-mob');
       const banner = $('pending-approval-banner');
@@ -5421,6 +6247,14 @@
       resolveGasApiUrl();
       loadIdleTimeoutPreference();
       loadAppStorage();
+      applyBrandingToUI();
+      const rememberedUser = storageGet(REMEMBER_USER_KEY);
+      if (rememberedUser) {
+        const uInp = $('login-username');
+        const rChk = $('login-remember');
+        if (uInp) uInp.value = rememberedUser;
+        if (rChk) rChk.checked = true;
+      }
       applyDefaultSettingsToInputs();
       calculateFromSellingPrice();
       updatePendingBadgesUI();
