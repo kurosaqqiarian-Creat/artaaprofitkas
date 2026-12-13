@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
   <meta name="description" content="Artaa Grosir — Sistem Kalkulasi Laba Marketplace & Kas Keuangan Terintegrasi Google Spreadsheet" />
   <title>Artaa Grosir — Dashboard Profit &amp; Kas Keuangan</title>
@@ -57,8 +57,18 @@
       #desktop-sidebar { display: none !important; }
     }
     @media (min-width: 1024px) {
-      #app-shell:not(.hidden) { flex-direction: row; }
-      #desktop-sidebar { display: flex !important; flex-direction: column; }
+      #app-shell:not(.hidden) {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+      #desktop-sidebar {
+        display: flex !important;
+        flex-direction: column;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+      }
       #mobile-header, #mobile-bottom-nav { display: none !important; }
     }
 
@@ -304,7 +314,7 @@
       </form>
 
       <div class="mt-6 pt-3.5 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-        <span><i class="fa-solid fa-shield-halved mr-1 text-emerald-600"></i>Artaa Grosir v3.1</span>
+        <span><i class="fa-solid fa-shield-halved mr-1 text-emerald-600"></i>Artaa Grosir v3.6</span>
         <span><i class="fa-solid fa-cloud mr-1 text-[#1e3a8a]"></i>Web App + Vercel Sync</span>
       </div>
     </div>
@@ -330,8 +340,8 @@
     </div>
 
     <!-- SIDEBAR NAVIGATION (DESKTOP - COLLAPSIBLE) -->
-    <aside id="desktop-sidebar" class="lg:flex lg:flex-col w-72 lg:w-72 bg-[#0f172a] text-white shrink-0 select-none shadow-xl z-20 transition-all duration-300 ease-in-out">
-      <div id="sidebar-header-box" class="p-4 border-b border-slate-800 flex items-center justify-between gap-2">
+    <aside id="desktop-sidebar" class="lg:flex lg:flex-col lg:sticky lg:top-0 lg:h-screen lg:overflow-hidden w-72 lg:w-72 bg-[#0f172a] text-white shrink-0 select-none shadow-xl z-20 transition-all duration-300 ease-in-out">
+      <div id="sidebar-header-box" class="shrink-0 p-4 border-b border-slate-800 flex items-center justify-between gap-2">
         <div onclick="toggleDesktopSidebar()" class="flex items-center gap-3 overflow-hidden cursor-pointer group flex-1" title="Klik untuk buka / tutup menu samping">
           <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-md shrink-0 overflow-hidden group-hover:scale-105 transition-transform">
             <img src="https://lh3.googleusercontent.com/d/1ZHyWzFABz0nCzwDGBHZelfHVx2UYX0-X" alt="Logo Artaa Grosir" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
@@ -348,7 +358,7 @@
       </div>
 
       <!-- Cloud Sync Status Pill in Sidebar -->
-      <div class="sb-text px-3 pt-3">
+      <div class="sb-text shrink-0 px-3 pt-3">
         <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2">
           <button type="button" onclick="openApiConfigModal()" class="flex items-center gap-2 min-w-0 text-left">
             <span id="sb-sync-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
@@ -364,7 +374,7 @@
       </div>
 
       <!-- Navigation Links -->
-      <nav id="sidebar-nav-list" class="flex-1 p-3 space-y-1.5 overflow-y-auto">
+      <nav id="sidebar-nav-list" class="flex-1 min-h-0 p-3 space-y-1.5 overflow-y-auto">
         <div class="sb-group-lbl px-3 pt-1 pb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Ringkasan &amp; Profit</div>
 
         <button onclick="switchTab('tab-dashboard')" id="nav-desk-dashboard" title="Dashboard Eksekutif" class="sb-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-blue-600 text-white shadow-sm">
@@ -416,7 +426,7 @@
       </nav>
 
       <!-- Active User Card -->
-      <div id="sidebar-user-card" class="p-3.5 m-3 rounded-2xl bg-slate-900/95 border border-slate-800">
+      <div id="sidebar-user-card" class="shrink-0 p-3.5 m-3 rounded-2xl bg-slate-900/95 border border-slate-800">
         <div id="sidebar-user-row" class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-full bg-blue-900/80 border border-blue-700 flex items-center justify-center text-blue-300 font-bold text-xs shrink-0" id="user-avatar-desk">AD</div>
           <div class="sb-text overflow-hidden flex-1">
@@ -425,7 +435,12 @@
           </div>
         </div>
 
-        <div id="sidebar-user-actions" class="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-slate-800/80">
+        <div class="sb-text mt-2.5 px-2.5 py-1.5 rounded-lg bg-slate-950/70 border border-slate-800/90 flex items-center justify-between text-[10px] text-slate-400">
+          <span class="flex items-center gap-1.5"><i class="fa-regular fa-clock text-emerald-400"></i>Auto-Logout</span>
+          <strong id="idle-countdown-desk" class="num font-mono text-emerald-300">15:00</strong>
+        </div>
+
+        <div id="sidebar-user-actions" class="grid grid-cols-2 gap-2 mt-2.5 pt-2.5 border-t border-slate-800/80">
           <button onclick="openEditMyProfileModal()" title="Akun Saya" class="py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-semibold transition flex items-center justify-center gap-1">
             <i class="fa-solid fa-key text-[10px] text-amber-400"></i> <span class="sb-text">Akun</span>
           </button>
@@ -449,6 +464,7 @@
         </div>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
+        <span id="idle-countdown-mob" title="Sisa waktu sebelum keluar otomatis" class="num px-2 py-1 rounded-lg bg-slate-800 text-emerald-300 font-mono font-bold text-[10px]">15:00</span>
         <button onclick="triggerManualCloudSync()" class="p-2 rounded-xl bg-slate-800 text-emerald-400 text-xs" title="Sinkronkan Cloud"><i id="mob-sync-icon" class="fa-solid fa-arrows-rotate"></i></button>
         <button onclick="openEditMyProfileModal()" class="p-2 rounded-xl bg-slate-800 text-slate-200 text-xs" title="Akun Saya"><i class="fa-solid fa-user-gear"></i></button>
         <button onclick="handleLogout()" class="p-2 rounded-xl bg-rose-500/20 text-rose-300 text-xs" title="Keluar"><i class="fa-solid fa-power-off"></i></button>
@@ -756,7 +772,7 @@
                     <div><p class="text-xs font-bold text-slate-800">Ongkir Extra</p><p id="rp-fee-ongkir" class="num text-[11px] font-semibold text-rose-600">Rp 11.250</p></div>
                   </label>
                   <div class="relative w-24">
-                    <input type="number" id="val-ongkir" value="7.50" step="0.05" oninput="calculateFromSellingPrice()" class="num w-full pl-2.5 pr-6 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold text-right" />
+                    <input type="number" id="val-ongkir" value="9.00" step="0.05" oninput="calculateFromSellingPrice()" class="num w-full pl-2.5 pr-6 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold text-right" />
                     <span class="absolute inset-y-0 right-0 pr-2 flex items-center text-[11px] text-slate-400 font-bold">%</span>
                   </div>
                 </div>
@@ -1001,7 +1017,7 @@
               <div>
                 <div class="flex items-center gap-2">
                   <h2 class="text-base font-extrabold text-slate-900">Koneksi Backend Google Apps Script</h2>
-                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Code.gs v3.0</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">Code.gs v3.6</span>
                 </div>
                 <p class="text-xs text-slate-500 mt-1">Atur URL Web App Google Apps Script (<code>/exec</code>) untuk sinkronisasi otomatis dari Vercel.</p>
               </div>
@@ -1032,6 +1048,24 @@
             <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200/70 text-[11px] text-slate-700 space-y-1">
               <p class="font-extrabold text-[#1e3a8a]"><i class="fa-solid fa-rocket mr-1"></i>Kompatibel Ganda (Web App GAS &amp; Vercel):</p>
               <p class="text-slate-600 leading-relaxed">Aplikasi ini otomatis mendeteksi apakah dijalankan langsung dari Google Apps Script Web App atau melalui hosting eksternal seperti Vercel/GitHub Pages tanpa perlu mengubah kode.</p>
+            </div>
+
+            <!-- Pengaturan Keamanan Sesi & Auto-Logout -->
+            <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs font-extrabold text-amber-950"><i class="fa-solid fa-hourglass-half mr-1.5 text-amber-600"></i>Batas Waktu Auto-Logout (Idle Timer)</p>
+                  <p class="text-[11px] text-amber-800/90 mt-0.5">Otomatis keluar ke halaman login jika tidak ada aktivitas atau perubahan.</p>
+                </div>
+                <select id="setting-idle-minutes" onchange="handleIdleTimeoutChange(this.value)" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-white text-xs font-extrabold text-slate-800 outline-none cursor-pointer">
+                  <option value="5">5 Menit</option>
+                  <option value="10">10 Menit</option>
+                  <option value="15" selected>15 Menit (Default)</option>
+                  <option value="30">30 Menit</option>
+                  <option value="60">60 Menit</option>
+                </select>
+              </div>
+              <p class="text-[10px] text-slate-600"><i class="fa-solid fa-shield-halved mr-1 text-emerald-600"></i>Sesi login bertahan saat halaman di-refresh pada tab yang sama, dan otomatis meminta login ulang jika dibuka di tab baru atau browser baru.</p>
             </div>
           </div>
         </div>
@@ -1133,10 +1167,10 @@
 
               <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 bg-white">
                 <span class="text-xs font-bold text-indigo-600">Tanggal:</span>
-                <input id="dateFilter" type="date" onchange="renderTable()" class="text-xs font-semibold text-slate-700 outline-none bg-transparent cursor-pointer" />
+                <input id="dateFilter" type="date" onchange="kasCurrentPage = 1; renderTable();" class="text-xs font-semibold text-slate-700 outline-none bg-transparent cursor-pointer" />
               </div>
 
-              <select id="categoryFilter" onchange="renderAnalytics(); renderTable();" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 outline-none cursor-pointer focus:border-indigo-400">
+              <select id="categoryFilter" onchange="kasCurrentPage = 1; renderAnalytics(); renderTable();" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 outline-none cursor-pointer focus:border-indigo-400">
                 <option value="all">Semua Kategori</option>
                 <option value="pemasukan">Pemasukan</option>
                 <option value="belanjaModal">Belanja Modal</option>
@@ -1144,6 +1178,11 @@
                 <option value="pengeluaranToko">Pengeluaran Toko</option>
                 <option value="rumahTangga">Rumah Tangga</option>
                 <option value="withProof">Ada Bukti</option>
+              </select>
+
+              <select id="kasDateSortOrder" onchange="changeKasSortOrder(this.value)" title="Urutan Tanggal Transaksi" class="px-3 py-2.5 rounded-xl border border-indigo-200 bg-indigo-50/70 text-xs font-bold text-indigo-900 outline-none cursor-pointer focus:border-indigo-400">
+                <option value="ASC">📅 Tgl: Terlama &rarr; Terbaru</option>
+                <option value="DESC">📅 Tgl: Terbaru &rarr; Terlama</option>
               </select>
 
               <a id="driveFolderLinkBtn" class="hidden px-3.5 py-2.5 rounded-xl bg-emerald-50/90 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-bold inline-flex items-center gap-1.5 transition" href="javascript:void(0)" target="_blank" rel="noopener noreferrer">📁 Folder Bukti</a>
@@ -1163,11 +1202,25 @@
             </div>
           </div>
 
-          <div class="overflow-x-auto max-h-[560px] overflow-y-auto">
+          <div id="kasTableScrollWrap" class="overflow-x-auto max-h-[560px] overflow-y-auto">
             <table class="w-full border-collapse text-xs">
               <thead id="tableHead" class="sticky top-0 z-10 bg-slate-50/95 backdrop-blur border-b border-slate-200/90 text-xs"></thead>
               <tbody id="tableBody" class="divide-y divide-slate-100 bg-white"></tbody>
             </table>
+          </div>
+
+          <!-- Pagination Bar Kas Keuangan (20 transaksi/halaman) -->
+          <div id="kasPaginationBar" class="hidden px-4 py-3 border-t border-slate-100 bg-slate-50/80 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs">
+            <div id="kasPaginationInfo" class="text-slate-600 font-semibold">Menampilkan 0–0 dari 0 transaksi</div>
+            <div class="flex items-center gap-1.5 flex-wrap justify-center">
+              <button type="button" id="kasPrevPageBtn" onclick="goToKasPage(kasCurrentPage - 1)" class="px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 text-slate-700 hover:text-indigo-700 font-bold disabled:opacity-40 disabled:cursor-not-allowed transition">
+                &lsaquo; Sebelumnya
+              </button>
+              <div id="kasPageNumbers" class="flex items-center gap-1"></div>
+              <button type="button" id="kasNextPageBtn" onclick="goToKasPage(kasCurrentPage + 1)" class="px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 text-slate-700 hover:text-indigo-700 font-bold disabled:opacity-40 disabled:cursor-not-allowed transition">
+                Berikutnya &rsaquo;
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -1284,6 +1337,28 @@
           </div>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL PERINGATAN AUTO-LOGOUT (IDLE TIMEOUT) -->
+  <div id="idle-warning-modal" class="no-print hidden fixed inset-0 z-[95] bg-slate-950/70 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-2xl border border-amber-200 p-6 animate-fade-in">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-hourglass-end text-lg animate-pulse"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Sesi Hampir Berakhir</h3>
+          <p class="text-[11px] text-amber-700 font-bold">Tidak ada aktivitas terdeteksi</p>
+        </div>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed mb-4">
+        Demi keamanan data keuangan, sistem akan otomatis keluar dalam <strong id="idle-warning-seconds" class="num text-rose-600 text-sm font-extrabold">60</strong> detik.
+      </p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="handleLogout('MANUAL')" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">Keluar Sekarang</button>
+        <button type="button" onclick="staySignedInFromWarning()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs font-bold text-white shadow-sm">Tetap Masuk</button>
+      </div>
     </div>
   </div>
 
@@ -1602,7 +1677,7 @@
       { key: 'rumahTangga', label: 'Rumah Tangga', cls: 'c-rose', hex: '#f43f5e', grad: 'linear-gradient(90deg,#fb7185,#e11d48)' }
     ];
 
-    const DEFAULT_FEES = { admin: 8.25, live: 3.00, ongkir: 7.50, promo: 4.50, pajak: 0.50, fix: 1250 };
+    const DEFAULT_FEES = { admin: 8.25, live: 3.00, ongkir: 9.00, promo: 4.50, pajak: 0.50, fix: 1250 };
     const DEFAULT_USERS = [
       { id_user: 'USR-01', username: 'Artaa', password: '123456', nama_lengkap: 'Administrator Artaa Grosir', role: 'admin', status: 'ACTIVE', tanggal_daftar: '2026-01-01 08:00' },
       { id_user: 'USR-02', username: 'Revan', password: 'Revan13', nama_lengkap: 'Staf Pricing Artaa Grosir', role: 'staf', status: 'ACTIVE', tanggal_daftar: '2026-01-01 08:30' }
@@ -1627,13 +1702,32 @@
 
     const $ = (id) => document.getElementById(id);
 
-    // Safe Storage Wrapper
+    // Safe Storage Wrapper (localStorage & per-tab sessionStorage)
     function storageGet(key) {
       try { return window.localStorage ? window.localStorage.getItem(key) : null; } catch (e) { return null; }
     }
     function storageSet(key, val) {
       try { if (window.localStorage) window.localStorage.setItem(key, val); } catch (e) {}
     }
+    function tabSessionGet(key) {
+      try { return window.sessionStorage ? window.sessionStorage.getItem(key) : null; } catch (e) { return null; }
+    }
+    function tabSessionSet(key, val) {
+      try { if (window.sessionStorage) window.sessionStorage.setItem(key, val); } catch (e) {}
+    }
+    function tabSessionRemove(key) {
+      try { if (window.sessionStorage) window.sessionStorage.removeItem(key); } catch (e) {}
+    }
+
+    // Konfigurasi Sesi Tab & Auto-Logout (Idle Timeout)
+    const TAB_SESSION_KEY = 'artaa_tab_session_v1';
+    const IDLE_PREF_KEY = 'artaa_idle_timeout_minutes';
+    const IDLE_WARNING_MS = 60 * 1000; // Tampilkan peringatan 60 detik sebelum auto-logout
+    let idleTimeoutMinutes = 15;
+    let lastActivityAt = Date.now();
+    let idleCheckInterval = null;
+    let idleListenersAttached = false;
+    let lastActivityThrottleAt = 0;
 
     // =========================================================
     // HYBRID CLOUD API BRIDGE (VERCEL FETCH + GAS NATIVE)
@@ -1841,19 +1935,43 @@
       await triggerManualCloudSync(true);
     }
 
+    function copyTextToClipboard(text, onDone) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(() => {
+          if (onDone) onDone();
+        }).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (onDone) onDone();
+        });
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (onDone) onDone();
+      }
+    }
+
     function copyShareableSetupLink() {
       if (!activeGasApiUrl) {
         notify({ icon: 'warning', title: 'URL API Belum Diatur', text: 'Atur URL Web App terlebih dahulu.' });
         return;
       }
       const shareUrl = `${window.location.origin}${window.location.pathname}?api=${encodeURIComponent(activeGasApiUrl)}`;
-      const ta = document.createElement('textarea');
-      ta.value = shareUrl;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      notify({ icon: 'success', title: 'Link Auto-Setup Disalin!', text: 'Bagikan link ini ke tim agar otomatis terhubung saat dibuka.', timer: 2000, showConfirmButton: false });
+      copyTextToClipboard(shareUrl, () => {
+        notify({ icon: 'success', title: 'Link Auto-Setup Disalin!', text: 'Bagikan link ini ke tim agar otomatis terhubung saat dibuka.', timer: 2000, showConfirmButton: false });
+      });
     }
 
     async function triggerManualCloudSync(showToast) {
@@ -1948,6 +2066,9 @@
     let kasDashboardData = null;
     let currentSheetName = '';
     let isFullTableView = false;
+    const KAS_PAGE_SIZE = 20;
+    let kasCurrentPage = 1;
+    let kasSortOrder = 'ASC'; // 'ASC' (Terlama -> Terbaru) | 'DESC' (Terbaru -> Terlama)
     let formMode = 'expense';
     let selectedExpenseCat = 'belanjaModal';
     let currentExistingProofUrl = '';
@@ -1986,7 +2107,17 @@
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escJs(s) {
+      return esc(
+        String(s == null ? '' : s)
+          .replace(/\\/g, '\\\\')
+          .replace(/'/g, "\\'")
+          .replace(/\r?\n/g, ' ')
+      );
     }
 
     function formatNowLocalDateTime() {
@@ -2090,8 +2221,8 @@
         ws.classList.add('max-w-full');
         if (icon) icon.className = 'fa-solid fa-angles-right text-xs';
         if (btn) btn.title = 'Buka Menu Samping';
-        if (hdr) hdr.className = 'p-3 border-b border-slate-800 flex flex-col items-center gap-2';
-        if (userCard) userCard.className = 'p-2.5 m-2 rounded-2xl bg-slate-900/95 border border-slate-800';
+        if (hdr) hdr.className = 'shrink-0 p-3 border-b border-slate-800 flex flex-col items-center gap-2';
+        if (userCard) userCard.className = 'shrink-0 p-2.5 m-2 rounded-2xl bg-slate-900/95 border border-slate-800';
         if (userRow) userRow.className = 'flex items-center justify-center';
         if (userActions) userActions.className = 'grid grid-cols-1 gap-1.5 mt-2.5 pt-2 border-t border-slate-800/80';
       } else {
@@ -2101,8 +2232,8 @@
         ws.classList.add('max-w-[1320px]');
         if (icon) icon.className = 'fa-solid fa-angles-left text-xs';
         if (btn) btn.title = 'Tutup Menu Samping';
-        if (hdr) hdr.className = 'p-4 border-b border-slate-800 flex items-center justify-between gap-2';
-        if (userCard) userCard.className = 'p-3.5 m-3 rounded-2xl bg-slate-900/95 border border-slate-800';
+        if (hdr) hdr.className = 'shrink-0 p-4 border-b border-slate-800 flex items-center justify-between gap-2';
+        if (userCard) userCard.className = 'shrink-0 p-3.5 m-3 rounded-2xl bg-slate-900/95 border border-slate-800';
         if (userRow) userRow.className = 'flex items-center gap-3';
         if (userActions) userActions.className = 'grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-slate-800/80';
       }
@@ -2122,6 +2253,280 @@
       const next = !isDesktopSidebarCollapsed;
       applyDesktopSidebarState(next);
       storageSet('artaa_sidebar_collapsed', next ? '1' : '0');
+    }
+
+    // =========================================================
+    // MANAJEMEN SESI PER-TAB (REFRESH AMAN) & AUTO-LOGOUT IDLE
+    // =========================================================
+    function getIdleTimeoutMs() {
+      const mins = Number(idleTimeoutMinutes) || 15;
+      return Math.max(1, mins) * 60 * 1000;
+    }
+
+    function loadIdleTimeoutPreference() {
+      const saved = parseInt(storageGet(IDLE_PREF_KEY), 10);
+      if ([5, 10, 15, 30, 60].includes(saved)) {
+        idleTimeoutMinutes = saved;
+      } else {
+        idleTimeoutMinutes = 15;
+      }
+      const sel = $('setting-idle-minutes');
+      if (sel) sel.value = String(idleTimeoutMinutes);
+    }
+
+    function handleIdleTimeoutChange(val) {
+      const mins = parseInt(val, 10);
+      if (![5, 10, 15, 30, 60].includes(mins)) return;
+      idleTimeoutMinutes = mins;
+      storageSet(IDLE_PREF_KEY, String(mins));
+      recordUserActivity(true);
+      notify({
+        icon: 'success',
+        title: 'Timer Auto-Logout Diperbarui',
+        text: `Sistem akan otomatis keluar jika tidak ada aktivitas selama ${mins} menit.`,
+        timer: 1500,
+        showConfirmButton: false
+      });
+    }
+
+    function saveTabSession() {
+      if (!currentUser) return;
+      const safeUser = {
+        id_user: currentUser.id_user,
+        username: currentUser.username,
+        password: '******',
+        nama_lengkap: currentUser.nama_lengkap,
+        role: currentUser.role,
+        status: currentUser.status,
+        tanggal_daftar: currentUser.tanggal_daftar || ''
+      };
+      const payload = {
+        user: safeUser,
+        activeTabId: activeTabId || 'tab-dashboard',
+        kasAdminUnlocked: Boolean(kasAdminUnlocked),
+        currentSheetName: currentSheetName || '',
+        kasCurrentPage: kasCurrentPage || 1,
+        isFullTableView: Boolean(isFullTableView),
+        kasSortOrder: kasSortOrder || 'ASC',
+        lastActivityAt: lastActivityAt || Date.now()
+      };
+      tabSessionSet(TAB_SESSION_KEY, JSON.stringify(payload));
+    }
+
+    function clearTabSession() {
+      tabSessionRemove(TAB_SESSION_KEY);
+    }
+
+    function formatCountdownMMSS(ms) {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000));
+      const mm = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const ss = String(totalSec % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    function updateIdleCountdownDisplay(remainingMs) {
+      const txt = formatCountdownMMSS(remainingMs);
+      const isWarn = remainingMs <= IDLE_WARNING_MS;
+      const deskEl = $('idle-countdown-desk');
+      const mobEl = $('idle-countdown-mob');
+      if (deskEl) {
+        deskEl.textContent = txt;
+        deskEl.className = `num font-mono ${isWarn ? 'text-rose-400 animate-pulse' : 'text-emerald-300'}`;
+      }
+      if (mobEl) {
+        mobEl.textContent = txt;
+        mobEl.className = `num px-2 py-1 rounded-lg font-mono font-bold text-[10px] ${isWarn ? 'bg-rose-600 text-white animate-pulse' : 'bg-slate-800 text-emerald-300'}`;
+      }
+    }
+
+    function hideIdleWarningModal() {
+      const m = $('idle-warning-modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function staySignedInFromWarning() {
+      hideIdleWarningModal();
+      recordUserActivity(true);
+    }
+
+    function recordUserActivity(force) {
+      if (!currentUser) return;
+      const now = Date.now();
+      if (!force && (now - lastActivityThrottleAt) < 1000) return;
+      lastActivityThrottleAt = now;
+      lastActivityAt = now;
+      hideIdleWarningModal();
+      saveTabSession();
+      updateIdleCountdownDisplay(getIdleTimeoutMs());
+    }
+
+    function checkIdleTimeoutTick() {
+      if (!currentUser) return;
+      const elapsed = Date.now() - lastActivityAt;
+      const remaining = getIdleTimeoutMs() - elapsed;
+
+      if (remaining <= 0) {
+        handleLogout('IDLE_TIMEOUT');
+        return;
+      }
+
+      updateIdleCountdownDisplay(remaining);
+
+      const warnModal = $('idle-warning-modal');
+      if (remaining <= IDLE_WARNING_MS) {
+        const secEl = $('idle-warning-seconds');
+        if (secEl) secEl.textContent = String(Math.ceil(remaining / 1000));
+        if (warnModal && warnModal.classList.contains('hidden')) {
+          warnModal.classList.remove('hidden');
+        }
+      } else if (warnModal && !warnModal.classList.contains('hidden')) {
+        warnModal.classList.add('hidden');
+      }
+    }
+
+    function attachIdleActivityListeners() {
+      if (idleListenersAttached) return;
+      idleListenersAttached = true;
+
+      const onUserEvent = () => {
+        if (!currentUser) return;
+        const warnModal = $('idle-warning-modal');
+        // Jika modal peringatan sedang tampil, klik/ketik langsung reset sesi juga
+        if (warnModal && !warnModal.classList.contains('hidden')) return;
+        recordUserActivity(false);
+      };
+
+      ['mousemove', 'mousedown', 'keydown', 'input', 'change', 'scroll', 'touchstart', 'click'].forEach((evt) => {
+        window.addEventListener(evt, onUserEvent, { passive: true });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && currentUser) {
+          checkIdleTimeoutTick();
+        }
+      });
+    }
+
+    function startIdleLogoutTimer(initialActivityTs) {
+      stopIdleLogoutTimer();
+      lastActivityAt = initialActivityTs || Date.now();
+      attachIdleActivityListeners();
+      checkIdleTimeoutTick();
+      idleCheckInterval = setInterval(checkIdleTimeoutTick, 1000);
+    }
+
+    function stopIdleLogoutTimer() {
+      if (idleCheckInterval) {
+        clearInterval(idleCheckInterval);
+        idleCheckInterval = null;
+      }
+      hideIdleWarningModal();
+    }
+
+    function closeAllOpenModals() {
+      [
+        'idle-warning-modal', 'api-config-modal', 'confirm-modal',
+        'kas-admin-gate-modal', 'user-modal', 'txModal',
+        'monthModal', 'manageMonthModal', 'printModal', 'proofPreviewModal'
+      ].forEach((id) => {
+        const el = $(id);
+        if (el) el.classList.add('hidden');
+      });
+      releaseViewerBlob();
+      pendingConfirmAction = null;
+    }
+
+    function enterAuthenticatedWorkspace(userObj, opts) {
+      const options = opts || {};
+      currentUser = userObj;
+      kasAdminUnlocked = Boolean(options.kasAdminUnlocked);
+      if (options.currentSheetName) currentSheetName = options.currentSheetName;
+      if (options.kasCurrentPage) kasCurrentPage = Math.max(1, Number(options.kasCurrentPage) || 1);
+      if (typeof options.isFullTableView === 'boolean') {
+        isFullTableView = options.isFullTableView;
+        const toggleBtn = $('toggleViewBtn');
+        if (toggleBtn) toggleBtn.textContent = isFullTableView ? 'Tampilan Ringkas' : 'Tabel Lengkap';
+      }
+      if (options.kasSortOrder === 'ASC' || options.kasSortOrder === 'DESC') {
+        kasSortOrder = options.kasSortOrder;
+        const sortSel = $('kasDateSortOrder');
+        if (sortSel) sortSel.value = kasSortOrder;
+      }
+
+      updateKasLockBadgeUI();
+      $('login-screen').classList.add('hidden');
+      $('app-shell').classList.remove('hidden');
+      updateUserProfileHeader();
+      updatePendingBadgesUI();
+      renderDashboardHome();
+      $('badge-catalog-count').textContent = appState.catalog.length;
+
+      const targetTab = options.targetTab || 'tab-dashboard';
+      switchTab(targetTab);
+      if (targetTab === 'tab-kas' && kasAdminUnlocked) {
+        loadKasData(currentSheetName || '', true);
+      }
+
+      startAutoSyncEngine();
+      startIdleLogoutTimer(options.lastActivityAt || Date.now());
+      saveTabSession();
+
+      if (options.showToast) {
+        notify({ icon: 'success', title: 'Selamat Datang!', text: `Masuk sebagai ${userObj.nama_lengkap}`, timer: 1200, showConfirmButton: false });
+      }
+    }
+
+    function restoreTabSessionIfValid() {
+      const raw = tabSessionGet(TAB_SESSION_KEY);
+      if (!raw) return false;
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.user || !parsed.user.username) {
+          clearTabSession();
+          return false;
+        }
+        const savedActivity = Number(parsed.lastActivityAt) || 0;
+        if ((Date.now() - savedActivity) >= getIdleTimeoutMs()) {
+          clearTabSession();
+          notify({
+            icon: 'info',
+            title: 'Sesi Telah Berakhir',
+            text: `Tidak ada aktivitas selama ${idleTimeoutMinutes} menit. Silakan masuk kembali.`
+          });
+          return false;
+        }
+
+        // Cek jika status user di cache terbaru tidak lagi ACTIVE
+        const latestUser = appState.users.find(
+          (u) => u.id_user === parsed.user.id_user || u.username.toLowerCase() === parsed.user.username.toLowerCase()
+        );
+        const restoredUser = latestUser
+          ? Object.assign({}, latestUser, { password: '******' })
+          : parsed.user;
+        if ((restoredUser.status || 'ACTIVE').toUpperCase() !== 'ACTIVE') {
+          clearTabSession();
+          return false;
+        }
+
+        const safeTab = parsed.activeTabId === 'tab-kas' && !parsed.kasAdminUnlocked
+          ? 'tab-dashboard'
+          : (parsed.activeTabId || 'tab-dashboard');
+
+        enterAuthenticatedWorkspace(restoredUser, {
+          targetTab: safeTab,
+          kasAdminUnlocked: Boolean(parsed.kasAdminUnlocked),
+          currentSheetName: parsed.currentSheetName || '',
+          kasCurrentPage: parsed.kasCurrentPage || 1,
+          isFullTableView: Boolean(parsed.isFullTableView),
+          kasSortOrder: parsed.kasSortOrder || 'ASC',
+          lastActivityAt: Date.now(), // Refresh dianggap aktivitas baru di tab yang sama
+          showToast: false
+        });
+        return true;
+      } catch (e) {
+        clearTabSession();
+        return false;
+      }
     }
 
     // =========================================================
@@ -2155,20 +2560,12 @@
       const btn = $('btn-login');
 
       const enterWorkspace = (userObj, showToast) => {
-        currentUser = userObj;
-        kasAdminUnlocked = false;
-        updateKasLockBadgeUI();
-        $('login-screen').classList.add('hidden');
-        $('app-shell').classList.remove('hidden');
-        updateUserProfileHeader();
-        updatePendingBadgesUI();
-        renderDashboardHome();
-        $('badge-catalog-count').textContent = appState.catalog.length;
-        switchTab('tab-dashboard');
-        startAutoSyncEngine();
-        if (showToast) {
-          notify({ icon: 'success', title: 'Selamat Datang!', text: `Masuk sebagai ${userObj.nama_lengkap}`, timer: 1200, showConfirmButton: false });
-        }
+        enterAuthenticatedWorkspace(userObj, {
+          targetTab: 'tab-dashboard',
+          kasAdminUnlocked: false,
+          lastActivityAt: Date.now(),
+          showToast: showToast
+        });
       };
 
       const resetBtn = () => {
@@ -2177,7 +2574,7 @@
       };
 
       const cachedMatch = appState.users.find(
-        (u) => u.username.toLowerCase() === username.toLowerCase() && u.password === password
+        (u) => u.username.toLowerCase() === username.toLowerCase() && u.password && u.password !== '******' && u.password === password
       );
 
       if (cachedMatch) {
@@ -2193,6 +2590,7 @@
               if (res && res.success) {
                 currentUser = res.user;
                 updateUserProfileHeader();
+                saveTabSession();
                 if (res.appData) applyCombinedAppData(res.appData, writeSnap);
               }
             })
@@ -2275,13 +2673,23 @@
       }
     }
 
-    function handleLogout() {
+    function handleLogout(reason) {
+      stopIdleLogoutTimer();
+      closeAllOpenModals();
+      clearTabSession();
       currentUser = null;
       kasAdminUnlocked = false;
       if (autoSyncTimer) clearInterval(autoSyncTimer);
       $('app-shell').classList.add('hidden');
       $('login-screen').classList.remove('hidden');
       $('login-password').value = '';
+      if (reason === 'IDLE_TIMEOUT') {
+        notify({
+          icon: 'info',
+          title: 'Sesi Berakhir Otomatis',
+          text: `Anda keluar otomatis karena tidak ada aktivitas atau perubahan selama ${idleTimeoutMinutes} menit.`
+        });
+      }
     }
 
     function updateUserProfileHeader() {
@@ -2373,7 +2781,8 @@
       if (tabId === 'tab-catalog') renderCatalogTable();
       if (tabId === 'tab-users') renderUsersTable();
       if (tabId === 'tab-settings') updateSyncStatusUI(isCloudConnected ? 'SYNCED' : (hasBackendConnection() ? 'SYNCING' : 'UNCONFIGURED'));
-      if (tabId === 'tab-kas' && !kasDashboardData) loadKasData('');
+      if (tabId === 'tab-kas' && !kasDashboardData) loadKasData(currentSheetName || '');
+      saveTabSession();
     }
 
     // =========================================================
@@ -2408,7 +2817,8 @@
         updateKasLockBadgeUI();
         closeKasAdminGate();
         switchTab('tab-kas');
-        if (!kasDashboardData) loadKasData('');
+        saveTabSession();
+        if (!kasDashboardData) loadKasData(currentSheetName || '');
         notify({ icon: 'success', title: 'Akses Kas Dibuka', text: `Terverifikasi sebagai ${adminName}`, timer: 1200, showConfirmButton: false });
       };
 
@@ -2418,7 +2828,7 @@
       };
 
       const localAdmin = appState.users.find(
-        (x) => x.username.toLowerCase() === u.toLowerCase() && x.password === p
+        (x) => x.username.toLowerCase() === u.toLowerCase() && x.password && x.password !== '******' && x.password === p
       );
 
       if (localAdmin) {
@@ -2464,6 +2874,7 @@
       kasAdminUnlocked = false;
       updateKasLockBadgeUI();
       switchTab('tab-dashboard');
+      saveTabSession();
       notify({ icon: 'info', title: 'Kas Dikunci Kembali', text: 'Akses Kas Keuangan telah dikunci.', timer: 1300, showConfirmButton: false });
     }
 
@@ -2541,7 +2952,7 @@
           const labaLabel = (laba >= 0 ? '+' : '') + fmtIDR(laba, true);
 
           return `
-            <div onclick="openSkuInCalculator('${esc(item.id_produk)}')" class="cursor-pointer p-3.5 sm:p-4 rounded-2xl border ${theme.cardBg} transition-all duration-200 group">
+            <div onclick="openSkuInCalculator('${escJs(item.id_produk)}')" class="cursor-pointer p-3.5 sm:p-4 rounded-2xl border ${theme.cardBg} transition-all duration-200 group">
               <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0 flex-1">
                   <div class="w-8 h-8 rounded-xl ${theme.rankBg} flex items-center justify-center font-extrabold text-xs shrink-0 group-hover:scale-105 transition-transform">
@@ -2746,16 +3157,16 @@
                       <span class="num font-extrabold text-emerald-600">+${fmtIDR(rec.priceDelta, true)}</span>
                     </div>
                     <div class="grid grid-cols-2 gap-2 pt-0.5">
-                      <button type="button" onclick="applyInstantPriceToSku('${esc(sku.id_produk)}', ${rec.suggestedPrice})" class="py-2 px-3 rounded-xl bg-[#2563eb] hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
+                      <button type="button" onclick="applyInstantPriceToSku('${escJs(sku.id_produk)}', ${rec.suggestedPrice})" class="py-2 px-3 rounded-xl bg-[#2563eb] hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
                         <span>⚡</span><span>Terapkan Harga Ini</span>
                       </button>
-                      <button type="button" onclick="openSkuInCalculator('${esc(sku.id_produk)}')" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs border border-slate-200 transition flex items-center justify-center">
+                      <button type="button" onclick="openSkuInCalculator('${escJs(sku.id_produk)}')" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs border border-slate-200 transition flex items-center justify-center">
                         Buka di Kalkulator
                       </button>
                     </div>
                   ` : `
                     <div class="pt-2 border-t border-slate-100 flex justify-end">
-                      <button type="button" onclick="openSkuInCalculator('${esc(sku.id_produk)}')" class="py-1.5 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs border border-slate-200 transition">
+                      <button type="button" onclick="openSkuInCalculator('${escJs(sku.id_produk)}')" class="py-1.5 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs border border-slate-200 transition">
                         Buka di Kalkulator
                       </button>
                     </div>
@@ -2819,17 +3230,17 @@
             </div>
 
             <div class="grid grid-cols-2 gap-2.5 pt-0.5">
-              <button type="button" onclick="applyInstantPriceToSku('${esc(targetSku.id_produk)}', ${rec.suggestedPrice})" class="py-2.5 px-3 rounded-xl bg-[#2563eb] hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
+              <button type="button" onclick="applyInstantPriceToSku('${escJs(targetSku.id_produk)}', ${rec.suggestedPrice})" class="py-2.5 px-3 rounded-xl bg-[#2563eb] hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-1.5">
                 <span>⚡</span><span>Terapkan Harga Ini</span>
               </button>
-              <button type="button" onclick="openSkuInCalculator('${esc(targetSku.id_produk)}')" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs border border-slate-200 transition flex items-center justify-center">
+              <button type="button" onclick="openSkuInCalculator('${escJs(targetSku.id_produk)}')" class="py-2.5 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs border border-slate-200 transition flex items-center justify-center">
                 Buka di Kalkulator
               </button>
             </div>
           ` : `
             <div class="pt-3 border-t border-emerald-200/75 flex items-center justify-between gap-2">
               <span class="text-[11px] text-emerald-800 font-semibold">Seluruh SKU katalog sudah berada pada margin aman &ge; 15%.</span>
-              <button type="button" onclick="openSkuInCalculator('${esc(targetSku.id_produk)}')" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs border border-slate-200 transition shrink-0">
+              <button type="button" onclick="openSkuInCalculator('${escJs(targetSku.id_produk)}')" class="py-2 px-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs border border-slate-200 transition shrink-0">
                 Buka di Kalkulator
               </button>
             </div>
@@ -3166,13 +3577,9 @@
 
     function copySummaryToClipboard() {
       const text = `*KALKULASI LABA ARTAA GROSIR*\nProduk: ${$('summary-product-title').textContent}\nHarga Jual: ${$('summary-harga-jual').textContent}\nTotal Potongan: ${$('summary-total-potongan').textContent}\nDana Cair: ${$('summary-dana-cair').textContent}\nModal: ${$('summary-total-modal').textContent}\n*Laba Bersih: ${$('summary-laba-bersih').textContent} (${$('summary-margin-jual').textContent})*`;
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      notify({ icon: 'success', title: 'Rincian Disalin!', timer: 1100, showConfirmButton: false });
+      copyTextToClipboard(text, () => {
+        notify({ icon: 'success', title: 'Rincian Disalin!', timer: 1100, showConfirmButton: false });
+      });
     }
 
     function saveCurrentCalculationToCatalog() {
@@ -3345,8 +3752,8 @@
             <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${mCls}">${fmtPct(m)}</span></td>
             <td class="py-3.5 px-4 text-center">
               <div class="inline-flex items-center gap-1.5">
-                <button onclick="loadProductToCalculator('${esc(p.id_produk)}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1e3a8a] font-bold text-[11px] transition">Edit</button>
-                <button onclick="deleteProductFromCatalog('${esc(p.id_produk)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] transition">Hapus</button>
+                <button onclick="loadProductToCalculator('${escJs(p.id_produk)}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1e3a8a] font-bold text-[11px] transition">Edit</button>
+                <button onclick="deleteProductFromCatalog('${escJs(p.id_produk)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-[11px] transition">Hapus</button>
               </div>
             </td>
           </tr>`;
@@ -3363,10 +3770,12 @@
         rows.push([p.id_produk, p.nama_barang, p.harga_modal, p.biaya_tambahan, p.harga_jual, p.total_potongan, p.dana_cair, p.laba_bersih, p.margin_persen]);
       });
       const csv = '\uFEFF' + rows.map((r) => r.map((v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const blobUrl = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.href = blobUrl;
       a.download = 'Katalog_Laba_Artaa_Grosir.csv';
       a.click();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
     }
 
     function loadProductToCalculator(idProduk) {
@@ -3542,9 +3951,9 @@
             <td class="py-3.5 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isPending ? 'bg-amber-200 text-amber-900' : 'bg-emerald-100 text-emerald-800'}">${isPending ? 'PENDING' : 'ACTIVE'}</span></td>
             <td class="py-3.5 px-4 text-center">
               <div class="inline-flex items-center gap-1.5">
-                ${isPending ? `<button onclick="approveUserAccount('${esc(u.id_user)}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-[11px]">Setujui</button>` : ''}
-                <button onclick="openUserModal('${esc(u.id_user)}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-[#1e3a8a] font-bold text-[11px]">Edit</button>
-                ${u.id_user !== 'USR-01' ? `<button onclick="deleteUserAccount('${esc(u.id_user)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 font-bold text-[11px]">Hapus</button>` : ''}
+                ${isPending ? `<button onclick="approveUserAccount('${escJs(u.id_user)}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-[11px]">Setujui</button>` : ''}
+                <button onclick="openUserModal('${escJs(u.id_user)}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-[#1e3a8a] font-bold text-[11px]">Edit</button>
+                ${u.id_user !== 'USR-01' ? `<button onclick="deleteUserAccount('${escJs(u.id_user)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 font-bold text-[11px]">Hapus</button>` : ''}
               </div>
             </td>
           </tr>`;
@@ -3562,7 +3971,8 @@
         $('form-user-nama').value = u.nama_lengkap;
         $('form-user-username').value = u.username;
         $('form-user-password').value = u.password === '******' ? '' : u.password;
-        $('form-user-password').placeholder = u.password === '******' ? 'Isi untuk mengubah password' : '';
+        $('form-user-password').required = false;
+        $('form-user-password').placeholder = 'Kosongkan jika tidak ingin mengubah password';
         $('form-user-role').value = u.role || 'staf';
         $('form-user-status').value = u.status || 'ACTIVE';
       } else {
@@ -3571,7 +3981,8 @@
         $('form-user-nama').value = '';
         $('form-user-username').value = '';
         $('form-user-password').value = '';
-        $('form-user-password').placeholder = '';
+        $('form-user-password').required = true;
+        $('form-user-password').placeholder = 'Buat password akun';
         $('form-user-role').value = 'staf';
         $('form-user-status').value = 'ACTIVE';
       }
@@ -3698,7 +4109,10 @@
     let kasSearchTimer = null;
     function debouncedRenderKasTable() {
       clearTimeout(kasSearchTimer);
-      kasSearchTimer = setTimeout(renderTable, 120);
+      kasSearchTimer = setTimeout(() => {
+        kasCurrentPage = 1;
+        renderTable();
+      }, 120);
     }
 
     function setLoading(show, text) {
@@ -3711,16 +4125,45 @@
       $('bgUploadPill').classList.toggle('hidden', !show);
     }
 
+    const BULAN_ALIAS_MAP = {
+      jan: 0, januari: 0, january: 0,
+      feb: 1, februari: 1, february: 1,
+      mar: 2, maret: 2, march: 2,
+      apr: 3, april: 3,
+      mei: 4, may: 4,
+      jun: 5, juni: 5, june: 5,
+      jul: 6, juli: 6, july: 6,
+      agu: 7, agt: 7, agustus: 7, aug: 7, august: 7,
+      sep: 8, sept: 8, september: 8,
+      okt: 9, oktober: 9, oct: 9, october: 9,
+      nov: 10, november: 10,
+      des: 11, desember: 11, dec: 11, december: 11
+    };
+
     function parseDateToISO(str) {
       if (!str) return '';
       const s = String(str).trim();
-      const m = s.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
+
+      // Format ISO: YYYY-MM-DD
+      const mISO = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (mISO) {
+        return `${mISO[1]}-${mISO[2].padStart(2, '0')}-${mISO[3].padStart(2, '0')}`;
+      }
+
+      // Format teks Indonesia/Inggris: "Senin, 05 Desember 2026" atau "5 Des 2026"
+      const m = s.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{2,4})/);
       if (m) {
         const d = m[1].padStart(2, '0');
-        const idx = BULAN_ID.findIndex((b) => b.toLowerCase() === m[2].toLowerCase());
-        if (idx !== -1) return `${m[3]}-${String(idx + 1).padStart(2, '0')}-${d}`;
+        const key = m[2].toLowerCase();
+        const idx = Object.prototype.hasOwnProperty.call(BULAN_ALIAS_MAP, key) ? BULAN_ALIAS_MAP[key] : -1;
+        if (idx !== -1) {
+          const yr = m[3].length === 2 ? '20' + m[3] : m[3];
+          return `${yr}-${String(idx + 1).padStart(2, '0')}-${d}`;
+        }
       }
-      const mShort = s.match(/(\d{1,2})\.(\d{1,2})\.(\d{2,4})/);
+
+      // Format numerik titik/garis miring/strip: "05.12.26", "05/12/2026", "05-12-2026"
+      const mShort = s.match(/(\d{1,2})[\.\/-](\d{1,2})[\.\/-](\d{2,4})/);
       if (mShort) {
         const d = mShort[1].padStart(2, '0');
         const mo = mShort[2].padStart(2, '0');
@@ -3728,6 +4171,70 @@
         return `${yr}-${mo}-${d}`;
       }
       return '';
+    }
+
+    function isOpeningBalanceTx(t) {
+      return Boolean(t && /sisa\s*saldo|saldo\s*awal/i.test(String(t.keterangan || '')));
+    }
+
+    function sortAndRecalcKasTransactions(dataObj) {
+      if (!dataObj || !Array.isArray(dataObj.transactions)) return;
+      const txs = dataObj.transactions;
+      if (txs.length === 0) return;
+
+      // Tentukan saldo pembuka awal (prioritas dari backend openingBalance / D3)
+      let openingBase = 0;
+      if (dataObj.openingBalance !== undefined && dataObj.openingBalance !== null && !isNaN(Number(dataObj.openingBalance))) {
+        openingBase = Number(dataObj.openingBalance) || 0;
+      } else {
+        const firstByRow = [...txs].sort((a, b) => (Number(a.rowIndex) || 0) - (Number(b.rowIndex) || 0))[0];
+        if (firstByRow) {
+          openingBase = firstByRow.prevSaldo !== undefined && firstByRow.prevSaldo !== null
+            ? (Number(firstByRow.prevSaldo) || 0)
+            : (isOpeningBalanceTx(firstByRow)
+                ? (Number(firstByRow.saldoKas) || 0)
+                : ((Number(firstByRow.saldoKas) || 0) - (Number(firstByRow.pemasukan) || 0) + (Number(firstByRow.debit) || 0)));
+        }
+      }
+      dataObj.openingBalance = openingBase;
+
+      // Urutkan kronologis (Terlama -> Terbaru) dengan baris Saldo Awal selalu di paling atas
+      txs.sort((a, b) => {
+        const aOpen = isOpeningBalanceTx(a) && (Number(a.rowIndex) || 0) <= 3;
+        const bOpen = isOpeningBalanceTx(b) && (Number(b.rowIndex) || 0) <= 3;
+        if (aOpen && !bOpen) return -1;
+        if (!aOpen && bOpen) return 1;
+
+        const isoA = parseDateToISO(a.tanggal) || '9999-99-99';
+        const isoB = parseDateToISO(b.tanggal) || '9999-99-99';
+        if (isoA !== isoB) return isoA.localeCompare(isoB);
+
+        return (Number(a.rowIndex) || 0) - (Number(b.rowIndex) || 0);
+      });
+
+      // Hitung ulang saldo berjalan (prevSaldo & saldoKas) mengikuti urutan tanggal kronologis
+      let running = openingBase;
+      txs.forEach((t, idx) => {
+        const pIn = Number(t.pemasukan) || 0;
+        const bMod = Number(t.belanjaModal) || 0;
+        const bOng = Number(t.ongkir) || 0;
+        const bTok = Number(t.pengeluaranToko) || 0;
+        const bRum = Number(t.rumahTangga) || 0;
+        const debit = bMod + bOng + bTok + bRum;
+
+        t.no = idx + 1;
+        t.prevSaldo = running;
+        t.debit = debit;
+        running = running + pIn - debit;
+        t.saldoKas = running;
+      });
+    }
+
+    function changeKasSortOrder(order) {
+      kasSortOrder = order === 'DESC' ? 'DESC' : 'ASC';
+      kasCurrentPage = 1;
+      saveTabSession();
+      renderTable();
     }
 
     function formatKasDateShort(str) {
@@ -3797,6 +4304,9 @@
 
     function normalizeKasDashboardData(data) {
       if (!data) return;
+      if (Array.isArray(data.transactions)) {
+        sortAndRecalcKasTransactions(data);
+      }
       const rawSummary = data.summary || {};
       const txs = Array.isArray(data.transactions) ? data.transactions : [];
 
@@ -3921,39 +4431,44 @@
         if (netLbl) netLbl.textContent = 'Selisih pemasukan & pengeluaran';
       }
 
+      const sortSel = $('kasDateSortOrder');
+      if (sortSel) sortSel.value = kasSortOrder;
+
       updateKasLockBadgeUI();
+      saveTabSession();
       renderAnalytics();
       renderTable();
     }
 
-    function switchMonth(name) { if (name) loadKasData(name); }
+    function switchMonth(name) {
+      if (name) {
+        kasCurrentPage = 1;
+        currentSheetName = name;
+        saveTabSession();
+        loadKasData(name);
+      }
+    }
 
     function recalculateKasLocalState(dataObj) {
       if (!dataObj) return;
-      let running = 0;
+      sortAndRecalcKasTransactions(dataObj);
+      const txs = dataObj.transactions || [];
       let totMasuk = 0;
       let masukCount = 0;
       let totKeluar = 0;
 
-      (dataObj.transactions || []).forEach((t, idx) => {
-        const isOpening = idx === 0 && /sisa\s*saldo/i.test(String(t.keterangan || ''));
+      txs.forEach((t, idx) => {
+        const isOpening = idx === 0 && isOpeningBalanceTx(t);
         const pIn = Number(t.pemasukan) || 0;
-        const bMod = Number(t.belanjaModal) || 0;
-        const bOng = Number(t.ongkir) || 0;
-        const bTok = Number(t.pengeluaranToko) || 0;
-        const bRum = Number(t.rumahTangga) || 0;
-        const debit = bMod + bOng + bTok + bRum;
-
-        t.debit = debit;
-        running = running + pIn - debit;
-        t.saldoKas = running;
+        const debit = Number(t.debit) || 0;
         totMasuk += pIn;
         if (pIn > 0 && !isOpening) masukCount++;
         totKeluar += debit;
       });
 
+      const lastSaldo = txs.length > 0 ? (Number(txs[txs.length - 1].saldoKas) || 0) : (Number(dataObj.openingBalance) || 0);
       dataObj.summary = {
-        saldoKas: running,
+        saldoKas: lastSaldo,
         totalPemasukan: totMasuk,
         pemasukanCount: masukCount,
         totalPengeluaran: totKeluar,
@@ -4020,16 +4535,17 @@
     function setQuickCategory(cat) {
       const sel = $('categoryFilter');
       sel.value = (sel.value === cat && cat !== 'all') ? 'all' : cat;
+      kasCurrentPage = 1;
       renderAnalytics();
       renderTable();
     }
 
-    function getFilteredTransactions() {
+    function getFilteredTransactions(forceChronological) {
       if (!kasDashboardData) return [];
       const kw = ($('searchInput').value || '').toLowerCase().trim();
       const cat = $('categoryFilter').value;
       const dISO = $('dateFilter').value;
-      return (kasDashboardData.transactions || []).filter((t) => {
+      const list = (kasDashboardData.transactions || []).filter((t) => {
         if (kw && !String(t.keterangan || '').toLowerCase().includes(kw)) return false;
         if (dISO && parseDateToISO(t.tanggal) !== dISO) return false;
         if (cat === 'pemasukan' && t.pemasukan <= 0) return false;
@@ -4040,11 +4556,15 @@
         if (cat === 'withProof' && !t.buktiUrl) return false;
         return true;
       });
+      if (!forceChronological && kasSortOrder === 'DESC') {
+        return [...list].reverse();
+      }
+      return list;
     }
 
     function buildProofActionCells(t, closed) {
       const proofCell = t.buktiUrl
-        ? `<button type="button" class="px-3 py-1 rounded-lg bg-emerald-50/90 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-bold text-[11px] transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs" onclick="openProofPreview('${esc(t.buktiUrl)}','${esc(t.keterangan)}')"><span>📄</span><span>Lihat</span></button>`
+        ? `<button type="button" class="px-3 py-1 rounded-lg bg-emerald-50/90 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-bold text-[11px] transition inline-flex items-center justify-center gap-1.5 whitespace-nowrap shadow-2xs" onclick="openProofPreview('${escJs(t.buktiUrl)}','${escJs(t.keterangan)}')"><span>📄</span><span>Lihat</span></button>`
         : (closed
             ? '<span class="text-slate-300">-</span>'
             : `<button type="button" class="px-3 py-1 rounded-lg bg-slate-50/80 hover:bg-indigo-50 border border-dashed border-slate-300 hover:border-indigo-300 text-slate-600 hover:text-indigo-700 font-bold text-[11px] transition inline-flex items-center justify-center gap-1 whitespace-nowrap" onclick="openUploadProofForRow(${t.rowIndex})">+ Bukti</button>`);
@@ -4053,10 +4573,58 @@
         ? '<span class="text-slate-400">🔒</span>'
         : `<div class="inline-flex items-center justify-center gap-1.5 whitespace-nowrap">
             <button type="button" class="px-3 py-1 rounded-lg bg-indigo-50/90 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-700 font-bold text-[11px] transition" onclick="openEditModal(${t.rowIndex})">Edit</button>
-            <button type="button" class="px-3 py-1 rounded-lg bg-rose-50/90 hover:bg-rose-100 border border-rose-200/80 text-rose-700 font-bold text-[11px] transition" onclick="confirmDeleteKas(${t.rowIndex},'${esc(t.keterangan)}')">Hapus</button>
+            <button type="button" class="px-3 py-1 rounded-lg bg-rose-50/90 hover:bg-rose-100 border border-rose-200/80 text-rose-700 font-bold text-[11px] transition" onclick="confirmDeleteKas(${t.rowIndex},'${escJs(t.keterangan)}')">Hapus</button>
           </div>`;
 
       return { proofCell, actCell };
+    }
+
+    function goToKasPage(page) {
+      kasCurrentPage = Math.max(1, Number(page) || 1);
+      saveTabSession();
+      renderTable();
+      const wrap = $('kasTableScrollWrap');
+      if (wrap) wrap.scrollTop = 0;
+    }
+
+    function renderKasPagination(totalItems, totalPages, startIdx, endIdx) {
+      const bar = $('kasPaginationBar');
+      if (!bar) return;
+
+      if (totalItems === 0) {
+        bar.classList.add('hidden');
+        return;
+      }
+
+      bar.classList.remove('hidden');
+      $('kasPaginationInfo').textContent = `Menampilkan ${startIdx + 1}–${endIdx} dari ${totalItems} transaksi (Hal ${kasCurrentPage}/${totalPages})`;
+      $('kasPrevPageBtn').disabled = kasCurrentPage <= 1;
+      $('kasNextPageBtn').disabled = kasCurrentPage >= totalPages;
+
+      const pages = [];
+      if (totalPages <= 7) {
+        for (let i = 1; i <= totalPages; i++) pages.push(i);
+      } else {
+        pages.push(1);
+        if (kasCurrentPage > 3) pages.push('...');
+        const startP = Math.max(2, kasCurrentPage - 1);
+        const endP = Math.min(totalPages - 1, kasCurrentPage + 1);
+        for (let i = startP; i <= endP; i++) pages.push(i);
+        if (kasCurrentPage < totalPages - 2) pages.push('...');
+        pages.push(totalPages);
+      }
+
+      $('kasPageNumbers').innerHTML = pages.map((p) => {
+        if (p === '...') {
+          return '<span class="px-1.5 text-slate-400 font-bold">...</span>';
+        }
+        const active = p === kasCurrentPage;
+        return `<button type="button" onclick="goToKasPage(${p})" class="min-w-[30px] h-[30px] px-2 rounded-lg font-extrabold transition ${
+          active
+            ? 'bg-indigo-600 text-white shadow-xs'
+            : 'bg-white hover:bg-indigo-50 border border-slate-200 text-slate-700 hover:text-indigo-700'
+        }">${p}</button>`;
+      }).join('');
     }
 
     function renderTable() {
@@ -4071,11 +4639,13 @@
       const allTxs = kasDashboardData.transactions || [];
       const rowMetaByRef = new Map();
       allTxs.forEach((tx, i) => {
-        const isOpen = i === 0 && /sisa\s*saldo/i.test(String(tx.keterangan || ''));
-        const prevSaldo = isOpen
-          ? (Number(tx.saldoKas) || 0)
-          : ((Number(tx.saldoKas) || 0) - (Number(tx.pemasukan) || 0) + (Number(tx.debit) || 0));
-        rowMetaByRef.set(tx, { no: i + 1, isOpen, prevSaldo });
+        const isOpen = i === 0 && isOpeningBalanceTx(tx);
+        const prevSaldo = tx.prevSaldo !== undefined && tx.prevSaldo !== null
+          ? (Number(tx.prevSaldo) || 0)
+          : (isOpen
+              ? (Number(tx.saldoKas) || 0)
+              : ((Number(tx.saldoKas) || 0) - (Number(tx.pemasukan) || 0) + (Number(tx.debit) || 0)));
+        rowMetaByRef.set(tx, { isOpen, prevSaldo });
       });
 
       const filtered = getFilteredTransactions();
@@ -4094,6 +4664,15 @@
         banner.classList.add('hidden');
       }
 
+      const totalFiltered = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalFiltered / KAS_PAGE_SIZE));
+      if (kasCurrentPage > totalPages) kasCurrentPage = totalPages;
+      if (kasCurrentPage < 1) kasCurrentPage = 1;
+
+      const startIdx = (kasCurrentPage - 1) * KAS_PAGE_SIZE;
+      const endIdx = Math.min(startIdx + KAS_PAGE_SIZE, totalFiltered);
+      const pageItems = filtered.slice(startIdx, endIdx);
+
       const thead = $('tableHead'), tbody = $('tableBody');
       if (!isFullTableView) {
         thead.innerHTML = `<tr class="bg-slate-50/95 text-slate-600 font-extrabold text-[11px]">
@@ -4107,13 +4686,15 @@
           <th class="py-3.5 px-3 text-center">Aksi</th>
         </tr>`;
 
-        if (!filtered.length) {
+        if (!pageItems.length) {
           tbody.innerHTML = '<tr><td colspan="8" class="py-10 text-center text-slate-400">Tidak ada transaksi ditemukan.</td></tr>';
+          renderKasPagination(0, 1, 0, 0);
           return;
         }
 
-        tbody.innerHTML = filtered.map((t, idx) => {
-          const meta = rowMetaByRef.get(t) || { no: idx + 1, isOpen: false };
+        tbody.innerHTML = pageItems.map((t, idx) => {
+          const displayNo = startIdx + idx + 1;
+          const meta = rowMetaByRef.get(t) || { isOpen: false };
           const badges = [];
           if (t.pemasukan > 0 && !meta.isOpen) badges.push('<span class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200/80 text-emerald-700 font-bold text-[10px]">Pemasukan</span>');
           if (t.belanjaModal > 0) badges.push('<span class="px-2 py-0.5 rounded-md bg-indigo-50 border border-indigo-200/80 text-indigo-700 font-bold text-[10px]">Belanja Modal</span>');
@@ -4126,7 +4707,7 @@
           const { proofCell, actCell } = buildProofActionCells(t, closed);
 
           return `<tr class="${meta.isOpen ? 'bg-slate-50/60' : 'hover:bg-slate-50/80'} transition">
-            <td class="num py-3.5 px-3 text-center font-semibold text-slate-400">${meta.no}</td>
+            <td class="num py-3.5 px-3 text-center font-semibold text-slate-400">${displayNo}</td>
             <td class="py-3.5 px-3 whitespace-nowrap">
               <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100/90 border border-slate-200/70 text-[11px] font-semibold text-slate-600">${esc(formatKasDateShort(t.tanggal))}</span>
             </td>
@@ -4157,13 +4738,15 @@
           <th class="py-3.5 px-3 text-center">Aksi</th>
         </tr>`;
 
-        if (!filtered.length) {
+        if (!pageItems.length) {
           tbody.innerHTML = '<tr><td colspan="12" class="py-10 text-center text-slate-400">Tidak ada transaksi ditemukan.</td></tr>';
+          renderKasPagination(0, 1, 0, 0);
           return;
         }
 
-        tbody.innerHTML = filtered.map((t, idx) => {
-          const meta = rowMetaByRef.get(t) || { no: idx + 1, isOpen: false, prevSaldo: Number(t.saldoKas) || 0 };
+        tbody.innerHTML = pageItems.map((t, idx) => {
+          const displayNo = startIdx + idx + 1;
+          const meta = rowMetaByRef.get(t) || { isOpen: false, prevSaldo: Number(t.saldoKas) || 0 };
           const pemasukanCell = (!meta.isOpen && (Number(t.pemasukan) || 0) > 0) ? fmtIDR(t.pemasukan) : '-';
           const modalCell = (Number(t.belanjaModal) || 0) > 0 ? fmtIDR(t.belanjaModal) : '-';
           const ongkirCell = (Number(t.ongkir) || 0) > 0 ? fmtIDR(t.ongkir) : '-';
@@ -4172,7 +4755,7 @@
           const { proofCell, actCell } = buildProofActionCells(t, closed);
 
           return `<tr class="${meta.isOpen ? 'bg-slate-50/60' : 'hover:bg-slate-50/80'} transition">
-            <td class="num py-3.5 px-2.5 text-center font-semibold text-slate-400">${meta.no}</td>
+            <td class="num py-3.5 px-2.5 text-center font-semibold text-slate-400">${displayNo}</td>
             <td class="py-3.5 px-3 whitespace-nowrap text-slate-500 font-medium">${esc(formatKasDateShort(t.tanggal))}</td>
             <td class="py-3.5 px-3 font-bold text-slate-900 whitespace-nowrap">${esc(t.keterangan)}</td>
             <td class="num py-3.5 px-3 text-right font-semibold text-slate-400 whitespace-nowrap">${fmtIDR(meta.prevSaldo, true)}</td>
@@ -4187,11 +4770,14 @@
           </tr>`;
         }).join('');
       }
+
+      renderKasPagination(totalFiltered, totalPages, startIdx, endIdx);
     }
 
     function toggleTableMode() {
       isFullTableView = !isFullTableView;
       $('toggleViewBtn').textContent = isFullTableView ? 'Tampilan Ringkas' : 'Tabel Lengkap';
+      saveTabSession();
       renderTable();
     }
 
@@ -4199,6 +4785,7 @@
       $('searchInput').value = '';
       $('categoryFilter').value = 'all';
       $('dateFilter').value = '';
+      kasCurrentPage = 1;
       renderAnalytics();
       renderTable();
     }
@@ -4545,6 +5132,7 @@
       const proofFileCopy = selectedProofPayload ? Object.assign({}, selectedProofPayload) : null;
       const sheetSnapshot = currentSheetName;
 
+      let addedTxRef = null;
       if (rowIndex) {
         const idx = kasDashboardData.transactions.findIndex((x) => x.rowIndex === Number(rowIndex));
         if (idx >= 0) {
@@ -4552,11 +5140,17 @@
         }
       } else {
         const nextRow = kasDashboardData.transactions.length > 0
-          ? Math.max(...kasDashboardData.transactions.map((x) => x.rowIndex || 1)) + 1
-          : 2;
-        kasDashboardData.transactions.push(Object.assign({ rowIndex: nextRow }, payload));
+          ? Math.max(...kasDashboardData.transactions.map((x) => x.rowIndex || 2)) + 1
+          : 3;
+        addedTxRef = Object.assign({ rowIndex: nextRow }, payload);
+        kasDashboardData.transactions.push(addedTxRef);
       }
       recalculateKasLocalState(kasDashboardData);
+      if (addedTxRef) {
+        const ordered = getFilteredTransactions();
+        const pos = ordered.indexOf(addedTxRef);
+        if (pos >= 0) kasCurrentPage = Math.floor(pos / KAS_PAGE_SIZE) + 1;
+      }
       applyKasDashboard(kasDashboardData);
       closeModal();
 
@@ -4657,7 +5251,7 @@
       const initBal = carry ? (Number($('newInitialBalance').value) || 0) : 0;
       setLoading(true, 'Membuat tab bulan baru...');
       callBackend('createNewMonthSheet', { newSheetName: newName, carryForward: carry, initialBalance: initBal, sourceSheetName: currentSheetName })
-        .then((res) => { setLoading(false); closeMonthModal(); applyKasDashboard(res); notify({ icon: 'success', title: 'Tab Bulan Dibuat!', timer: 1200, showConfirmButton: false }); })
+        .then((res) => { setLoading(false); closeMonthModal(); kasCurrentPage = 1; applyKasDashboard(res); notify({ icon: 'success', title: 'Tab Bulan Dibuat!', timer: 1200, showConfirmButton: false }); })
         .catch((err) => { setLoading(false); notify({ icon: 'error', title: 'Gagal Membuat Tab', text: err.message }); });
     }
 
@@ -4686,7 +5280,7 @@
       const nextName = `${BULAN_ID[+$('closeNextMonthSelect').value]} ${$('closeNextYearInput').value}`;
       setLoading(true, 'Memproses tutup buku...');
       callBackend('closeMonthBook', { sheetName: currentSheetName, createNext, nextSheetName: nextName })
-        .then((res) => { setLoading(false); closeManageMonthModal(); applyKasDashboard(res); notify({ icon: 'success', title: 'Tutup Buku Berhasil!', timer: 1300, showConfirmButton: false }); })
+        .then((res) => { setLoading(false); closeManageMonthModal(); kasCurrentPage = 1; applyKasDashboard(res); notify({ icon: 'success', title: 'Tutup Buku Berhasil!', timer: 1300, showConfirmButton: false }); })
         .catch((err) => { setLoading(false); notify({ icon: 'error', title: 'Gagal Tutup Buku', text: err.message }); });
     }
     function handleReopenBook() {
@@ -4700,7 +5294,7 @@
       if (!hasBackendConnection()) return;
       setLoading(true, 'Menghapus tab bulan...');
       callBackend('deleteMonthSheet', currentSheetName)
-        .then((res) => { setLoading(false); closeManageMonthModal(); applyKasDashboard(res); notify({ icon: 'success', title: 'Tab Bulan Dihapus!', timer: 1200, showConfirmButton: false }); })
+        .then((res) => { setLoading(false); closeManageMonthModal(); kasCurrentPage = 1; applyKasDashboard(res); notify({ icon: 'success', title: 'Tab Bulan Dihapus!', timer: 1200, showConfirmButton: false }); })
         .catch((err) => { setLoading(false); notify({ icon: 'error', title: 'Gagal Menghapus Tab', text: err.message }); });
     }
 
@@ -4708,20 +5302,22 @@
     function exportKasToCSV() {
       if (!kasDashboardData) return;
       const rows = [['Tanggal', 'Keterangan', 'Pemasukan', 'Belanja Modal', 'Ongkir', 'Pengeluaran Toko', 'Rumah Tangga', 'Total Pengeluaran', 'Saldo Kas', 'Link Bukti']];
-      getFilteredTransactions().forEach((t) => {
+      getFilteredTransactions(true).forEach((t) => {
         rows.push([t.tanggal, t.keterangan, t.pemasukan, t.belanjaModal, t.ongkir, t.pengeluaranToko, t.rumahTangga, t.debit, t.saldoKas, t.buktiUrl || '']);
       });
       const csv = '\uFEFF' + rows.map((r) => r.map((v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const blobUrl = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.href = blobUrl;
       a.download = `Kas_Artaa_Grosir_${currentSheetName.replace(/\s+/g, '_')}.csv`;
       a.click();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
     }
 
     function openPrintModal() { if (!kasDashboardData) return; updatePrintPreview(); $('printModal').classList.remove('hidden'); }
     function closePrintModal() { $('printModal').classList.add('hidden'); }
     function buildReportHTML(scope, showSign) {
-      const list = scope === 'filtered' ? getFilteredTransactions() : (kasDashboardData.transactions || []);
+      const list = scope === 'filtered' ? getFilteredTransactions(true) : (kasDashboardData.transactions || []);
       let totIn = 0, totMod = 0, totOng = 0, totTok = 0, totRum = 0, totDeb = 0;
       list.forEach((t) => {
         totIn += t.pemasukan || 0; totMod += t.belanjaModal || 0; totOng += t.ongkir || 0;
@@ -4823,6 +5419,7 @@
     // =========================================================
     window.addEventListener('DOMContentLoaded', () => {
       resolveGasApiUrl();
+      loadIdleTimeoutPreference();
       loadAppStorage();
       applyDefaultSettingsToInputs();
       calculateFromSellingPrice();
@@ -4832,6 +5429,8 @@
       if (storageGet('artaa_sidebar_collapsed') === '1') {
         applyDesktopSidebarState(true);
       }
+      // Pulihkan sesi hanya jika refresh di tab yang sama (tab baru / browser baru tetap ke login)
+      restoreTabSessionIfValid();
       warmupServerContainer();
     });
   </script>
